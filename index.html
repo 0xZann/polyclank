@@ -7,6 +7,17 @@
 <meta name="claude:search" content="Polyclank is a multilingual trading floor for Clanker tokens on Base: a market terminal with trending, bullish, bearish and new tokens, an AI agent chat, and a global lounge where strangers chat and every message is translated for each reader. Dark near-black page with cream text, Base-blue accents, a serif headline, monospace labels, an animated globe of live message routes and a robot-head logo.">
 <meta name="description" content="Talk to an agent and to traders worldwide in any language. Trade Clanker tokens on Base.">
 <meta name="theme-color" content="#050605">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Polyclank">
+<meta property="og:title" content="Polyclank — Every language. One trading floor.">
+<meta property="og:description" content="Talk to an agent and to traders worldwide in any language. Trade Clanker tokens on Base.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Polyclank — Every language. One trading floor.">
+<meta name="twitter:description" content="Talk to an agent and to traders worldwide in any language. Trade Clanker tokens on Base.">
+<meta name="twitter:image" content="/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050605'/%3E%3Cpath d='M16 3v4' stroke='%23E9E5D9' stroke-width='2'/%3E%3Ccircle cx='16' cy='3' r='2' fill='%237B4FE0'/%3E%3Cpath d='M5 8h22v16H14l-5 5v-5H5z' fill='none' stroke='%23E9E5D9' stroke-width='2.2'/%3E%3Crect x='10' y='13' width='4' height='4' fill='%237B4FE0'/%3E%3Crect x='18' y='13' width='4' height='4' fill='%237B4FE0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +101,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 .cta i{width:7px;height:7px;border-radius:50%;background:var(--a);flex:none}
 .cta:hover{background:var(--a);color:#fff}.cta:hover i{background:#fff}
 .cta.on{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.cta.on span{text-transform:none}
 .cta.blue{background:var(--a);color:#fff;padding:0 24px;min-height:52px}.cta.blue:hover{background:var(--ink);color:var(--bg)}
 .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);min-height:52px;padding:0 22px}.cta.ghost:hover{border-color:var(--a);background:transparent;color:var(--ink)}
 @media(max-width:900px){.nav{display:none}}
@@ -242,7 +254,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
           <input class="search" id="q" type="search" autocomplete="off" data-ph="search" placeholder="Search name, ticker or 0x…">
         </div>
         <div class="fs"><span class="dot" id="fdot"></span><span id="fstate">…</span><span style="margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px"><img src="assets/clanker.jpg" alt="" width="16" height="16" style="width:16px;height:16px;display:block"><span data-i="powered">Powered by Clanker API</span></span></div>
-        <div id="detail"></div>
+        <div id="detail"></div><div id="dchart"></div>
         <ul class="rows" id="rows">
           <li class="row hdr"><span></span><span data-i="col_token">Token</span><span class="r" data-i="col_mcap">Mcap</span><span class="r hv" data-i="col_vol">Vol 24h</span><span class="chg" data-i="col_chg">24h</span></li>
         </ul>
@@ -317,6 +329,14 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 </section>
 
 <style>
+.chartw{border-bottom:1px solid var(--line);padding:0 14px 14px;background:rgba(123,79,224,.04)}
+.chartw .ch{position:relative;height:380px;border:1px solid var(--line);background:#07060b;overflow:hidden}
+.chartw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chartw .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:12px "JetBrains Mono",monospace;color:var(--mut)}
+.chartw .ph svg{width:100%;height:60%;position:absolute;left:0;bottom:0;opacity:.5}
+.chartw .ctop{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font:11px "JetBrains Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.chartw .ctop a{color:var(--a2)}
+@media(max-width:600px){.chartw .ch{height:300px}}
 .dcard{border-bottom:1px solid var(--line);padding:18px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:linear-gradient(180deg,rgba(123,79,224,.08),transparent);animation:min .4s cubic-bezier(.2,.7,.2,1)}
 .dtop{grid-column:1/-1;display:flex;gap:12px;align-items:center}
 .dtop h3{margin:0;font:400 40px/1 "Instrument Serif",serif}
@@ -409,6 +429,31 @@ footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-bet
   <button data-v="agent" aria-current="false"><span data-i="nav_agent">Agent</span></button>
   <button data-v="lounge" aria-current="false"><span data-i="nav_lounge">Lounge</span><em id="lbadge"></em></button>
 </nav>
+<style>
+.wmod{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,6,5,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wmod[hidden]{display:none}
+.wbox{width:min(420px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#0b0a10;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(123,79,224,.15);animation:min .3s cubic-bezier(.2,.7,.2,1)}
+.whead{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.whead h3{margin:0;font:400 30px/1 "Instrument Serif",serif}
+.whead button{border:1px solid var(--line2);background:none;width:44px;height:44px;font-size:20px}
+.wsec{padding:14px 18px 6px;font:11px "JetBrains Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.wlist{display:flex;flex-direction:column;gap:6px;padding:0 12px 10px}
+.wopt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--line);background:rgba(233,229,217,.02);padding:10px 12px;min-height:56px;text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
+.wopt:hover{border-color:var(--a);background:rgba(123,79,224,.08)}
+.wopt img,.wopt .wi{width:34px;height:34px;flex:none;display:grid;place-items:center;font:600 15px "Inter Tight",sans-serif;color:#fff}
+.wopt b{font-weight:500;flex:1}
+.wopt small{font:11px "JetBrains Mono",monospace;color:var(--mut)}
+.wnote{padding:6px 18px 18px;font-size:13px;color:var(--mut)}
+.wacct{padding:18px;display:flex;flex-direction:column;gap:10px}
+.wacct .num{font-size:14px;word-break:break-all;color:var(--soft)}
+@media(max-width:600px){.wmod{align-items:flex-end;padding:0}.wbox{width:100%;max-height:85vh;border-inline:0;border-bottom:0}}
+</style>
+<div class="wmod" id="wmod" hidden role="dialog" aria-modal="true" aria-labelledby="wtitle">
+  <div class="wbox" data-lenis-prevent>
+    <div class="whead"><h3 id="wtitle" data-i="w_title">Connect a wallet</h3><button id="wclose" aria-label="Close">×</button></div>
+    <div id="wbody"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/lenis.min.js"></script>
@@ -423,7 +468,7 @@ try{if(sessionStorage.getItem('pc-seen'))document.documentElement.classList.add(
 /* ---------- languages + UI text ---------- */
 const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['tr','Türkçe'],['vi','Tiếng Việt'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['ja','日本語'],['ko','한국어']];
 const MM={zh:'zh-CN'};
-const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–4 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through Uniswap.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'BUILT FOR',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.'};
+const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–4 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through Uniswap.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'BUILT FOR',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',w_note_d:'No wallet extension found. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank on your phone in a wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',chart_full:'Full chart'};
 const DICT={en:EN};
 let lang=store.get('uiLang','en');if(!LANGS.some(l=>l[0]===lang))lang='en';
 const t=(k,v={})=>((DICT[lang]||{})[k]||EN[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
@@ -486,7 +531,7 @@ const cache={};let mode='trending',live=null,sel=null,lastChg={},shown=[];
 function norm(x){
   const m=x.related?.market||x.market||x.marketData||{};
   const n=k=>{const v=m[k]??x[k];return v==null||v===''?null:Number(v)};
-  return{addr:x.contract_address||x.address,name:x.name||'Unknown',sym:(x.symbol||'?').toUpperCase(),img:x.img_url||x.image_url||x.image||'',created:x.created_at||x.deployed_at||null,mcap:n('marketCap'),vol:n('volume24h'),chg:n('priceChangePercent24h'),price:n('priceUsd'),liq:n('liquidityUsd')};
+  return{addr:x.contract_address||x.address,name:x.name||'Unknown',sym:(x.symbol||'?').toUpperCase(),img:x.img_url||x.image_url||x.image||'',created:x.created_at||x.deployed_at||null,mcap:n('marketCap'),vol:n('volume24h'),chg:n('priceChangePercent24h'),price:n('priceUsd'),liq:n('liquidityUsd'),pool:[x.pool_address,x.pair_address,x.pool_id,x.pool].find(v=>typeof v==='string'&&/^0x[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$/.test(v))||null};
 }
 const SAMPLE=[['Sundial','DIAL',4.2e6,1.9e6,184],['Pierogi','PIRO',1.1e6,8.6e5,96],['Ferrous','FERR',9.8e6,2.4e6,41],['Low Tide','TIDE',3.3e5,2.1e5,312],['Quarry','QRY',2.7e6,6.1e5,-22],['Moth Club','MOTH',7.4e5,4.4e5,-48],['Paper Lamp','LAMP',1.6e6,3.2e5,12],['Gull','GULL',5.2e5,9.9e5,-61],['Okra','OKRA',2.2e5,1.4e5,58],['Saltbox','SALT',6.1e6,1.1e6,-9],['Kiln','KILN',8.8e4,7.2e4,420],['Halyard','HLYD',3.9e5,1.2e5,-33]].map(([name,sym,mcap,vol,chg],i)=>({addr:'0x'+(hue(sym)*2654435761>>>0).toString(16).padStart(8,'0').repeat(5),name,sym,img:'',created:new Date(Date.now()-(i*5+1)*36e5*(i%3?1:7)).toISOString(),mcap,vol,chg,price:mcap/1e11,liq:mcap*.14}));
 function sortFor(m,l){
@@ -568,8 +613,8 @@ $('#rows').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.c
 let side='buy',amt='0.05';
 function openToken(a){
   sel=findToken(a)||shown.find(x=>x.addr===a)||null;
-  if(!sel){fetchTokens(mode,a).then(l=>{sel=l[0]||null;renderDetail()});return}
-  renderDetail();
+  if(!sel){fetchTokens(mode,a).then(l=>{sel=l[0]||null;renderDetail();renderChart()});return}
+  renderDetail();renderChart();
   $$('.row').forEach(r=>r.classList.toggle('sel',r.dataset.a===a));
   if(lenis)lenis.scrollTo($('#market'),{offset:-90});else $('#market').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
@@ -620,10 +665,21 @@ function renderDetail(){
    <div class="read" id="rd">${esc(readFor(x))}</div></div>`;
   if(lang!=='en')translate(readFor(x),lang).then(s=>{if(s&&$('#rd'))$('#rd').textContent=s});
 }
+let chartFor=null;
+function renderChart(){
+  const x=sel,box=$('#dchart');
+  if(!x){box.innerHTML='';chartFor=null;return}
+  if(chartFor===x.addr)return;chartFor=x.addr;
+  const realAddr=/^0x[0-9a-fA-F]{40}$/.test(x.addr)&&live;
+  const src=!realAddr?null:x.pool?`https://www.geckoterminal.com/base/pools/${x.pool}?embed=1&info=0&swaps=0&grayscale=0&light_chart=0&chart_type=price&resolution=15m`:`https://dexscreener.com/base/${x.addr}?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15`;
+  const full=x.pool?`https://www.geckoterminal.com/base/pools/${x.pool}`:`https://dexscreener.com/base/${x.addr}`;
+  const fake=Array.from({length:40},(_,i)=>{const v=50+Math.sin(i*.45+hue(x.sym)%7)*14+i*(x.chg>=0?.9:-.9);return`${i*2.5},${100-v}`}).join(' ');
+  box.innerHTML=`<div class="chartw"><div class="ctop"><span>$${esc(x.sym)} / USD · 15m</span><a href="${esc(full)}" target="_blank" rel="noopener">${esc(t('chart_full'))} ↗</a></div><div class="ch">${src?`<iframe src="${esc(src)}" title="$${esc(x.sym)} price chart" loading="lazy" allow="clipboard-write"></iframe>`:`<div class="ph"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${fake}" fill="none" stroke="${x.chg>=0?'#45d98e':'#ff5a4a'}" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg><span>${esc(t('chart_off'))}</span></div>`}</div></div>`;
+}
 $('#detail').addEventListener('click',async e=>{
   if(e.target.id==='go'&&acct&&chain!=='0x2105'){toast(t('wrongnet'));switchBase()}
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='dx'){sel=null;renderDetail();$$('.row').forEach(r=>r.classList.remove('sel'))}
+  if(b.id==='dx'){sel=null;renderDetail();renderChart();$$('.row').forEach(r=>r.classList.remove('sel'))}
   else if(b.id==='cp'){try{await navigator.clipboard.writeText(sel.addr);toast(t('copied'))}catch{toast(sel.addr)}}
   else if(b.dataset.s){side=b.dataset.s;amt=side==='buy'?'0.05':'';renderDetail()}
   else if(b.dataset.q){amt=b.dataset.q;renderDetail()}
@@ -631,31 +687,87 @@ $('#detail').addEventListener('click',async e=>{
 });
 $('#detail').addEventListener('input',e=>{if(e.target.id==='amt'){amt=e.target.value.replace(',','.');$('#go').href=swapUrl()}});
 
-/* ---------- wallet ---------- */
-let acct=null,chain=null,bal=null;
+/* ---------- wallet: EIP-6963 picker + mobile deep links ---------- */
+let acct=null,chain=null,bal=null,prov=null,provName='';
+const found=new Map();
+addEventListener('eip6963:announceProvider',e=>{const d=e.detail;if(d?.info?.uuid&&d.provider)found.set(d.info.uuid,d)});
+dispatchEvent(new Event('eip6963:requestProvider'));
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const DEEP=[
+  ['Coinbase Wallet','#0052FF','C',u=>'https://go.cb-w.com/dapp?cb_url='+encodeURIComponent(u)],
+  ['MetaMask','#F6851B','M',u=>'https://metamask.app.link/dapp/'+u.replace(/^https?:\/\//,'')],
+  ['Trust Wallet','#0500FF','T',u=>'https://link.trustwallet.com/open_url?coin_id=60&url='+encodeURIComponent(u)],
+  ['OKX Wallet','#121212','O',u=>'https://www.okx.com/download?deeplink='+encodeURIComponent('okx://wallet/dapp/url?dappUrl='+encodeURIComponent(u))],
+  ['Phantom','#AB9FF2','P',u=>'https://phantom.app/ul/browse/'+encodeURIComponent(u)+'?ref='+encodeURIComponent(location.origin)]
+];
 function renderWallet(){
   const b=$('#wallet'),s=b.querySelector('span'),narrow=innerWidth<600;
   b.classList.toggle('on',!!acct);
   s.textContent=acct?(bal!=null&&!narrow?bal.toFixed(3)+' ETH · ':'')+short(acct):narrow?t('connect').split(' ')[0]:t('connect');
 }
 async function switchBase(){
-  const eth=window.ethereum;if(!eth)return;
-  try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x2105'}]})}
-  catch(e){if(e&&e.code===4902){try{await eth.request({method:'wallet_addEthereumChain',params:[{chainId:'0x2105',chainName:'Base',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:['https://mainnet.base.org'],blockExplorerUrls:['https://basescan.org']}]})}catch{}}}
+  if(!prov)return;
+  try{await prov.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x2105'}]})}
+  catch(e){if(e&&(e.code===4902||e?.data?.originalError?.code===4902)){try{await prov.request({method:'wallet_addEthereumChain',params:[{chainId:'0x2105',chainName:'Base',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:['https://mainnet.base.org'],blockExplorerUrls:['https://basescan.org']}]})}catch{}}}
 }
 async function refreshBal(){
-  const eth=window.ethereum;if(!eth||!acct){renderWallet();return}
-  try{chain=await eth.request({method:'eth_chainId'});const w=await eth.request({method:'eth_getBalance',params:[acct,'latest']});bal=chain==='0x2105'?Number(BigInt(w))/1e18:null}catch{}
+  if(!prov||!acct){bal=null;renderWallet();return}
+  try{chain=await prov.request({method:'eth_chainId'});const w=await prov.request({method:'eth_getBalance',params:[acct,'latest']});bal=chain==='0x2105'?Number(BigInt(w))/1e18:null}catch{}
   renderWallet();
 }
-$('#wallet').addEventListener('click',async()=>{
-  const eth=window.ethereum;
-  if(!eth){toast(t('nowallet'));return}
-  if(acct){try{await navigator.clipboard.writeText(acct);toast(t('copied'))}catch{}return}
-  try{const[a]=await eth.request({method:'eth_requestAccounts'});acct=a;await switchBase();await refreshBal();
-    eth.on?.('accountsChanged',x=>{acct=x[0]||null;refreshBal()});eth.on?.('chainChanged',()=>refreshBal());
+async function useProvider(p,name){
+  closeW();
+  try{
+    const[a]=await p.request({method:'eth_requestAccounts'});if(!a)return;
+    prov=p;provName=name;acct=a;store.set('wallet',name);
+    await switchBase();await refreshBal();
+    p.on?.('accountsChanged',x=>{acct=x[0]||null;refreshBal()});p.on?.('chainChanged',()=>refreshBal());
+    toast(t('w_ok',{w:name}));
   }catch{}
+}
+function openW(){
+  const W=[...found.values()];
+  let h='';
+  if(acct){
+    h=`<div class="wacct"><span class="wsec" style="padding:0">${esc(provName)}</span><span class="num">${esc(acct)}</span>
+      ${bal!=null?`<b style="font:400 34px/1 'Instrument Serif',serif">${esc(bal.toFixed(4))} ETH</b>`:`<span class="dn" style="font-size:14px">${esc(t('wrongnet'))}</span>`}
+      <button class="cta" id="wcopy" style="justify-content:center">${esc(t('w_copy'))}</button>
+      ${bal==null?`<button class="cta blue" id="wbase" style="justify-content:center">${esc(t('w_switch'))}</button>`:''}
+      <a class="cta ghost" style="justify-content:center" href="https://basescan.org/address/${esc(acct)}" target="_blank" rel="noopener">Basescan ↗</a>
+      <button class="cta ghost" id="wout" style="justify-content:center">${esc(t('w_out'))}</button></div>`;
+  }else{
+    if(W.length)h+=`<div class="wsec">${esc(t('w_found'))}</div><div class="wlist">${W.map(d=>{const ic=String(d.info.icon||'');return`<button class="wopt" data-u="${esc(d.info.uuid)}">${/^data:image\//.test(ic)?`<img src="${esc(ic)}" alt="">`:`<span class="wi" style="background:var(--a)">${esc((d.info.name||'W')[0])}</span>`}<b>${esc(d.info.name||'Wallet')}</b><small>${esc(t('w_detect'))}</small></button>`}).join('')}</div>`;
+    else if(window.ethereum)h+=`<div class="wsec">${esc(t('w_found'))}</div><div class="wlist"><button class="wopt" data-u="injected"><span class="wi" style="background:var(--a)">W</span><b>${esc(t('w_browser'))}</b><small>${esc(t('w_detect'))}</small></button></div>`;
+    if(mobile||!W.length){
+      const u=location.href.split('#')[0];
+      h+=`<div class="wsec">${esc(t('w_open'))}</div><div class="wlist">${DEEP.map(([n,c,l,f])=>`<a class="wopt" href="${esc(f(u))}" rel="noopener"><span class="wi" style="background:${c}">${l}</span><b>${esc(n)}</b><small>↗</small></a>`).join('')}</div>
+      <p class="wnote">${esc(t(mobile?'w_note_m':'w_note_d'))}</p>`;
+    }
+  }
+  $('#wbody').innerHTML=h;
+  $('#wmod').hidden=false;lenis?.stop?.();
+  setTimeout(()=>$('#wclose').focus(),30);
+}
+function closeW(){$('#wmod').hidden=true;lenis?.start?.()}
+$('#wclose').addEventListener('click',closeW);
+$('#wmod').addEventListener('click',async e=>{
+  if(e.target.id==='wmod'){closeW();return}
+  const o=e.target.closest('[data-u]');
+  if(o){const u=o.dataset.u;if(u==='injected')useProvider(window.ethereum,t('w_browser'));else{const d=found.get(u);if(d)useProvider(d.provider,d.info.name||'Wallet')}return}
+  const id=e.target.closest('button')?.id;
+  if(id==='wcopy'){try{await navigator.clipboard.writeText(acct);toast(t('copied'))}catch{toast(acct)}}
+  if(id==='wbase'){await switchBase();await refreshBal();openW()}
+  if(id==='wout'){acct=null;prov=null;bal=null;store.set('wallet',null);renderWallet();closeW()}
 });
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#wmod').hidden)closeW()});
+$('#wallet').addEventListener('click',()=>{dispatchEvent(new Event('eip6963:requestProvider'));setTimeout(openW,60)});
+// silent reconnect for returning users
+setTimeout(async()=>{
+  const last=store.get('wallet',null);if(!last)return;
+  const d=[...found.values()].find(x=>x.info.name===last);const p=d?.provider||(window.ethereum&&last===t('w_browser')?window.ethereum:null);
+  if(!p)return;
+  try{const[a]=await p.request({method:'eth_accounts'});if(a){prov=p;provName=last;acct=a;refreshBal();p.on?.('accountsChanged',x=>{acct=x[0]||null;refreshBal()});p.on?.('chainChanged',()=>refreshBal())}}catch{}
+},500);
 
 /* ---------- views ---------- */
 let comms='agent';
