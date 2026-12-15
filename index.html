@@ -23,12 +23,21 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var
 .up{color:var(--up)}.dn{color:var(--dn)}
 .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
+.hero h1>*{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1>:nth-child(1){animation-delay:var(--d0,2.35s)}.hero h1>:nth-child(2){animation-delay:calc(var(--d0,2.35s) + .12s)}.hero h1>:nth-child(3){animation-delay:calc(var(--d0,2.35s) + .22s)}
+html.seen .hero h1{--d0:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(60%) rotate(2deg);filter:blur(6px)}}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(123,79,224,.16),transparent 62%);pointer-events:none;z-index:0;will-change:transform}
+[data-tilt]{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+@media (hover:none){#glow{display:none}}
 @keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.intro{display:none!important}}
 </style>
 </head>
 <body data-view="market">
 
+<div id="glow" aria-hidden="true"></div>
 <canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
 
 <style>
@@ -145,7 +154,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
     <div class="hl">
       <div class="eyebrow"><i></i><span data-i="eyebrow">Multilingual trading floor / on Base</span></div>
       <h1><span data-i="h1a">Every language.</span> <em data-i="h1b">One</em> <span data-i="h1c">trading floor.</span></h1>
-      <a class="eco" href="https://www.clanker.world" target="_blank" rel="noopener"><img src="assets/clanker.jpg" alt="Clanker logo" width="30" height="30"><span><span data-i="eco1">BUILT FOR</span> CLANKER ON BASE</span></a>
+      <a class="eco" data-tilt href="https://www.clanker.world" target="_blank" rel="noopener"><img src="assets/clanker.jpg" alt="Clanker logo" width="30" height="30"><span><span data-i="eco1">BUILT FOR</span> CLANKER ON BASE</span></a>
       <div class="hsay" aria-live="off"><b id="sayA">gm, anyone in $DIAL?</b><span>→</span><b id="sayB">gm, ¿alguien en $DIAL?</b></div>
       <div class="hrow">
         <p data-i="hero_p">Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.</p>
@@ -276,7 +285,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
         </div></div>
         <div id="agentBox" style="display:contents">
           <div class="cinfo"><span class="dot live"></span><span data-i="agent_info">Reads the live Clanker feed · replies in your language</span></div>
-          <div class="log" id="alog" aria-live="polite"></div>
+          <div class="log" id="alog" data-lenis-prevent aria-live="polite"></div>
           <div class="sugg" id="asugg"></div>
           <form class="compose" id="aform">
             <input id="ain" autocomplete="off" data-ph="agent_ph" placeholder="Ask about a token, a trend, anything…">
@@ -285,7 +294,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
         </div>
         <div id="loungeBox" style="display:none">
           <div class="cinfo"><span class="dot" id="ldot"></span><span id="lstate">…</span><span id="lchips" style="display:flex;gap:4px;flex-wrap:wrap"></span></div>
-          <div class="log" id="llog" aria-live="polite"></div>
+          <div class="log" id="llog" data-lenis-prevent aria-live="polite"></div>
           <div class="note" data-i="lounge_note">Public room. Messages are translated for each reader. Never share seed phrases or keys.</div>
           <form class="compose" id="lform">
             <input class="nick" id="nick" maxlength="16" autocomplete="off" data-ph="nick" placeholder="Name">
@@ -346,11 +355,11 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
   <div class="wrap">
     <div class="shead rv"><div><small>[ 02 ]</small><h2 data-i="n_how">How it works</h2></div></div>
     <div class="steps">
-      <div class="step rv"><small>01</small><h3 data-i="h_1">Ask the agent</h3><p data-i="p_1">It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.</p></div>
-      <div class="step rv"><small>02</small><h3 data-i="h_2">Talk to the world</h3><p data-i="p_2">The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.</p></div>
-      <div class="step rv"><small>03</small><h3 data-i="h_3">Trade on Base</h3><p data-i="p_3">Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.</p></div>
+      <div class="step rv" data-tilt><small>01</small><h3 data-i="h_1">Ask the agent</h3><p data-i="p_1">It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.</p></div>
+      <div class="step rv" data-tilt><small>02</small><h3 data-i="h_2">Talk to the world</h3><p data-i="p_2">The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.</p></div>
+      <div class="step rv" data-tilt><small>03</small><h3 data-i="h_3">Trade on Base</h3><p data-i="p_3">Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.</p></div>
     </div>
-    <div class="supp rv">
+    <div class="supp rv" data-tilt>
       <img src="assets/clanker.jpg" alt="Clanker logo" width="96" height="96">
       <div>
         <small>[ 03 ] <span data-i="sup_k">FOR THE CLANKER COMMUNITY</span></small>
@@ -393,6 +402,7 @@ footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-bet
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="assets/lenis.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -552,7 +562,7 @@ function openToken(a){
   if(!sel){fetchTokens(mode,a).then(l=>{sel=l[0]||null;renderDetail()});return}
   renderDetail();
   $$('.row').forEach(r=>r.classList.toggle('sel',r.dataset.a===a));
-  $('#market').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  if(lenis)lenis.scrollTo($('#market'),{offset:-90});else $('#market').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 function swapUrl(){
   const x=sel;
@@ -839,14 +849,14 @@ if(!reduce)setInterval(()=>{
   const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
   size();addEventListener('resize',size);
   const n=Math.round(Math.min(46,W*H/32000));
-  for(let i=0;i<n;i++)G.push({x:Math.random()*W,y:Math.random()*H,s:12+Math.random()*22,v:.08+Math.random()*.22,a:.04+Math.random()*.08,ch:CH[i%CH.length],d:Math.random()*6.28});
+  for(let i=0;i<n;i++)G.push({x:Math.random()*W,y:Math.random()*H,s:10+Math.random()*30,v:.08+Math.random()*.22,a:.04+Math.random()*.08,ch:CH[i%CH.length],d:Math.random()*6.28});
   const draw=()=>{
     x.clearRect(0,0,W,H);
-    const sy=scrollY*.15;
     for(const g of G){
+      const sy=scrollY*g.s/34*.35;
       if(!reduce){g.y-=g.v;g.d+=.004;if(g.y<-40){g.y=H+40;g.x=Math.random()*W}}
       x.font=`${g.s}px "Instrument Serif",serif`;
-      x.fillStyle=`rgba(233,229,217,${g.a})`;
+      x.fillStyle=g.s>28?`rgba(168,137,255,${g.a*1.2})`:`rgba(233,229,217,${g.a})`;
       x.fillText(g.ch,g.x+Math.sin(g.d)*14,((g.y-sy)%(H+80)+H+80)%(H+80)-40);
     }
     if(!reduce)requestAnimationFrame(draw);
@@ -854,21 +864,115 @@ if(!reduce)setInterval(()=>{
   draw();
 }
 
-/* ---------- hero globe with message routes ---------- */
-{
+/* ---------- hero globe: WebGL2 (no libraries), 2D fallback ---------- */
+const CITY=[['NYC',40.7,-74,'gm'],['LAX',34,-118,'wagmi'],['SAO',-23.5,-46.6,'bom dia'],['MEX',19.4,-99.1,'hola'],['LDN',51.5,-.1,'cheers'],['PAR',48.9,2.35,'salut'],['BER',52.5,13.4,'moin'],['IST',41,29,'selam'],['MOW',55.7,37.6,'привет'],['DXB',25.2,55.3,'مرحبا'],['BOM',19,72.8,'नमस्ते'],['SGN',10.8,106.7,'xin chào'],['SHA',31.2,121.5,'你好'],['SEL',37.6,127,'안녕'],['TYO',35.7,139.7,'やあ'],['LOS',6.5,3.4,'gm']];
+const v3=(lat,lon)=>{const a=lat*Math.PI/180,b=-lon*Math.PI/180;return[Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)]};
+const slerp=(a,b,t,h)=>{const d=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])))||1e-6,s=Math.sin(d),k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s,l=1+h*Math.sin(Math.PI*t);return[(a[0]*k1+b[0]*k2)*l,(a[1]*k1+b[1]*k2)*l,(a[2]*k1+b[2]*k2)*l]};
+function globeGL(){
+  const box=$('#globeBox'),cv=$('#globe');
+  const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
+  if(!gl)return false;
+  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
+  const mk=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p};
+  const P=mk(`#version 300 es
+in vec3 p;in vec4 c;in float s;in float k;uniform mat3 M;uniform vec2 V;uniform float K,D,dpr;out vec4 vc;out float vk;
+void main(){vec3 v=M*p;float w=D-v.z;vec2 px=v.xy*K/w;gl_Position=vec4(px/(V*.5),0.,1.);
+float occ=(v.z<0.&&length(v.xy)<1.)?0.:1.;float face=k>.5?1.:mix(.2,1.,smoothstep(-.1,.8,v.z));
+vc=vec4(c.rgb,c.a*face*mix(.07,1.,occ));vk=k;gl_PointSize=s*dpr*D/w;}`,`#version 300 es
+precision mediump float;in vec4 vc;in float vk;out vec4 o;
+void main(){float d=length(gl_PointCoord*2.-1.);float a=vk>1.5?smoothstep(1.,.86,d)*smoothstep(.55,.8,d):(vk>.5?pow(max(0.,1.-d),1.6):smoothstep(1.,.35,d));o=vec4(vc.rgb*vc.a*a,vc.a*a);}`);
+  const G=mk(`#version 300 es
+in vec2 q;void main(){gl_Position=vec4(q,0.,1.);}`,`#version 300 es
+precision mediump float;uniform vec2 C;uniform float Rp;out vec4 o;
+void main(){float d=length(gl_FragCoord.xy-C)/Rp;vec3 col=vec3(.48,.31,.88);
+float fill=d<1.?.09*(1.-d*d*.5):0.;float rim=exp(-pow((d-1.)*11.,2.))*.55;float halo=d>1.?exp(-(d-1.)*4.)*.3:0.;float a=fill+rim+halo;o=vec4(col*a,a);}`);
+  const L={p:gl.getAttribLocation(P,'p'),c:gl.getAttribLocation(P,'c'),s:gl.getAttribLocation(P,'s'),k:gl.getAttribLocation(P,'k')};
+  const U={M:gl.getUniformLocation(P,'M'),V:gl.getUniformLocation(P,'V'),K:gl.getUniformLocation(P,'K'),D:gl.getUniformLocation(P,'D'),dpr:gl.getUniformLocation(P,'dpr'),C:gl.getUniformLocation(G,'C'),Rp:gl.getUniformLocation(G,'Rp')};
+  const vao=buf=>{const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,buf);const S=36;
+    gl.enableVertexAttribArray(L.p);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,S,0);
+    gl.enableVertexAttribArray(L.c);gl.vertexAttribPointer(L.c,4,gl.FLOAT,false,S,12);
+    gl.enableVertexAttribArray(L.s);gl.vertexAttribPointer(L.s,1,gl.FLOAT,false,S,28);
+    gl.enableVertexAttribArray(L.k);gl.vertexAttribPointer(L.k,1,gl.FLOAT,false,S,32);gl.bindVertexArray(null);return a};
+  // static: dots + cities
+  const st=[],N=2600,ga=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<N;i++){const y=1-i/(N-1)*2,r=Math.sqrt(1-y*y),th=ga*i;st.push(Math.cos(th)*r,y,Math.sin(th)*r,.91,.9,.85,.55,2.1,0)}
+  const C=CITY.map(c=>({k:c[0],p:v3(c[1],c[2]),w:c[3]}));
+  for(const c of C)st.push(...c.p,.66,.54,1,1,7,1);
+  const sBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,sBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(st),gl.STATIC_DRAW);
+  const sVao=vao(sBuf),sCount=st.length/9;
+  const dBuf=gl.createBuffer(),dVao=vao(dBuf);
+  const qBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,qBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const gVao=gl.createVertexArray();gl.bindVertexArray(gVao);const ql=gl.getAttribLocation(G,'q');gl.enableVertexAttribArray(ql);gl.vertexAttribPointer(ql,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+
+  let W,H,dpr,Rpx,K;const D=3.6;
+  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);Rpx=Math.min(W,H)*.34;K=Rpx*D};
+  new ResizeObserver(size).observe(box);size();
+
+  let rot=.6,tilt=.38,vel=.0022,drag=null,mx=0,my=0,arcs=[],rings=[],count=0,last=0,run=true;
+  box.style.touchAction='pan-y';box.style.cursor='grab';
+  box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};box.style.cursor='grabbing';box.setPointerCapture(e.pointerId)});
+  box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;
+    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;rot+=dx*.006;vel=dx*.0012;tilt=Math.max(-.2,Math.min(.9,tilt+dy*.004));drag={x:e.clientX,y:e.clientY}}});
+  const end=()=>{drag=null;box.style.cursor='grab'};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+  box.addEventListener('pointerleave',()=>{mx=0;my=0});
+
+  const tagBox=document.createElement('div');tagBox.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden';box.appendChild(tagBox);
+  const mat=()=>{const c=Math.cos(rot),s=Math.sin(rot),ct=Math.cos(tilt+my*.25),st=Math.sin(tilt+my*.25);
+    // M = Rx * Ry   (row-major rows)
+    const r=[[c,0,s],[st*s,ct,-st*c],[-ct*s,st,ct*c]];return r};
+  const proj=(M,p)=>{const v=[M[0][0]*p[0]+M[0][1]*p[1]+M[0][2]*p[2],M[1][0]*p[0]+M[1][1]*p[1]+M[1][2]*p[2],M[2][0]*p[0]+M[2][1]*p[1]+M[2][2]*p[2]];const w=D-v[2];return[W/2+v[0]*K/w,H/2-v[1]*K/w,v[2],Math.hypot(v[0],v[1])]};
+  function spawn(){
+    let i=Math.floor(Math.random()*C.length),j;do j=Math.floor(Math.random()*C.length);while(j===i);
+    arcs.push({a:C[i],b:C[j],t:0,sp:.008+Math.random()*.006,h:.22+Math.random()*.22});
+    count++;$('#gCount').textContent=String(count).padStart(3,'0');$('#gRoute').textContent=C[i].k+' → '+C[j].k;
+  }
+  function tag(c){const d=document.createElement('span');d.textContent=c.w;d.style.cssText='position:absolute;left:0;top:0;font:13px "JetBrains Mono",monospace;color:#E9E5D9;white-space:nowrap;padding:2px 6px;background:rgba(123,79,224,.28);border:1px solid rgba(168,137,255,.45);will-change:transform,opacity';tagBox.appendChild(d);rings.push({c,life:1,el:d})}
+  new IntersectionObserver(es=>{const was=run;run=es[0].isIntersecting;if(run&&!was&&!reduce)requestAnimationFrame(frame)}).observe(box);
+  function frame(now){
+    if(!drag){vel+=(.0022+mx*.012-vel)*.03;rot+=vel}
+    const M=mat();
+    // dynamic points
+    const dyn=[];
+    if(!reduce&&now-last>700){spawn();last=now}
+    arcs=arcs.filter(a=>a.t<1.4);
+    for(const a of arcs){
+      a.t+=a.sp;const head=Math.min(1,a.t),tail=Math.max(0,a.t-.45),fade=a.t>1?1-(a.t-1)/.4:1;
+      const n=70;
+      for(let i=0;i<=n;i++){const s=tail+(head-tail)*i/n,q=slerp(a.a.p,a.b.p,s,a.h),f=i/n;dyn.push(q[0],q[1],q[2],.72,.6,1,.9*fade*f*f+.05,4.6,1)}
+      if(a.t<1){const q=slerp(a.a.p,a.b.p,head,a.h);dyn.push(q[0],q[1],q[2],1,1,1,1,13,1)}
+      else if(!a.done){a.done=true;tag(a.b)}
+    }
+    for(const r of rings){r.life-=.006;const L1=Math.max(0,r.life);dyn.push(...r.c.p,.66,.54,1,L1,10+(1-L1)*46,2)}
+    rings=rings.filter(r=>{if(r.life>0)return true;r.el.remove();return false});
+    for(const r of rings){const[sx,sy,z,rr]=proj(M,r.c.p);const vis=z>0||rr>1;r.el.style.opacity=vis?Math.min(1,r.life*2.2):0;r.el.style.transform=`translate(${sx+10}px,${sy-26-(1-r.life)*16}px)`}
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+    gl.useProgram(G);gl.uniform2f(U.C,W/2*dpr,H/2*dpr);gl.uniform1f(U.Rp,K/Math.sqrt(D*D-1)*dpr);gl.bindVertexArray(gVao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    gl.useProgram(P);
+    gl.uniformMatrix3fv(U.M,false,[M[0][0],M[1][0],M[2][0],M[0][1],M[1][1],M[2][1],M[0][2],M[1][2],M[2][2]]);
+    gl.uniform2f(U.V,W,H);gl.uniform1f(U.K,K);gl.uniform1f(U.D,D);gl.uniform1f(U.dpr,dpr);
+    gl.bindVertexArray(sVao);gl.drawArrays(gl.POINTS,0,sCount);
+    if(dyn.length){gl.bindBuffer(gl.ARRAY_BUFFER,dBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(dyn),gl.DYNAMIC_DRAW);gl.bindVertexArray(dVao);gl.drawArrays(gl.POINTS,0,dyn.length/9)}
+    gl.bindVertexArray(null);
+    if(run&&!reduce)requestAnimationFrame(frame);
+  }
+  if(reduce){for(let i=0;i<5;i++)spawn();arcs.forEach(a=>a.t=.7)}
+  requestAnimationFrame(frame);
+  return true;
+}
+
+function globe2d(){
   const box=$('#globeBox'),c=$('#globe'),x=c.getContext('2d');let W,H,dpr,R,cx,cy,run=true;
   const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*.36;cx=W/2;cy=H/2+6};
   new ResizeObserver(size).observe(box);size();
   const P=[],n=900,ga=Math.PI*(3-Math.sqrt(5));
   for(let i=0;i<n;i++){const y=1-i/(n-1)*2,r=Math.sqrt(1-y*y),th=ga*i;P.push([Math.cos(th)*r,y,Math.sin(th)*r])}
-  const CITY=[['NYC',40.7,-74,'en','gm'],['LAX',34,-118,'en','wagmi'],['SAO',-23.5,-46.6,'pt','bom dia'],['MEX',19.4,-99.1,'es','hola'],['LDN',51.5,-.1,'en','cheers'],['PAR',48.9,2.35,'fr','salut'],['BER',52.5,13.4,'de','moin'],['IST',41,29,'tr','selam'],['MOW',55.7,37.6,'ru','привет'],['DXB',25.2,55.3,'ar','مرحبا'],['BOM',19,72.8,'hi','नमस्ते'],['SGN',10.8,106.7,'vi','xin chào'],['SHA',31.2,121.5,'zh','你好'],['SEL',37.6,127,'ko','안녕'],['TYO',35.7,139.7,'ja','やあ'],['LOS',6.5,3.4,'en','gm']];
-  const v3=(lat,lon)=>{const a=lat*Math.PI/180,b=-lon*Math.PI/180;return[Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)]};
-  const C=CITY.map(c=>({k:c[0],p:v3(c[1],c[2]),w:c[4]}));
+  const CITY2=[['NYC',40.7,-74,'en','gm'],['LAX',34,-118,'en','wagmi'],['SAO',-23.5,-46.6,'pt','bom dia'],['MEX',19.4,-99.1,'es','hola'],['LDN',51.5,-.1,'en','cheers'],['PAR',48.9,2.35,'fr','salut'],['BER',52.5,13.4,'de','moin'],['IST',41,29,'tr','selam'],['MOW',55.7,37.6,'ru','привет'],['DXB',25.2,55.3,'ar','مرحبا'],['BOM',19,72.8,'hi','नमस्ते'],['SGN',10.8,106.7,'vi','xin chào'],['SHA',31.2,121.5,'zh','你好'],['SEL',37.6,127,'ko','안녕'],['TYO',35.7,139.7,'ja','やあ'],['LOS',6.5,3.4,'en','gm']];
+  const C=CITY.map(c=>({k:c[0],p:v3(c[1],c[2]),w:c[3]}));
   let rot=0,tilt=-.32,arcs=[],tags=[],count=0,last=0,mx=0;
   box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
   box.addEventListener('pointerleave',()=>mx=0);
   const proj=p=>{const cr=Math.cos(rot),sr=Math.sin(rot);let X=p[0]*cr+p[2]*sr,Z=-p[0]*sr+p[2]*cr,Y=p[1];const ct=Math.cos(tilt),st=Math.sin(tilt);const Y2=Y*ct-Z*st,Z2=Y*st+Z*ct;return[cx+X*R,cy-Y2*R,Z2]};
-  const slerp=(a,b,t,h)=>{const d=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])))||1e-6,s=Math.sin(d),k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s,l=1+h*Math.sin(Math.PI*t);return[(a[0]*k1+b[0]*k2)*l,(a[1]*k1+b[1]*k2)*l,(a[2]*k1+b[2]*k2)*l]};
   function spawn(){
     let i=Math.floor(Math.random()*C.length),j;do j=Math.floor(Math.random()*C.length);while(j===i);
     arcs.push({a:C[i],b:C[j],t:0,sp:.006+Math.random()*.006,h:.18+Math.random()*.2});
@@ -899,6 +1003,26 @@ if(!reduce)setInterval(()=>{
   }
   if(reduce){for(let i=0;i<5;i++)spawn();arcs.forEach(a=>a.t=.7)}
   requestAnimationFrame(frame);
+}
+
+try{if(!globeGL())globe2d()}catch(e){console.warn(e);globe2d()}
+
+/* ---------- depth: smooth scroll, cursor glow, tilt, magnetic buttons ---------- */
+let lenis=null;
+if(!reduce&&window.Lenis){try{lenis=new Lenis({lerp:.09,smoothWheel:true});const lr=t=>{lenis.raf(t);requestAnimationFrame(lr)};requestAnimationFrame(lr)}catch{lenis=null}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();if(lenis)lenis.scrollTo(el,{offset:-80});else el.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  const g=$('#glow');let gx=innerWidth/2,gy=innerHeight/3,tx=gx,ty=gy;
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+  const gl=()=>{gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;g.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(gl)};gl();
+  $$('[data-tilt]').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${-y*6}deg) rotateY(${x*8}deg) translateZ(0)`});
+    el.addEventListener('pointerleave',()=>el.style.transform='');
+  });
+  $$('.cta.blue,.cta.ghost,.go').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+    b.addEventListener('pointerleave',()=>b.style.transform='');
+  });
 }
 
 /* ---------- boot ---------- */

@@ -7,6 +7,7 @@ English is the default language. Visitors can switch to 13 other languages from 
 - `api/clanker.js` — proxy to `https://www.clanker.world/api/tokens` (Base, chain 8453).
 - `api/translate.js` — free translation (MyMemory).
 - `assets/clanker.jpg` — Clanker logo used in the "Built for Clanker" badge, the community section and the footer.
+- `assets/lenis.min.js` — smooth scrolling (Lenis).
 - `api/agent.js` — AI agent (Claude). Without an API key the site uses its built-in agent.
 
 ## Deploy to Vercel
@@ -17,6 +18,10 @@ English is the default language. Visitors can switch to 13 other languages from 
    - `AGENT_MODEL` — defaults to `claude-haiku-5-5`.
    - `MYMEMORY_EMAIL` — your email; raises the free translation quota to 50k characters/day.
    - `CLANKER_API_KEY` — if you have a Clanker partner key.
+
+## Visuals
+- Hero globe is drawn with plain WebGL2 (no libraries): glowing dot sphere, message arcs between cities, arrival rings and greeting tags. Drag to spin. Falls back to a 2D canvas when WebGL2 is unavailable.
+- Intro animation once per visit, Lenis smooth scroll, cursor glow, 3D tilt cards, magnetic buttons, parallax glyph background.
 
 ## How it works
 - **Market**: Trending = `sortBy=volume-h24`, Bullish = `price-percent-h24 desc`, Bearish = `price-percent-h24 asc`, New = latest launches. Refreshes every 30 seconds.
