@@ -1,1 +1,31 @@
-# polyclank
+# Polyclank — multilingual chat + Clanker token terminal on Base
+
+English is the default language. Visitors can switch to 13 other languages from the header.
+
+## What's inside
+- `index.html` — the whole site (market, agent, lounge, wallet).
+- `api/clanker.js` — proxy to `https://www.clanker.world/api/tokens` (Base, chain 8453).
+- `api/translate.js` — free translation (MyMemory).
+- `assets/clanker.jpg` — Clanker logo used in the "Built for Clanker" badge, the community section and the footer.
+- `api/agent.js` — AI agent (Claude). Without an API key the site uses its built-in agent.
+
+## Deploy to Vercel
+1. Push this folder to a new GitHub repo.
+2. Import the repo in Vercel → Framework preset: **Other** → Deploy. No build command needed.
+3. Optional environment variables:
+   - `ANTHROPIC_API_KEY` — turns the agent into a full AI that can chat freely in 14 languages.
+   - `AGENT_MODEL` — defaults to `claude-haiku-5-5`.
+   - `MYMEMORY_EMAIL` — your email; raises the free translation quota to 50k characters/day.
+   - `CLANKER_API_KEY` — if you have a Clanker partner key.
+
+## How it works
+- **Market**: Trending = `sortBy=volume-h24`, Bullish = `price-percent-h24 desc`, Bearish = `price-percent-h24 asc`, New = latest launches. Refreshes every 30 seconds.
+- **Trade**: Connect wallet (auto-switches to Base) → Buy/Sell → the button opens a Uniswap swap on Base with the token and amount prefilled. The site never holds user funds.
+- **Lounge**: real-time global chat over public Nostr relays (no server or database). Each message carries the sender's language code and is translated into each reader's language.
+- If the feed or relays can't be reached, the page keeps working with clearly labeled sample data.
+
+Keyboard shortcuts: `/` search, `1–4` switch market tabs.
+
+Meme tokens are extremely risky. Nothing on the site is financial advice.
+
+Polyclank is an independent project and is not affiliated with Clanker.

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Polyclank</title>
+<meta name="claude:search" content="Polyclank is a multilingual trading floor for Clanker tokens on Base: a market terminal with trending, bullish, bearish and new tokens, an AI agent chat, and a global lounge where strangers chat and every message is translated for each reader. Dark near-black page with cream text, Base-blue accents, a serif headline, monospace labels, an animated globe of live message routes and a robot-head logo.">
+<meta name="description" content="Talk to an agent and to traders worldwide in any language. Trade Clanker tokens on Base.">
+<meta name="theme-color" content="#050605">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050605'/%3E%3Cpath d='M16 3v4' stroke='%23E9E5D9' stroke-width='2'/%3E%3Ccircle cx='16' cy='3' r='2' fill='%237B4FE0'/%3E%3Cpath d='M5 8h22v16H14l-5 5v-5H5z' fill='none' stroke='%23E9E5D9' stroke-width='2.2'/%3E%3Crect x='10' y='13' width='4' height='4' fill='%237B4FE0'/%3E%3Crect x='18' y='13' width='4' height='4' fill='%237B4FE0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050605;--ink:#E9E5D9;--mut:#8F8D83;--soft:#B9B6AB;--line:#1F201C;--line2:#2A2B26;--card:rgba(11,12,10,.78);--a:#7B4FE0;--a2:#A889FF;--up:#45d98e;--dn:#ff5a4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.num{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.intro{display:none!important}}
+</style>
+</head>
+<body data-view="market">
+
+<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+
+<style>
+.intro{position:fixed;inset:0;z-index:200;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;animation:iOut 0s linear 2.9s forwards}
+.intro .door{position:absolute;left:0;right:0;height:50.5%;background:var(--bg)}
+.intro .dt{top:0;animation:dUp .9s cubic-bezier(.76,0,.24,1) 1.95s forwards}
+.intro .db{bottom:0;animation:dDn .9s cubic-bezier(.76,0,.24,1) 1.95s forwards}
+.intro svg{position:relative;width:150px;height:150px;animation:iGone .7s cubic-bezier(.6,0,.2,1) 1.85s forwards}
+.intro .hd{stroke-dasharray:120;stroke-dashoffset:120;animation:draw .8s cubic-bezier(.65,0,.35,1) .15s forwards}
+.intro .ey{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:eye .35s cubic-bezier(.2,1.6,.4,1) .85s forwards}
+.intro .an{opacity:0;animation:spark .5s ease 1.1s forwards}
+.intro .wm{position:relative;font:500 18px "JetBrains Mono",monospace;letter-spacing:.42em;padding-left:.42em;overflow:hidden;white-space:nowrap;width:0;animation:type .6s steps(9) 1.05s forwards,iGone .6s ease 1.85s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes eye{to{transform:none}}
+@keyframes spark{0%{opacity:0;r:0}60%{opacity:1;r:3}100%{opacity:1;r:2.2}}
+@keyframes type{to{width:16ch}}
+@keyframes iGone{to{opacity:0;transform:scale(1.35)}}
+@keyframes dUp{to{transform:translateY(-101%)}}@keyframes dDn{to{transform:translateY(101%)}}
+@keyframes iOut{to{visibility:hidden}}
+html.seen .intro{display:none}
+</style>
+<div class="intro" aria-hidden="true">
+  <div class="door dt"></div><div class="door db"></div>
+  <svg viewBox="0 0 32 32" fill="none">
+    <path d="M16 3.5v4" stroke="#E9E5D9" stroke-width="1.4"/>
+    <circle class="an" cx="16" cy="3" r="2.2" fill="#7B4FE0"/>
+    <path class="hd" d="M5 8h22v16H14l-5 5v-5H5z" stroke="#E9E5D9" stroke-width="1.6" stroke-linejoin="miter"/>
+    <rect class="ey" x="10" y="13" width="4" height="4" fill="#7B4FE0"/>
+    <rect class="ey" x="18" y="13" width="4" height="4" fill="#7B4FE0"/>
+  </svg>
+  <div class="wm">POLYCLANK</div>
+</div>
+
+<div style="position:relative;z-index:1">
+<style>
+header{position:sticky;top:0;z-index:40;background:rgba(5,6,5,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-bottom-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-inline-end:auto;white-space:nowrap}
+.logo svg{width:32px;height:32px;flex:none}
+.logo .ey{transform-box:fill-box;transform-origin:center;animation:lblink 5s infinite}
+.logo .an{animation:lpulse 2.4s ease-in-out infinite}
+@keyframes lblink{0%,46%,50%,100%{transform:none}48%{transform:scaleY(.1)}}
+@keyframes lpulse{50%{opacity:.35}}
+.logo b{font:500 17px "JetBrains Mono",monospace;letter-spacing:.28em}
+.nav{display:flex;gap:28px;font-size:14px}
+.nav a{text-decoration:none;color:var(--soft);transition:color .2s}.nav a:hover{color:var(--a2)}
+.lang{appearance:none;border:1px solid var(--line2);background:transparent;padding:0 30px 0 14px;min-height:44px;font:13px "JetBrains Mono",monospace;letter-spacing:.06em;border-radius:0;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:150px}
+.lang option{background:#0b0c0a}
+.cta{display:inline-flex;align-items:center;gap:10px;font:13px "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:0;background:var(--ink);color:var(--bg);padding:0 18px;min-height:44px;white-space:nowrap;transition:background .2s,color .2s}
+.cta i{width:7px;height:7px;border-radius:50%;background:var(--a);flex:none}
+.cta:hover{background:var(--a);color:#fff}.cta:hover i{background:#fff}
+.cta.on{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.cta.blue{background:var(--a);color:#fff;padding:0 24px;min-height:52px}.cta.blue:hover{background:var(--ink);color:var(--bg)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);min-height:52px;padding:0 22px}.cta.ghost:hover{border-color:var(--a);background:transparent;color:var(--ink)}
+@media(max-width:900px){.nav{display:none}}
+@media(max-width:600px){header .wrap{height:64px;gap:8px}.logo b{font-size:14px;letter-spacing:.18em}.logo svg{width:26px;height:26px}.lang{max-width:70px;padding:0 22px 0 10px;font-size:12px}.cta{padding:0 12px;font-size:11px}}
+</style>
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Polyclank home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3.5v4" stroke="#E9E5D9" stroke-width="1.8"/>
+        <circle class="an" cx="16" cy="3" r="2.2" fill="#7B4FE0"/>
+        <path d="M5 8h22v16H14l-5 5v-5H5z" stroke="#E9E5D9" stroke-width="2"/>
+        <rect class="ey" x="10" y="13" width="4" height="4" fill="#7B4FE0"/>
+        <rect class="ey" x="18" y="13" width="4" height="4" fill="#7B4FE0"/>
+      </svg>
+      <b>POLYCLANK</b>
+    </a>
+    <nav class="nav">
+      <a href="#terminal" data-i="n_term">Terminal</a>
+      <a href="#terminal" data-go="lounge" data-i="nav_lounge">Lounge</a>
+      <a href="#how" data-i="n_how">How it works</a>
+    </nav>
+    <select class="lang" id="lang" aria-label="Language"></select>
+    <button class="cta" id="wallet"><i></i><span data-i="connect">Connect wallet</span></button>
+  </div>
+</header>
+
+<style>
+.hero .wrap{display:flex;flex-wrap:wrap;gap:32px;padding-top:44px;padding-bottom:36px;align-items:stretch}
+.hl{flex:1 1 520px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.eyebrow{font:12px "JetBrains Mono",monospace;color:var(--mut);display:flex;gap:10px;align-items:center;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow i{width:8px;height:8px;background:var(--a);animation:blink 1.6s steps(1) infinite;flex:none}
+.hero h1{margin:0;font:400 clamp(48px,6vw,92px)/.95 "Instrument Serif",serif;letter-spacing:-.02em}
+.hero h1 em{color:var(--a2)}
+.hsay{font:14px "JetBrains Mono",monospace;color:var(--soft);display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:10px 14px;align-self:flex-start;background:rgba(5,6,5,.6);min-height:46px}
+.hsay b{font-weight:400;color:var(--ink);display:inline-block;transition:opacity .35s,transform .35s}
+.hsay b.sw{opacity:0;transform:translateY(-6px)}
+.hsay span{color:var(--a2)}
+.eco{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:7px 16px 7px 7px;border:1px solid var(--line);background:rgba(5,6,5,.6);font:12px "JetBrains Mono",monospace;letter-spacing:.08em;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.eco:hover{border-color:var(--a);color:var(--ink)}
+.eco img{width:30px;height:30px;display:block;flex:none}
+.eco span span{color:var(--mut)}
+.hrow{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-end;justify-content:space-between}
+.hrow p{margin:0;max-width:420px;font-size:17px;color:var(--soft)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:16px 12px 0 0}
+.stats b{display:block;font:400 clamp(34px,4vw,52px)/1 "Instrument Serif",serif}
+.stats small{font:11px "JetBrains Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.globe{flex:1 1 460px;position:relative;min-height:540px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 55%,rgba(123,79,224,.13),transparent 62%)}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gl{position:absolute;left:16px;right:16px;display:flex;justify-content:space-between;font:11px "JetBrains Mono",monospace;color:var(--mut);pointer-events:none;letter-spacing:.06em;text-transform:uppercase;gap:10px}
+.gl.t{top:14px}.gl.b{bottom:14px}
+.gl i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--up);margin-inline-end:6px;vertical-align:1px;animation:blink 1.2s steps(1) infinite}
+.crn{position:absolute;width:12px;height:12px;border-color:var(--a);border-style:solid;border-width:0}
+.crn.a{top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}.crn.b{top:-1px;right:-1px;border-top-width:1px;border-right-width:1px}.crn.c{bottom:-1px;left:-1px;border-bottom-width:1px;border-left-width:1px}.crn.d{bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
+@media(max-width:900px){.globe{min-height:380px}body:not([data-view=market]) .hero,body:not([data-view=market]) .tape,body:not([data-view=market]) #how{display:none}}
+@media(max-width:600px){.hero .wrap{padding-top:26px;gap:26px}.hl{gap:24px}.globe{min-height:330px}.hrow p{font-size:16px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hl">
+      <div class="eyebrow"><i></i><span data-i="eyebrow">Multilingual trading floor / on Base</span></div>
+      <h1><span data-i="h1a">Every language.</span> <em data-i="h1b">One</em> <span data-i="h1c">trading floor.</span></h1>
+      <a class="eco" href="https://www.clanker.world" target="_blank" rel="noopener"><img src="assets/clanker.jpg" alt="Clanker logo" width="30" height="30"><span><span data-i="eco1">BUILT FOR</span> CLANKER ON BASE</span></a>
+      <div class="hsay" aria-live="off"><b id="sayA">gm, anyone in $DIAL?</b><span>→</span><b id="sayB">gm, ¿alguien en $DIAL?</b></div>
+      <div class="hrow">
+        <p data-i="hero_p">Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.</p>
+        <div class="btns">
+          <a class="cta blue" href="#terminal" data-i="open">Open terminal</a>
+          <a class="cta ghost" href="#terminal" data-go="lounge" data-i="join">Join the lounge</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b id="sTok">—</b><small data-i="s_tok">Tokens tracked</small></div>
+        <div><b id="sOn">—</b><small data-i="s_on">In the lounge</small></div>
+        <div><b id="sLang">13</b><small data-i="s_lang">Languages</small></div>
+      </div>
+    </div>
+    <div class="globe" id="globeBox">
+      <canvas id="globe" role="img" aria-label="A rotating globe of points with messages travelling between cities, each arriving translated"></canvas>
+      <i class="crn a"></i><i class="crn b"></i><i class="crn c"></i><i class="crn d"></i>
+      <div class="gl t"><span><i></i><span data-i="routes">Live routes</span></span><span>BASE · 8453</span></div>
+      <div class="gl b"><span id="gRoute">NYC → TYO</span><span id="gCount" class="num">000</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tape{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;height:44px;display:flex;align-items:center;background:rgba(5,6,5,.6);font:13px "JetBrains Mono",monospace}
+.tape div{display:inline-flex;flex:none;gap:36px;padding-inline-start:36px;animation:marq 70s linear infinite}
+.tape div>span{flex:none;display:inline-flex;gap:8px}
+.tape:hover div{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="tape" id="tape" aria-hidden="true"><div></div></div>
+
+<style>
+.sec{padding-block:64px 24px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.shead small{display:block;font:12px "JetBrains Mono",monospace;color:var(--a2);margin-bottom:10px;letter-spacing:.06em}
+.shead h2{margin:0;font:400 clamp(38px,4.6vw,64px)/1 "Instrument Serif",serif;letter-spacing:-.01em}
+.term{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.pane{border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);position:relative}
+.pane::before{content:"";position:absolute;inset:-1px;pointer-events:none;background:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),rgba(123,79,224,.55),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:1px;opacity:.9}
+.ptop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line2);overflow-x:auto}
+.seg button{border:0;background:none;padding:0 16px;min-height:40px;font:12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);white-space:nowrap;flex:1;transition:color .2s,background .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.search{flex:1 1 220px;border:1px solid var(--line2);background:transparent;border-radius:0;padding:0 14px;min-height:42px;font-size:16px}
+.fs{font:11px "JetBrains Mono",monospace;color:var(--mut);display:flex;align-items:center;gap:8px;padding:10px 14px 0;text-transform:uppercase;letter-spacing:.05em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mut);flex:none}
+.dot.live{background:var(--up);box-shadow:0 0 0 0 var(--up);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}}
+.rows{list-style:none;margin:0;padding:6px 6px 10px}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) 92px 92px 82px;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;position:relative}
+.row::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--a);transform:scaleY(0);transition:transform .25s}
+.row:hover{background:rgba(233,229,217,.035)}.row:hover::after,.row.sel::after{transform:none}
+.row.sel{background:rgba(123,79,224,.07)}
+.row.flash{animation:flash 1.1s}
+@keyframes flash{from{background:rgba(123,79,224,.28)}}
+.hdr{cursor:default;font:11px "JetBrains Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;padding-block:8px}.hdr:hover{background:none}.hdr::after{display:none}
+.av{width:40px;height:40px;display:grid;place-items:center;font:500 13px "JetBrains Mono",monospace;color:#fff;overflow:hidden;position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tk b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk small{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.r{text-align:end;font-size:14px}
+.chg{text-align:end;font-size:14px}
+.skel{height:63px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,rgba(233,229,217,.05),transparent);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media(max-width:900px){.term{grid-template-columns:minmax(0,1fr)}body[data-view=market] #comms{display:none}body:not([data-view=market]) #market{display:none}body:not([data-view=market]) .shead{display:none}.sec{padding-top:40px}body:not([data-view=market]) .sec{padding-top:16px}}
+@media(max-width:600px){.row{grid-template-columns:38px minmax(0,1fr) 76px 72px;gap:10px}.row .hv{display:none}.r,.chg{font-size:13px}}
+</style>
+<section class="sec" id="terminal">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><small>[ 01 ]</small><h2 data-i="t_term">The terminal</h2></div>
+      <span class="eyebrow"><span data-i="keys">Press / to search · 1–4 to switch tabs</span></span>
+    </div>
+    <div class="term">
+      <section class="pane rv" id="market">
+        <div class="ptop">
+          <div class="seg" role="tablist" id="modes">
+            <button role="tab" data-m="trending" aria-selected="true" data-i="tab_trending">Trending</button>
+            <button role="tab" data-m="bull" aria-selected="false" data-i="tab_bull">Bullish</button>
+            <button role="tab" data-m="bear" aria-selected="false" data-i="tab_bear">Bearish</button>
+            <button role="tab" data-m="new" aria-selected="false" data-i="tab_new">New</button>
+          </div>
+          <input class="search" id="q" type="search" autocomplete="off" data-ph="search" placeholder="Search name, ticker or 0x…">
+        </div>
+        <div class="fs"><span class="dot" id="fdot"></span><span id="fstate">…</span><span style="margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px"><img src="assets/clanker.jpg" alt="" width="16" height="16" style="width:16px;height:16px;display:block"><span data-i="powered">Powered by Clanker API</span></span></div>
+        <div id="detail"></div>
+        <ul class="rows" id="rows">
+          <li class="row hdr"><span></span><span data-i="col_token">Token</span><span class="r" data-i="col_mcap">Mcap</span><span class="r hv" data-i="col_vol">Vol 24h</span><span class="chg" data-i="col_chg">24h</span></li>
+        </ul>
+      </section>
+
+<style>
+#comms{position:sticky;top:96px;display:flex;flex-direction:column;height:calc(100vh - 120px);min-height:540px;max-height:860px}
+.cinfo{padding:10px 14px;font:11px "JetBrains Mono",monospace;color:var(--mut);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.04em}
+.chip{border:1px solid var(--line2);padding:1px 7px;color:var(--soft)}
+.log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.msg{max-width:88%;align-self:flex-start;animation:min .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes min{from{opacity:0;transform:translateY(8px)}}
+.msg .who{font:11px "JetBrains Mono",monospace;color:var(--mut);margin-bottom:4px;display:flex;gap:6px;align-items:center}
+.msg .who i{width:7px;height:7px;display:inline-block;flex:none}
+.bub{background:rgba(233,229,217,.05);border:1px solid var(--line);padding:10px 13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.msg.me{align-self:flex-end}.msg.me .who{justify-content:flex-end}
+.msg.me .bub{background:var(--a);border-color:var(--a);color:#fff}
+.msg.bot .bub{border-left:2px solid var(--a)}
+.tr{font:11px "JetBrains Mono",monospace;color:var(--mut);margin-top:5px;background:none;border:0;padding:0;text-decoration:underline dotted;text-underline-offset:3px}
+.typing span{display:inline-block;width:5px;height:5px;background:var(--a2);margin:0 2px;animation:bl 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.15}}
+.sugg{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto}
+.sugg button{flex:none;border:1px solid var(--line2);background:transparent;padding:0 12px;min-height:36px;font-size:13px;color:var(--soft);transition:border-color .2s,color .2s}
+.sugg button:hover{border-color:var(--a);color:var(--ink)}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.compose input{flex:1;border:1px solid var(--line2);background:transparent;border-radius:0;padding:0 14px;min-height:48px;font-size:16px}
+.compose input:focus{border-color:var(--a);outline:0}
+.compose input.nick{flex:0 0 100px;padding:0 10px;font:13px "JetBrains Mono",monospace}
+.send{border:0;width:48px;height:48px;background:var(--a);color:#fff;display:grid;place-items:center;flex:none;transition:background .2s}
+.send:hover{background:var(--a2)}
+.send svg{width:20px;height:20px}
+.note{font-size:12px;color:var(--mut);padding:0 14px 10px}
+@media(max-width:900px){#comms{position:static;height:calc(100vh - 170px);min-height:480px}#comms .ptop{display:none}}
+</style>
+      <aside class="pane rv" id="comms">
+        <div class="ptop"><div class="seg" role="tablist" style="flex:1">
+          <button role="tab" data-c="agent" aria-selected="true" data-i="nav_agent">Agent</button>
+          <button role="tab" data-c="lounge" aria-selected="false" data-i="nav_lounge">Lounge</button>
+        </div></div>
+        <div id="agentBox" style="display:contents">
+          <div class="cinfo"><span class="dot live"></span><span data-i="agent_info">Reads the live Clanker feed · replies in your language</span></div>
+          <div class="log" id="alog" aria-live="polite"></div>
+          <div class="sugg" id="asugg"></div>
+          <form class="compose" id="aform">
+            <input id="ain" autocomplete="off" data-ph="agent_ph" placeholder="Ask about a token, a trend, anything…">
+            <button class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          </form>
+        </div>
+        <div id="loungeBox" style="display:none">
+          <div class="cinfo"><span class="dot" id="ldot"></span><span id="lstate">…</span><span id="lchips" style="display:flex;gap:4px;flex-wrap:wrap"></span></div>
+          <div class="log" id="llog" aria-live="polite"></div>
+          <div class="note" data-i="lounge_note">Public room. Messages are translated for each reader. Never share seed phrases or keys.</div>
+          <form class="compose" id="lform">
+            <input class="nick" id="nick" maxlength="16" autocomplete="off" data-ph="nick" placeholder="Name">
+            <input id="lin" maxlength="400" autocomplete="off" data-ph="lounge_ph" placeholder="Say gm to the world…">
+            <button class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.dcard{border-bottom:1px solid var(--line);padding:18px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:linear-gradient(180deg,rgba(123,79,224,.08),transparent);animation:min .4s cubic-bezier(.2,.7,.2,1)}
+.dtop{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+.dtop h3{margin:0;font:400 40px/1 "Instrument Serif",serif}
+.dtop .x{margin-inline-start:auto;border:1px solid var(--line2);background:none;width:44px;height:44px;flex:none;font-size:20px}
+.dtop .x:hover{border-color:var(--a)}
+.addr{border:0;background:none;padding:2px 0;font-size:12px;color:var(--mut)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-content:start}
+.kv small{display:block;font:11px "JetBrains Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.kv b{font:400 28px/1.1 "Instrument Serif",serif}
+.read{grid-column:1/-1;font-size:14px;color:var(--soft);border-left:2px solid var(--a);padding:4px 12px}
+.trade{border:1px solid var(--line2);padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(5,6,5,.6)}
+.bs[data-s=sell][aria-selected=true]{background:var(--dn);color:#fff}
+.bs[data-s=buy][aria-selected=true]{background:var(--up);color:#04130b}
+.trade label{font:11px "JetBrains Mono",monospace;color:var(--mut);text-transform:uppercase}
+.trade input{width:100%;border:1px solid var(--line2);background:transparent;border-radius:0;padding:0 12px;min-height:48px;font-size:18px}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{border:1px solid var(--line2);background:transparent;padding:0 10px;min-height:36px;font:13px "JetBrains Mono",monospace}
+.quick button:hover{border-color:var(--a)}
+.go{display:flex;justify-content:center;text-decoration:none;background:var(--a);color:#fff;font:14px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em;padding:16px;transition:background .2s}
+.go:hover{background:var(--a2);color:#fff}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.links a,.links button{color:var(--soft);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+.links a:hover,.links button:hover{color:var(--a2)}
+@media(max-width:600px){.dcard{grid-template-columns:minmax(0,1fr)}.dtop h3{font-size:32px}}
+</style>
+
+<style>
+.supp{display:flex;gap:28px;align-items:flex-start;margin-top:56px;padding:30px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(123,79,224,.14),transparent 60%)}
+.supp img{width:96px;height:96px;flex:none;display:block}
+.supp small{font:12px "JetBrains Mono",monospace;color:var(--a2);letter-spacing:.06em}
+.supp h3{margin:12px 0 10px;font:400 clamp(30px,3.4vw,46px)/1.05 "Instrument Serif",serif}
+.supp p{margin:0;color:var(--soft);max-width:62ch}
+@media(max-width:600px){.supp{flex-direction:column;gap:18px;padding:20px}.supp img{width:64px;height:64px}}
+#how .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.step{padding:26px 24px 30px 0;border-right:1px solid var(--line);margin-right:24px}
+.step:last-child{border-right:0;margin-right:0}
+.step small{font:12px "JetBrains Mono",monospace;color:var(--a2)}
+.step h3{margin:14px 0 10px;font:400 34px/1.05 "Instrument Serif",serif}
+.step p{margin:0;color:var(--soft);max-width:36ch}
+.big{font:400 clamp(44px,8vw,120px)/.92 "Instrument Serif",serif;letter-spacing:-.02em;margin:70px 0 0;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.big em{color:var(--a2)}
+@media(max-width:760px){#how .steps{grid-template-columns:minmax(0,1fr)}.step{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-right:0}}
+</style>
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="shead rv"><div><small>[ 02 ]</small><h2 data-i="n_how">How it works</h2></div></div>
+    <div class="steps">
+      <div class="step rv"><small>01</small><h3 data-i="h_1">Ask the agent</h3><p data-i="p_1">It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.</p></div>
+      <div class="step rv"><small>02</small><h3 data-i="h_2">Talk to the world</h3><p data-i="p_2">The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.</p></div>
+      <div class="step rv"><small>03</small><h3 data-i="h_3">Trade on Base</h3><p data-i="p_3">Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.</p></div>
+    </div>
+    <div class="supp rv">
+      <img src="assets/clanker.jpg" alt="Clanker logo" width="96" height="96">
+      <div>
+        <small>[ 03 ] <span data-i="sup_k">FOR THE CLANKER COMMUNITY</span></small>
+        <h3 data-i="sup_h">Fewer tickets for the team. Faster answers for everyone.</h3>
+        <p data-i="sup_p">Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.</p>
+      </div>
+    </div>
+    <p class="big rv"><span data-i="big1">Say it once.</span><br><em data-i="big2">Heard everywhere.</em></p>
+  </div>
+</section>
+
+<style>
+footer{padding:28px 0 40px;font:12px "JetBrains Mono",monospace;color:var(--mut)}
+footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-between}
+.bnav{display:none}
+@media(max-width:900px){
+ footer{padding-bottom:100px}
+ .bnav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(5,6,5,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bnav button{border:0;background:none;min-height:60px;font:12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);position:relative}
+ .bnav button[aria-current=true]{color:var(--ink)}
+ .bnav button[aria-current=true]::before{content:"";position:absolute;top:-1px;left:28%;right:28%;height:2px;background:var(--a)}
+ .bnav em{position:absolute;top:14px;margin-inline-start:4px;width:7px;height:7px;border-radius:50%;background:var(--a);display:none}
+ .bnav em.on{display:inline-block}
+}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;font:13px "JetBrains Mono",monospace;opacity:0;transition:.25s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<footer><div class="wrap">
+  <span style="display:inline-flex;align-items:center;gap:8px"><img src="assets/clanker.jpg" alt="" width="16" height="16" style="width:16px;height:16px;display:block">POLYCLANK · BUILT FOR CLANKER ON BASE</span>
+  <span data-i="foot_data">Token data: Clanker API. Swaps route through Uniswap.</span>
+  <span data-i="foot_aff">Independent community project — not operated or endorsed by Clanker.</span>
+  <span data-i="foot_nfa">Meme tokens are extremely risky. Nothing here is financial advice.</span>
+</div></footer>
+</div>
+
+<nav class="bnav" id="bnav">
+  <button data-v="market" aria-current="true" data-i="nav_market">Market</button>
+  <button data-v="agent" aria-current="false"><span data-i="nav_agent">Agent</span></button>
+  <button data-v="lounge" aria-current="false"><span data-i="nav_lounge">Lounge</span><em id="lbadge"></em></button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('polyclank:'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('polyclank:'+k,JSON.stringify(v))}catch{}}};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{if(sessionStorage.getItem('pc-seen'))document.documentElement.classList.add('seen');sessionStorage.setItem('pc-seen','1')}catch{}
+
+/* ---------- languages + UI text ---------- */
+const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['tr','Türkçe'],['vi','Tiếng Việt'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['ja','日本語'],['ko','한국어']];
+const MM={zh:'zh-CN'};
+const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–4 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through Uniswap.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'BUILT FOR',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.'};
+const DICT={en:EN};
+let lang=store.get('uiLang','en');if(!LANGS.some(l=>l[0]===lang))lang='en';
+const t=(k,v={})=>((DICT[lang]||{})[k]||EN[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+$('#sLang').textContent=LANGS.length;
+
+/* ---------- translation ---------- */
+const tcache=new Map(Object.entries(store.get('tc',{})));let tsave=0;
+async function translate(text,to,from='en'){
+  if(!text||!text.trim()||from===to)return text;
+  const key=from+'>'+to+':'+text;
+  if(tcache.has(key))return tcache.get(key);
+  const p=new URLSearchParams({q:text.slice(0,480),langpair:(MM[from]||from)+'|'+(MM[to]||to)});
+  for(const u of['/api/translate?','https://api.mymemory.translated.net/get?']){
+    try{
+      const r=await fetch(u+p,{signal:AbortSignal.timeout(7000)});
+      if(!r.ok)continue;
+      const j=await r.json();
+      const out=j.responseData?.translatedText||j.text;
+      if(out&&!/MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(out)){
+        const clean=out.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+        tcache.set(key,clean);
+        clearTimeout(tsave);tsave=setTimeout(()=>store.set('tc',Object.fromEntries([...tcache].slice(-400))),800);
+        return clean;
+      }
+    }catch{}
+  }
+  return null;
+}
+async function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  if(!DICT[lang]){
+    const out={};
+    await Promise.all(Object.keys(EN).map(async k=>{
+      const keep=EN[k].match(/\{\w+\}|\$[A-Z]+/g)||[];
+      const s=await translate(EN[k],lang,'en');
+      if(s&&keep.every(x=>s.includes(x)))out[k]=s;
+    }));
+    DICT[lang]=out;
+  }
+  $$('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  $$('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
+  renderSugg();renderWallet();renderFeedState();
+  if(sel)renderDetail();
+  relabelLounge();
+}
+
+/* ---------- formatting ---------- */
+const usd=n=>n==null||isNaN(n)?'—':'$'+(Math.abs(n)>=1e9?(n/1e9).toFixed(2)+'B':Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(1)+'K':n>=1?n.toFixed(2):n.toPrecision(3));
+const pct=n=>n==null||isNaN(n)?'—':(n>0?'+':'')+(Math.abs(n)>=1000?Math.round(n).toLocaleString('en-US'):n.toFixed(1))+'%';
+const price=n=>n==null||isNaN(n)?'—':n>=1?'$'+n.toFixed(4):'$'+n.toPrecision(3);
+const ago=d=>{if(!d)return'—';const s=(Date.now()-new Date(d))/1e3;if(isNaN(s))return'—';return s<3600?Math.max(1,Math.round(s/60))+'m':s<86400?Math.round(s/3600)+'h':Math.round(s/86400)+'d'};
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const AVC=['#7B4FE0','#2a1d4d','#2b2c27','#A889FF','#3a1f6f','#44423b'];
+const short=a=>a?a.slice(0,6)+'…'+a.slice(-4):'';
+
+/* ---------- market ---------- */
+const MODES={trending:{sortBy:'volume-h24',sort:'desc'},bull:{sortBy:'price-percent-h24',sort:'desc'},bear:{sortBy:'price-percent-h24',sort:'asc'},new:{sort:'desc'}};
+const cache={};let mode='trending',live=null,sel=null,lastChg={},shown=[];
+function norm(x){
+  const m=x.related?.market||x.market||x.marketData||{};
+  const n=k=>{const v=m[k]??x[k];return v==null||v===''?null:Number(v)};
+  return{addr:x.contract_address||x.address,name:x.name||'Unknown',sym:(x.symbol||'?').toUpperCase(),img:x.img_url||x.image_url||x.image||'',created:x.created_at||x.deployed_at||null,mcap:n('marketCap'),vol:n('volume24h'),chg:n('priceChangePercent24h'),price:n('priceUsd'),liq:n('liquidityUsd')};
+}
+const SAMPLE=[['Sundial','DIAL',4.2e6,1.9e6,184],['Pierogi','PIRO',1.1e6,8.6e5,96],['Ferrous','FERR',9.8e6,2.4e6,41],['Low Tide','TIDE',3.3e5,2.1e5,312],['Quarry','QRY',2.7e6,6.1e5,-22],['Moth Club','MOTH',7.4e5,4.4e5,-48],['Paper Lamp','LAMP',1.6e6,3.2e5,12],['Gull','GULL',5.2e5,9.9e5,-61],['Okra','OKRA',2.2e5,1.4e5,58],['Saltbox','SALT',6.1e6,1.1e6,-9],['Kiln','KILN',8.8e4,7.2e4,420],['Halyard','HLYD',3.9e5,1.2e5,-33]].map(([name,sym,mcap,vol,chg],i)=>({addr:'0x'+(hue(sym)*2654435761>>>0).toString(16).padStart(8,'0').repeat(5),name,sym,img:'',created:new Date(Date.now()-(i*5+1)*36e5*(i%3?1:7)).toISOString(),mcap,vol,chg,price:mcap/1e11,liq:mcap*.14}));
+function sortFor(m,l){
+  if(m==='trending')return l.sort((a,b)=>(b.vol??0)-(a.vol??0));
+  if(m==='bull')return l.filter(x=>x.chg!=null).sort((a,b)=>b.chg-a.chg);
+  if(m==='bear')return l.filter(x=>x.chg!=null).sort((a,b)=>a.chg-b.chg);
+  return l.sort((a,b)=>new Date(b.created||0)-new Date(a.created||0));
+}
+function sample(m,q){
+  let l=[...SAMPLE];
+  if(q){const s=q.toLowerCase().replace('$','');l=l.filter(x=>x.name.toLowerCase().includes(s)||x.sym.toLowerCase().includes(s)||x.addr===q)}
+  return sortFor(m,l);
+}
+async function fetchTokens(m,q=''){
+  const p=new URLSearchParams({chainId:8453,includeMarket:'true',limit:20,...MODES[m]});
+  if(q)p.set('q',q);
+  for(const base of['/api/clanker?','https://www.clanker.world/api/tokens?']){
+    try{
+      const r=await fetch(base+p,{signal:AbortSignal.timeout(9000)});
+      if(!r.ok)continue;
+      const j=await r.json();
+      const arr=j.data||j.tokens||[];
+      if(!Array.isArray(arr))continue;
+      live=true;
+      if(j.total)countTo($('#sTok'),Number(j.total));
+      let l=arr.map(norm).filter(x=>x.addr);
+      if(m==='bull'){const f=l.filter(x=>x.chg>0);if(f.length>3)l=f}
+      if(m==='bear'){const f=l.filter(x=>x.chg<0);if(f.length>3)l=f}
+      if(m==='new')l=sortFor('new',l);
+      return l;
+    }catch{}
+  }
+  live=false;
+  if($('#sTok').textContent==='—')countTo($('#sTok'),SAMPLE.length);
+  return sample(m,q);
+}
+function renderFeedState(){
+  $('#fdot').className='dot'+(live?' live':'');
+  $('#fstate').textContent=live==null?'…':live?t('live'):t('sample');
+}
+function avatar(x,size){
+  const c=AVC[hue(x.sym)%AVC.length];
+  return`<span class="av" style="background:${c}${size?`;width:${size}px;height:${size}px`:''}">${esc(x.sym.slice(0,2))}${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
+}
+function rowHTML(x){
+  const cls=x.chg==null?'':x.chg>=0?'up':'dn';
+  return`<li class="row${sel&&sel.addr===x.addr?' sel':''}" data-a="${esc(x.addr)}" tabindex="0">${avatar(x)}
+  <span class="tk"><b>$${esc(x.sym)}</b><small>${esc(x.name)} · ${esc(ago(x.created))}</small></span>
+  <span class="r num">${esc(usd(x.mcap))}</span><span class="r num hv">${esc(usd(x.vol))}</span>
+  <span class="chg num ${cls}">${esc(pct(x.chg))}</span></li>`;
+}
+let qTimer=0,reqId=0;
+async function loadMarket(silent){
+  const id=++reqId,q=$('#q').value.trim();
+  const hdr=$('#rows .hdr').outerHTML;
+  if(!silent)$('#rows').innerHTML=hdr+'<li class="skel"></li>'.repeat(8);
+  const list=await fetchTokens(mode,q);
+  if(id!==reqId)return;
+  if(!q)cache[mode]=list;
+  shown=list;
+  $('#rows').innerHTML=hdr+(list.length?list.map(rowHTML).join(''):`<li class="row hdr">${esc(t('empty'))}</li>`);
+  if(silent)list.forEach(x=>{if(lastChg[x.addr]!=null&&lastChg[x.addr]!==x.chg)$(`.row[data-a="${CSS.escape(x.addr)}"]`)?.classList.add('flash')});
+  list.forEach(x=>lastChg[x.addr]=x.chg);
+  renderFeedState();
+  if(mode==='trending'&&!q)renderTape(list);
+}
+function renderTape(l){
+  const h=l.slice(0,16).map(x=>`<span><b style="font-weight:500">$${esc(x.sym)}</b><span class="${x.chg>=0?'up':'dn'}">${esc(pct(x.chg))}</span><span style="color:var(--mut)">${esc(usd(x.mcap))}</span></span>`).join('');
+  $('#tape div').innerHTML=h+h;
+}
+function findToken(a){for(const k in cache){const f=cache[k]?.find(x=>x.addr===a);if(f)return f}return null}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});
+function setMode(m){mode=m;$$('#modes [data-m]').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));loadMarket()}
+$('#q').addEventListener('input',()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>loadMarket(),350)});
+$('#rows').addEventListener('click',e=>{const r=e.target.closest('.row[data-a]');if(r)openToken(r.dataset.a)});
+$('#rows').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.row[data-a]');if(r)openToken(r.dataset.a)}});
+
+/* ---------- token detail + trade ---------- */
+let side='buy',amt='0.05';
+function openToken(a){
+  sel=findToken(a)||shown.find(x=>x.addr===a)||null;
+  if(!sel){fetchTokens(mode,a).then(l=>{sel=l[0]||null;renderDetail()});return}
+  renderDetail();
+  $$('.row').forEach(r=>r.classList.toggle('sel',r.dataset.a===a));
+  $('#market').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+function swapUrl(){
+  const x=sel;
+  const p=side==='buy'?{inputCurrency:'ETH',outputCurrency:x.addr}:{inputCurrency:x.addr,outputCurrency:'ETH'};
+  const q=new URLSearchParams({chain:'base',...p,exactField:'input'});
+  if(amt&&Number(amt)>0)q.set('exactAmount',amt);
+  return'https://app.uniswap.org/swap?'+q;
+}
+function readFor(x){
+  const r=[];
+  if(x.chg!=null&&x.chg>100)r.push('Up more than 2× in 24h — late entries get punished fast.');
+  else if(x.chg!=null&&x.chg>20)r.push('Strong 24h momentum.');
+  else if(x.chg!=null&&x.chg<-30)r.push('Heavy selling in the last 24h.');
+  if(x.mcap&&x.vol&&x.vol/x.mcap>.6)r.push('Very high turnover vs market cap — expect big swings.');
+  if(x.liq!=null&&x.liq<15000)r.push('Thin liquidity: use small size and watch slippage.');
+  if(x.created&&Date.now()-new Date(x.created)<6*36e5)r.push('Launched in the last few hours.');
+  return r.join(' ')||'Nothing unusual in the numbers right now.';
+}
+function renderDetail(){
+  const x=sel;if(!x){$('#detail').innerHTML='';return}
+  $('#detail').innerHTML=`<div class="dcard">
+   <div class="dtop">${avatar(x,52)}
+     <div><h3>$${esc(x.sym)}</h3><button class="addr num" id="cp">${esc(short(x.addr))} · copy</button></div>
+     <button class="x" id="dx" aria-label="Close">×</button></div>
+   <div class="kv">
+     <div><small>${esc(t('price'))}</small><b class="num" style="font-size:20px">${esc(price(x.price))}</b></div>
+     <div><small>${esc(t('chg'))}</small><b class="${x.chg>=0?'up':'dn'}">${esc(pct(x.chg))}</b></div>
+     <div><small>${esc(t('mcap'))}</small><b>${esc(usd(x.mcap))}</b></div>
+     <div><small>${esc(t('vol'))}</small><b>${esc(usd(x.vol))}</b></div>
+     <div><small>${esc(t('liq'))}</small><b>${esc(usd(x.liq))}</b></div>
+     <div><small>${esc(t('age'))}</small><b>${esc(ago(x.created))}</b></div>
+   </div>
+   <div class="trade">
+     <div class="seg"><button class="bs" data-s="buy" aria-selected="${side==='buy'}">${esc(t('buy'))}</button><button class="bs" data-s="sell" aria-selected="${side==='sell'}">${esc(t('sell'))}</button></div>
+     <label for="amt">${esc(t('amount'))} (${side==='buy'?'ETH':'$'+esc(x.sym)})</label>
+     <input id="amt" class="num" inputmode="decimal" value="${esc(amt)}">
+     <div class="quick">${(side==='buy'?['0.01','0.05','0.1','0.5']:[]).map(v=>`<button data-q="${v}">${v}</button>`).join('')}</div>
+     <a class="go" id="go" href="${esc(swapUrl())}" target="_blank" rel="noopener">${esc(t(side==='buy'?'go_buy':'go_sell',{s:'$'+x.sym}))} ↗</a>
+     <div class="links">
+       <button id="askA">${esc(t('ask'))} →</button>
+       <a href="https://www.clanker.world/clanker/${esc(x.addr)}" target="_blank" rel="noopener">Clanker</a>
+       <a href="https://dexscreener.com/base/${esc(x.addr)}" target="_blank" rel="noopener">DexScreener</a>
+       <a href="https://basescan.org/token/${esc(x.addr)}" target="_blank" rel="noopener">Basescan</a>
+     </div>
+   </div>
+   <div class="read" id="rd">${esc(readFor(x))}</div></div>`;
+  if(lang!=='en')translate(readFor(x),lang).then(s=>{if(s&&$('#rd'))$('#rd').textContent=s});
+}
+$('#detail').addEventListener('click',async e=>{
+  if(e.target.id==='go'&&acct&&chain!=='0x2105'){toast(t('wrongnet'));switchBase()}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='dx'){sel=null;renderDetail();$$('.row').forEach(r=>r.classList.remove('sel'))}
+  else if(b.id==='cp'){try{await navigator.clipboard.writeText(sel.addr);toast(t('copied'))}catch{toast(sel.addr)}}
+  else if(b.dataset.s){side=b.dataset.s;amt=side==='buy'?'0.05':'';renderDetail()}
+  else if(b.dataset.q){amt=b.dataset.q;renderDetail()}
+  else if(b.id==='askA'){setView('agent');askAgent('$'+sel.sym)}
+});
+$('#detail').addEventListener('input',e=>{if(e.target.id==='amt'){amt=e.target.value.replace(',','.');$('#go').href=swapUrl()}});
+
+/* ---------- wallet ---------- */
+let acct=null,chain=null,bal=null;
+function renderWallet(){
+  const b=$('#wallet'),s=b.querySelector('span'),narrow=innerWidth<600;
+  b.classList.toggle('on',!!acct);
+  s.textContent=acct?(bal!=null&&!narrow?bal.toFixed(3)+' ETH · ':'')+short(acct):narrow?t('connect').split(' ')[0]:t('connect');
+}
+async function switchBase(){
+  const eth=window.ethereum;if(!eth)return;
+  try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x2105'}]})}
+  catch(e){if(e&&e.code===4902){try{await eth.request({method:'wallet_addEthereumChain',params:[{chainId:'0x2105',chainName:'Base',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:['https://mainnet.base.org'],blockExplorerUrls:['https://basescan.org']}]})}catch{}}}
+}
+async function refreshBal(){
+  const eth=window.ethereum;if(!eth||!acct){renderWallet();return}
+  try{chain=await eth.request({method:'eth_chainId'});const w=await eth.request({method:'eth_getBalance',params:[acct,'latest']});bal=chain==='0x2105'?Number(BigInt(w))/1e18:null}catch{}
+  renderWallet();
+}
+$('#wallet').addEventListener('click',async()=>{
+  const eth=window.ethereum;
+  if(!eth){toast(t('nowallet'));return}
+  if(acct){try{await navigator.clipboard.writeText(acct);toast(t('copied'))}catch{}return}
+  try{const[a]=await eth.request({method:'eth_requestAccounts'});acct=a;await switchBase();await refreshBal();
+    eth.on?.('accountsChanged',x=>{acct=x[0]||null;refreshBal()});eth.on?.('chainChanged',()=>refreshBal());
+  }catch{}
+});
+
+/* ---------- views ---------- */
+let comms='agent';
+function setView(v){
+  document.body.dataset.view=v;
+  $$('#bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  if(v!=='market')setComms(v);
+  if(innerWidth<=900)scrollTo({top:0});
+}
+function setComms(c){
+  comms=c;
+  $$('#comms [data-c]').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===c));
+  $('#agentBox').style.display=c==='agent'?'contents':'none';
+  $('#loungeBox').style.display=c==='lounge'?'contents':'none';
+  if(c==='lounge'){$('#lbadge').classList.remove('on');const l=$('#llog');l.scrollTop=l.scrollHeight}
+}
+$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
+$('#comms .ptop').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setComms(b.dataset.c)});
+$$('[data-go]').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=900)setView(a.dataset.go);else setComms(a.dataset.go)}));
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;
+  if(e.key==='/'){e.preventDefault();$('#q').focus()}
+  const m={1:'trending',2:'bull',3:'bear',4:'new'}[e.key];if(m)setMode(m);
+});
+let tt=0;
+function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+
+/* ---------- agent ---------- */
+const ahist=[];
+function bubble(log,{who,me,bot,text,color}){
+  const d=document.createElement('div');
+  d.className='msg'+(me?' me':'')+(bot?' bot':'');
+  d.innerHTML=`<div class="who">${color?`<i style="background:${color}"></i>`:''}<span></span></div><div class="bub"></div>`;
+  d.querySelector('.who span').textContent=who;
+  d.querySelector('.bub').textContent=text;
+  const near=log.scrollHeight-log.scrollTop-log.clientHeight<160;
+  log.appendChild(d);
+  if(near||me)log.scrollTop=log.scrollHeight;
+  return d;
+}
+function renderSugg(){$('#asugg').innerHTML=['s1','s2','s3','s4'].map(k=>`<button>${esc(t(k))}</button>`).join('')}
+$('#asugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)askAgent(b.textContent)});
+$('#aform').addEventListener('submit',e=>{e.preventDefault();const v=$('#ain').value.trim();if(v){$('#ain').value='';askAgent(v)}});
+async function ensure(m){if(!cache[m])cache[m]=await fetchTokens(m);return cache[m]}
+function snapshot(){const o={};for(const k of['trending','bull','bear','new'])if(cache[k])o[k]=cache[k].slice(0,8).map(x=>({sym:x.sym,name:x.name,addr:x.addr,mcap:x.mcap,vol:x.vol,chg:x.chg,liq:x.liq,age:ago(x.created)}));if(sel)o.selected={sym:sel.sym,addr:sel.addr,mcap:sel.mcap,vol:sel.vol,chg:sel.chg,liq:sel.liq,age:ago(sel.created)};return o}
+async function askAgent(text){
+  bubble($('#alog'),{who:'you',me:true,text});
+  ahist.push({role:'user',content:text});
+  const typing=bubble($('#alog'),{who:'POLYCLANK AGENT',bot:true,text:''});
+  typing.querySelector('.bub').innerHTML='<span class="typing"><span></span><span></span><span></span></span>';
+  await Promise.all(['trending','bull','bear','new'].map(ensure));
+  let reply=null;
+  try{
+    const r=await fetch('/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message:text,lang,history:ahist.slice(-10,-1),market:snapshot()}),signal:AbortSignal.timeout(25000)});
+    if(r.ok){const j=await r.json();reply=j.reply||null}
+  }catch{}
+  if(!reply){const en=localAgent(text);reply=lang==='en'?en:(await translate(en,lang,'en'))||en}
+  typing.querySelector('.bub').textContent=reply;
+  ahist.push({role:'assistant',content:reply});
+  const l=$('#alog');l.scrollTop=l.scrollHeight;
+}
+const RX={
+  hi:/^(hi|hey|hello|hola|ola|olá|bonjour|hallo|merhaba|xin chào|привет|مرحبا|你好|こんにちは|안녕|gm|yo|sup)\b/i,
+  trend:/trend|hot|popular|viral|热|トレンド|인기|тренд|tendenc|en vogue/i,
+  bull:/bull|gain|pump|up\b|moon|green|涨|上昇|상승|рост|sub(e|iendo)|hausse/i,
+  bear:/bear|dump|down|loss|red\b|rug|跌|下落|하락|паден|baja|cae|baisse/i,
+  fresh:/new|fresh|launch|新|新しい|신규|нов|nuevo|nouveau/i,
+  help:/help|how|what can/i,
+  buy:/buy|sell|swap|trade|trading/i
+};
+const listLine=(l,n=5)=>(l||[]).slice(0,n).map((x,i)=>`${i+1}. $${x.sym} ${pct(x.chg)} · mcap ${usd(x.mcap)} · vol ${usd(x.vol)}`).join('\n');
+function localAgent(q){
+  const all=Object.values(cache).flat();
+  const m=q.match(/\b0x[a-f0-9]{40}\b/i)||q.match(/\$([a-z0-9]{2,12})/i);
+  let tok=null;
+  if(m){const k=m[0].startsWith('0x')?m[0].toLowerCase():m[1].toUpperCase();tok=all.find(x=>x.sym===k||x.addr?.toLowerCase()===k)||null}
+  if(!tok){const w=q.toUpperCase().split(/[^A-Z0-9]+/).filter(x=>x.length>=3);tok=all.find(x=>w.includes(x.sym))||null}
+  if(tok)return`$${tok.sym} (${tok.name})\nPrice ${price(tok.price)} · 24h ${pct(tok.chg)}\nMcap ${usd(tok.mcap)} · Vol 24h ${usd(tok.vol)} · Liquidity ${usd(tok.liq)}\nAge ${ago(tok.created)}\n\nRead: ${readFor(tok)}\n\nOpen it in the terminal to buy or sell on Base.`;
+  if(m)return`I can't find ${m[0]} in the current Clanker feed. Paste the full 0x address into the search box and I'll pick it up.`;
+  if(RX.bear.test(q))return`Biggest 24h drops on Clanker right now:\n${listLine(cache.bear)}\n\nCatching a falling knife is how most meme money is lost — wait for volume to come back first.`;
+  if(RX.bull.test(q))return`Top 24h gainers on Clanker:\n${listLine(cache.bull)}\n\nCompare volume to market cap. Gains on tiny volume fade fast.`;
+  if(RX.fresh.test(q))return`Freshest Clanker launches on Base:\n${listLine(cache.new)}\n\nBrand-new tokens have no history. Check liquidity and the deployer before you buy.`;
+  if(RX.trend.test(q))return`Most traded on Clanker in the last 24h:\n${listLine(cache.trending)}\n\nDrop any ticker (like $${cache.trending?.[0]?.sym||'DEGEN'}) and I'll break it down.`;
+  if(RX.buy.test(q))return`Pick a token in the terminal, choose Buy or Sell, set the amount and hit the blue button. The swap opens on Uniswap with Base and the token prefilled — you confirm in your own wallet. Polyclank never holds your funds.`;
+  if(RX.hi.test(q.trim()))return EN.hello;
+  if(RX.help.test(q))return`I can:\n· show what's trending, pumping, dumping or just launched\n· break down any ticker ($NAME) or 0x address\n· walk you through trading it on Base\n\nThe Lounge lets you talk with people anywhere — every message is translated into your language.`;
+  return`I read the Clanker feed, so I'm sharpest on market questions. Try "what's trending", "top gainers", "new launches" or a ticker like $${cache.trending?.[0]?.sym||'DEGEN'}.`;
+}
+
+/* ---------- lounge (public Nostr relays, no backend) ---------- */
+const RELAYS=['wss://relay.damus.io','wss://nos.lol','wss://relay.primal.net','wss://relay.nostr.band'];
+const TAG='polyclank-lounge-v1',KIND=42;
+let N=null,sk=null,me=null,offline=false,lastSend=0;
+const socks=new Map(),seen=new Set(),people=new Map(),lmsgs=[];
+const COLORS=['#7B4FE0','#45d98e','#E9E5D9','#ff5a4a','#c9a227','#3fc7d9','#a07cff'];
+$('#nick').value=store.get('nick','')||('anon'+Math.floor(Math.random()*900+100));
+$('#nick').addEventListener('change',e=>store.set('nick',e.target.value.trim().slice(0,16)));
+function lstatus(){
+  const n=[...socks.values()].filter(s=>s.readyState===1).length;
+  $('#ldot').className='dot'+(n?' live':'');
+  $('#lstate').textContent=offline?t('l_off'):t('l_live',{n});
+  const cut=Date.now()/1e3-1800,on=[...people.values()].filter(p=>p.t>cut).length;
+  $('#sOn').textContent=offline?'—':on||0;
+  const langs=[...new Set(lmsgs.slice(-40).map(m=>m.lang))];
+  $('#lchips').innerHTML=langs.map(l=>`<span class="chip">${esc(l.toUpperCase())}</span>`).join('');
+}
+async function showMsg(m){
+  if(seen.has(m.id))return;seen.add(m.id);lmsgs.push(m);
+  const mine=m.pk===me,col=COLORS[hue(m.pk||m.nick)%COLORS.length];
+  const d=bubble($('#llog'),{who:m.nick+' · '+m.lang.toUpperCase()+' · '+new Date(m.at*1e3).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),me:mine,text:m.text,color:col});
+  d.dataset.lang=m.lang;d.dataset.orig=m.text;
+  if(comms!=='lounge'||document.body.dataset.view==='market')$('#lbadge').classList.add('on');
+  if(m.lang!==lang&&!mine)await localize(d);
+  lstatus();
+}
+async function localize(d){
+  const from=d.dataset.lang,orig=d.dataset.orig;
+  d.querySelector('.tr')?.remove();
+  if(from===lang){d.querySelector('.bub').textContent=orig;return}
+  const s=await translate(orig,lang,from);
+  if(!s||s===orig)return;
+  d.querySelector('.bub').textContent=s;
+  const b=document.createElement('button');b.className='tr';
+  const L=(LANGS.find(l=>l[0]===from)||[from,from])[1];
+  b.textContent=t('from',{l:L})+' · '+t('orig');
+  b.onclick=()=>{const bb=d.querySelector('.bub');bb.textContent=bb.textContent===orig?s:orig};
+  d.appendChild(b);
+}
+function relabelLounge(){$$('#llog .msg:not(.me)').forEach(d=>{if(d.dataset.orig)localize(d)});lstatus()}
+function onEvent(ev){
+  if(!ev||ev.kind!==KIND||typeof ev.content!=='string')return;
+  const tg=k=>(ev.tags||[]).find(x=>x[0]===k)?.[1];
+  if(tg('t')!==TAG)return;
+  const l=(tg('l')||'en').slice(0,5),text=ev.content.slice(0,400).trim();if(!text)return;
+  people.set(ev.pubkey,{t:Math.max(people.get(ev.pubkey)?.t||0,ev.created_at)});
+  showMsg({id:ev.id,pk:ev.pubkey,nick:(tg('n')||'anon').slice(0,16),lang:LANGS.some(x=>x[0]===l)?l:'en',text,at:ev.created_at});
+}
+function openRelay(url){
+  let ws;try{ws=new WebSocket(url)}catch{return}
+  socks.set(url,ws);
+  ws.onopen=()=>{ws.send(JSON.stringify(['REQ','pc'+Math.random().toString(36).slice(2,7),{kinds:[KIND],'#t':[TAG],since:Math.floor(Date.now()/1e3)-3*86400,limit:60}]));offline=false;lstatus()};
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m[0]==='EVENT')onEvent(m[2])};
+  ws.onclose=()=>{lstatus();setTimeout(()=>{if(socks.get(url)===ws)openRelay(url)},6000)};
+  ws.onerror=()=>{};
+}
+function sampleLounge(){
+  offline=true;
+  const now=Date.now()/1e3;
+  [['kenji','ja','このトークンの流動性はどう？',3000],['marta','es','¿Alguien vio $DIAL? subió mucho hoy',2400],['joão','pt','alguém comprando $FERR agora?',1800],['olu','en','gm from Lagos',900],['lena','de','Wie funktioniert der Agent hier?',300]].forEach(([n,l,txt,s],i)=>showMsg({id:'s'+i,pk:'s'+n,nick:n+' (sample)',lang:l,text:txt,at:now-s}));
+  lstatus();
+}
+async function initLounge(){
+  try{
+    N=await import('https://cdn.jsdelivr.net/npm/nostr-tools@2.7.2/+esm');
+    let h=store.get('sk',null);
+    if(!h){h=[...N.generateSecretKey()].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('sk',h)}
+    sk=Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16)));
+    me=N.getPublicKey(sk);
+  }catch{sampleLounge();return}
+  RELAYS.forEach(openRelay);
+  setTimeout(()=>{if(![...socks.values()].some(s=>s.readyState===1)&&!lmsgs.length)sampleLounge()},7000);
+  setInterval(lstatus,30000);
+}
+$('#lform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const text=$('#lin').value.trim();if(!text)return;
+  if(Date.now()-lastSend<2500){toast(t('slow'));return}
+  const nick=($('#nick').value.trim()||'anon').slice(0,16);store.set('nick',nick);
+  $('#lin').value='';lastSend=Date.now();
+  if(!N||offline){showMsg({id:'l'+Date.now(),pk:me||'me',nick,lang,text,at:Date.now()/1e3});return}
+  const ev=N.finalizeEvent({kind:KIND,created_at:Math.floor(Date.now()/1e3),tags:[['t',TAG],['l',lang],['n',nick]],content:text},sk);
+  const msg=JSON.stringify(['EVENT',ev]);
+  socks.forEach(s=>{if(s.readyState===1)s.send(msg)});
+  onEvent(ev);
+});
+
+/* ---------- motion: header, reveal, spotlight, counters, hero line ---------- */
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>8),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+$$('.pane').forEach(p=>p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',e.clientX-r.left+'px');p.style.setProperty('--my',e.clientY-r.top+'px')}));
+function countTo(el,to){
+  if(reduce){el.textContent=to.toLocaleString('en-US');return}
+  const from=parseInt(el.textContent.replace(/\D/g,''))||0,t0=performance.now();
+  const step=n=>{const k=Math.min(1,(n-t0)/1200),v=Math.round(from+(to-from)*(1-(1-k)**3));el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+const SAY=[['gm, anyone in $DIAL?','gm, ¿alguien en $DIAL?'],['this chart is cooking','このチャート、熱い'],['who launched this one?','누가 이거 런칭했어?'],['liquidity looks thin','A liquidez parece baixa'],['buying the dip','Je rachète la baisse'],['new launch just dropped','Только что новый запуск'],['how is the volume?','حجم التداول كيف؟']];
+let si=0;
+if(!reduce)setInterval(()=>{
+  si=(si+1)%SAY.length;const a=$('#sayA'),b=$('#sayB');
+  a.classList.add('sw');b.classList.add('sw');
+  setTimeout(()=>{a.textContent=SAY[si][0];b.textContent=SAY[si][1];a.classList.remove('sw');setTimeout(()=>b.classList.remove('sw'),260)},350);
+},3200);
+
+/* ---------- background: drifting glyphs ---------- */
+{
+  const c=$('#bg'),x=c.getContext('2d');let W,H,dpr,G=[];
+  const CH='aあ你Жب अ한ñßçøΩ$€¥₿嗨やЯ字ü'.replace(/\s/g,'').split('');
+  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
+  size();addEventListener('resize',size);
+  const n=Math.round(Math.min(46,W*H/32000));
+  for(let i=0;i<n;i++)G.push({x:Math.random()*W,y:Math.random()*H,s:12+Math.random()*22,v:.08+Math.random()*.22,a:.04+Math.random()*.08,ch:CH[i%CH.length],d:Math.random()*6.28});
+  const draw=()=>{
+    x.clearRect(0,0,W,H);
+    const sy=scrollY*.15;
+    for(const g of G){
+      if(!reduce){g.y-=g.v;g.d+=.004;if(g.y<-40){g.y=H+40;g.x=Math.random()*W}}
+      x.font=`${g.s}px "Instrument Serif",serif`;
+      x.fillStyle=`rgba(233,229,217,${g.a})`;
+      x.fillText(g.ch,g.x+Math.sin(g.d)*14,((g.y-sy)%(H+80)+H+80)%(H+80)-40);
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  };
+  draw();
+}
+
+/* ---------- hero globe with message routes ---------- */
+{
+  const box=$('#globeBox'),c=$('#globe'),x=c.getContext('2d');let W,H,dpr,R,cx,cy,run=true;
+  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*.36;cx=W/2;cy=H/2+6};
+  new ResizeObserver(size).observe(box);size();
+  const P=[],n=900,ga=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<n;i++){const y=1-i/(n-1)*2,r=Math.sqrt(1-y*y),th=ga*i;P.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+  const CITY=[['NYC',40.7,-74,'en','gm'],['LAX',34,-118,'en','wagmi'],['SAO',-23.5,-46.6,'pt','bom dia'],['MEX',19.4,-99.1,'es','hola'],['LDN',51.5,-.1,'en','cheers'],['PAR',48.9,2.35,'fr','salut'],['BER',52.5,13.4,'de','moin'],['IST',41,29,'tr','selam'],['MOW',55.7,37.6,'ru','привет'],['DXB',25.2,55.3,'ar','مرحبا'],['BOM',19,72.8,'hi','नमस्ते'],['SGN',10.8,106.7,'vi','xin chào'],['SHA',31.2,121.5,'zh','你好'],['SEL',37.6,127,'ko','안녕'],['TYO',35.7,139.7,'ja','やあ'],['LOS',6.5,3.4,'en','gm']];
+  const v3=(lat,lon)=>{const a=lat*Math.PI/180,b=-lon*Math.PI/180;return[Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)]};
+  const C=CITY.map(c=>({k:c[0],p:v3(c[1],c[2]),w:c[4]}));
+  let rot=0,tilt=-.32,arcs=[],tags=[],count=0,last=0,mx=0;
+  box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
+  box.addEventListener('pointerleave',()=>mx=0);
+  const proj=p=>{const cr=Math.cos(rot),sr=Math.sin(rot);let X=p[0]*cr+p[2]*sr,Z=-p[0]*sr+p[2]*cr,Y=p[1];const ct=Math.cos(tilt),st=Math.sin(tilt);const Y2=Y*ct-Z*st,Z2=Y*st+Z*ct;return[cx+X*R,cy-Y2*R,Z2]};
+  const slerp=(a,b,t,h)=>{const d=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])))||1e-6,s=Math.sin(d),k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s,l=1+h*Math.sin(Math.PI*t);return[(a[0]*k1+b[0]*k2)*l,(a[1]*k1+b[1]*k2)*l,(a[2]*k1+b[2]*k2)*l]};
+  function spawn(){
+    let i=Math.floor(Math.random()*C.length),j;do j=Math.floor(Math.random()*C.length);while(j===i);
+    arcs.push({a:C[i],b:C[j],t:0,sp:.006+Math.random()*.006,h:.18+Math.random()*.2});
+    count++;$('#gCount').textContent=String(count).padStart(3,'0');$('#gRoute').textContent=C[i].k+' → '+C[j].k;
+  }
+  const io2=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!reduce)requestAnimationFrame(frame)});io2.observe(box);
+  function frame(now){
+    if(!reduce){rot+=.0016+mx*.01}
+    x.clearRect(0,0,W,H);
+    for(const p of P){const[sx,sy,z]=proj(p);if(z<-.05)continue;const a=.1+.6*z;x.fillStyle=`rgba(233,229,217,${a*.95})`;x.fillRect(sx,sy,1.6,1.6)}
+    x.strokeStyle='rgba(233,229,217,.08)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,R,0,6.283);x.stroke();
+    for(const c of C){const[sx,sy,z]=proj(c.p);if(z<0)continue;x.fillStyle='#A889FF';x.fillRect(sx-2.5,sy-2.5,5,5)}
+    if(!reduce&&now-last>650){spawn();last=now}
+    arcs=arcs.filter(a=>a.t<1.35);
+    for(const a of arcs){
+      a.t+=a.sp;const head=Math.min(1,a.t),tail=Math.max(0,a.t-.35);
+      x.beginPath();let first=true;
+      for(let s=tail;s<=head;s+=.02){const[sx,sy,z]=proj(slerp(a.a.p,a.b.p,s,a.h));if(z<-.15){first=true;continue}first?x.moveTo(sx,sy):x.lineTo(sx,sy);first=false}
+      const g=1-Math.max(0,a.t-1)/.35;
+      x.strokeStyle=`rgba(168,137,255,${g})`;x.lineWidth=2;x.shadowColor='#7B4FE0';x.shadowBlur=10;x.stroke();x.shadowBlur=0;
+      if(a.t<1){const[sx,sy,z]=proj(slerp(a.a.p,a.b.p,head,a.h));if(z>-.15){x.fillStyle='#fff';x.beginPath();x.arc(sx,sy,2.4,0,6.283);x.fill()}}
+      else if(!a.done){a.done=true;tags.push({c:a.b,life:1})}
+    }
+    tags=tags.filter(g=>g.life>0);
+    x.font='13px "JetBrains Mono",monospace';
+    for(const g of tags){g.life-=.008;const[sx,sy,z]=proj(g.c.p);if(z<0)continue;const al=Math.min(1,g.life*2);x.fillStyle=`rgba(233,229,217,${al})`;x.fillText(g.c.w,sx+8,sy-8-(1-g.life)*14)}
+    if(run&&!reduce)requestAnimationFrame(frame);
+  }
+  if(reduce){for(let i=0;i<5;i++)spawn();arcs.forEach(a=>a.t=.7)}
+  requestAnimationFrame(frame);
+}
+
+/* ---------- boot ---------- */
+$('#lang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${esc(innerWidth<600?c.toUpperCase():n)}</option>`).join('');
+$('#lang').value=lang;
+$('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('uiLang',lang);applyLang()});
+addEventListener('resize',renderWallet);
+applyLang().then(()=>bubble($('#alog'),{who:'POLYCLANK AGENT',bot:true,text:t('hello')}));
+loadMarket().then(()=>Promise.all(['bull','bear','new'].map(ensure)));
+setInterval(()=>{if(!document.hidden&&!$('#q').value)loadMarket(true)},30000);
+initLounge();
+}
+</script>
+</body>
+</html>
