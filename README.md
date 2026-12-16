@@ -11,14 +11,15 @@ English is the default language. Visitors can switch to 13 other languages from 
 - `og.png` — 1200×630 link preview for X/Telegram/Discord. After you have a domain, change `og:image` and `twitter:image` in `index.html` to the full URL (e.g. `https://yourdomain.com/og.png`), because X needs an absolute URL.
 - `api/swap.js` — 0x Swap API proxy; keeps your 0x key and fee wallet on the server.
 - `terms.html`, `privacy.html` — legal pages.
-- `api/agent.js` — AI agent (Claude). Without an API key the site uses its built-in agent.
+- `api/agent.js` — AI agent (Google Gemini). Without an API key the site uses its built-in agent.
 
 ## Deploy to Vercel
 1. Push this folder to a new GitHub repo.
 2. Import the repo in Vercel → Framework preset: **Other** → Deploy. No build command needed.
 3. Optional environment variables:
-   - `ANTHROPIC_API_KEY` — turns the agent into a full AI that can chat freely in 14 languages.
-   - `AGENT_MODEL` — defaults to `claude-haiku-5-5`.
+   - `GEMINI_API_KEY` — turns the agent into a full AI (Google Gemini) that chats freely in 13 languages. Free key at aistudio.google.com.
+   - `GEMINI_MODEL` — defaults to `gemini-3.5-flash-lite`.
+   - `AGENT_LIMIT` — agent messages per visitor IP per hour (default `20`).
    - `MYMEMORY_EMAIL` — your email; raises the free translation quota to 50k characters/day.
    - `CLANKER_API_KEY` — if you have a Clanker partner key.
    - `ZEROX_API_KEY` — turns on in-site swaps (free key at dashboard.0x.org). Without it, Buy/Sell opens Uniswap.

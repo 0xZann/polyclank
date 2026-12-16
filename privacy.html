@@ -52,7 +52,7 @@ footer a{color:var(--mut)}
 <li><strong>Nothing to sign up.</strong> Polyclank has no accounts, passwords or email lists.</li>
 <li><strong>Wallet data.</strong> When you connect a wallet, your public address, network and balances are read in your browser to show them and prepare swaps. We do not ask for or receive your private keys or seed phrase.</li>
 <li><strong>Swap requests.</strong> To fetch a quote, your public address, the tokens and the amount are sent through our server to the 0x Swap API.</li>
-<li><strong>Agent questions.</strong> What you type to the agent, the recent conversation, your selected language and a snapshot of public market data are sent through our server to Anthropic to generate a reply (when the AI agent is enabled). We do not store these conversations.</li>
+<li><strong>Agent questions.</strong> What you type to the agent, the recent conversation, your selected language and a snapshot of public market data are sent through our server to Google's Gemini API to generate a reply (when the AI agent is enabled). We do not store these conversations; Google processes them under its own terms.</li>
 <li><strong>Translations.</strong> Lounge messages and interface text are sent to the MyMemory translation service so they can be shown in your language.</li>
 <li><strong>Lounge messages.</strong> Messages you post, your chosen display name and language, and an anonymous key generated in your browser are published to public Nostr relays. They are public and may be kept by relay operators indefinitely.</li>
 <li><strong>Analytics.</strong> We use Vercel Web Analytics to count page views. It does not use cookies and does not identify you personally; it records aggregate data such as the page, referrer, country and device type.</li>
@@ -66,7 +66,7 @@ footer a{color:var(--mut)}
 <p>Only to run the features you use: show market data, prepare swaps, answer agent questions, translate and deliver lounge messages, protect the site from abuse, and understand overall traffic. We do not sell personal information and we do not use it for advertising.</p>
 
 <h2>4. Service providers</h2>
-<p>Clanker (token data), 0x (swap quotes), Uniswap (when you choose it), GeckoTerminal and DexScreener (embedded charts), Anthropic (agent replies), MyMemory (translation), public Nostr relays (lounge), Vercel (hosting and analytics) and your wallet provider each process data under their own privacy policies.</p>
+<p>Clanker (token data), 0x (swap quotes), Uniswap (when you choose it), GeckoTerminal and DexScreener (embedded charts), Google Gemini API (agent replies), MyMemory (translation), public Nostr relays (lounge), Vercel (hosting and analytics) and your wallet provider each process data under their own privacy policies.</p>
 
 <h2>5. Public blockchains</h2>
 <p>Transactions you sign are recorded permanently on the Base blockchain and are visible to anyone. We cannot change or delete on-chain data.</p>
