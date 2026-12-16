@@ -29,6 +29,9 @@ English is the default language. Visitors can switch to 13 other languages from 
    - `FEE_BPS` — fee in basis points (default `30` = 0.3%, max `100` = 1%).
 4. Analytics: in Vercel open the project → **Analytics** → **Enable**. The script is already in the pages.
 
+## Build
+Vercel runs `npm run vercel-build` (`scripts/build.mjs`): it writes `assets/config.json` (public Reown Project ID) and bundles WalletConnect into `assets/wc/` so the Connect popup opens fast. If bundling fails the deploy still succeeds and the page loads WalletConnect from a CDN instead. After changing `REOWN_PROJECT_ID`, redeploy.
+
 ## Visuals
 - Hero globe is drawn with plain WebGL2 (no libraries): glowing dot sphere, message arcs between cities, arrival rings and greeting tags. Drag to spin. Falls back to a 2D canvas when WebGL2 is unavailable.
 - Intro animation once per visit, Lenis smooth scroll, cursor glow, 3D tilt cards, magnetic buttons, parallax glyph background.
