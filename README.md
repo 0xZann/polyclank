@@ -9,6 +9,7 @@ English is the default language. Visitors can switch to 13 other languages from 
 - `assets/clanker.jpg` — Clanker logo used in the "Built for Clanker" badge, the community section and the footer.
 - `assets/lenis.min.js` — smooth scrolling (Lenis).
 - `og.png` — 1200×630 link preview for X/Telegram/Discord. After you have a domain, change `og:image` and `twitter:image` in `index.html` to the full URL (e.g. `https://yourdomain.com/og.png`), because X needs an absolute URL.
+- `api/config.js` — exposes the public Reown Project ID to the page.
 - `api/swap.js` — 0x Swap API proxy; keeps your 0x key and fee wallet on the server.
 - `terms.html`, `privacy.html` — legal pages.
 - `api/agent.js` — AI agent (Google Gemini). Without an API key the site uses its built-in agent.
@@ -22,6 +23,7 @@ English is the default language. Visitors can switch to 13 other languages from 
    - `AGENT_LIMIT` — agent messages per visitor IP per hour (default `20`).
    - `MYMEMORY_EMAIL` — your email; raises the free translation quota to 50k characters/day.
    - `CLANKER_API_KEY` — if you have a Clanker partner key.
+   - `REOWN_PROJECT_ID` — turns on WalletConnect (free at cloud.reown.com → create project → copy Project ID; add your domain, e.g. polyclank.vercel.app, under the project's allowed domains). Without it, Connect falls back to wallets detected in the browser.
    - `ZEROX_API_KEY` — turns on in-site swaps (free key at dashboard.0x.org). Without it, Buy/Sell opens Uniswap.
    - `FEE_RECIPIENT` — your wallet address that receives the swap fee.
    - `FEE_BPS` — fee in basis points (default `30` = 0.3%, max `100` = 1%).
@@ -34,7 +36,7 @@ English is the default language. Visitors can switch to 13 other languages from 
 ## How it works
 - **Market**: Trending = `sortBy=volume-h24`, Bullish = `price-percent-h24 desc`, Bearish = `price-percent-h24 asc`, New = latest launches. Refreshes every 30 seconds.
 - **Trade**: Connect wallet (auto-switches to Base) → Buy/Sell → the button opens a Uniswap swap on Base with the token and amount prefilled. The site never holds user funds.
-- **Wallets**: desktop shows every installed wallet (EIP-6963). On phones the picker opens Polyclank inside Coinbase Wallet, MetaMask, Trust, OKX or Phantom, where connecting works.
+- **Wallets**: WalletConnect via Reown AppKit (QR code on desktop, opens any wallet app on phones, 300+ wallets), themed dark/purple. Falls back to browser-detected wallets (EIP-6963) when no Project ID is set.
 - **Chart**: token card embeds a live 15m chart (GeckoTerminal when a pool address is known, otherwise DexScreener).
 - **Swap**: live 0x quotes (you get / minimum / fee / slippage 1–3–5%), token approval when selling, then the swap — all signed in the user's wallet. Fee is collected in ETH when possible.
 - **Moderation**: links hidden, slurs masked, flood and duplicate messages dropped, per-user mute, and the send box refuses anything that looks like a seed phrase or private key.
