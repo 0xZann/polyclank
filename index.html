@@ -45,6 +45,8 @@ html.seen .hero h1{--d0:.1s}
 @keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.intro{display:none!important}}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body data-view="market">
 
@@ -291,6 +293,9 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 .msg.me{align-self:flex-end}.msg.me .who{justify-content:flex-end}
 .msg.me .bub{background:var(--a);border-color:var(--a);color:#fff}
 .msg.bot .bub{border-left:2px solid var(--a)}
+.mute{margin-inline-start:6px;border:0;background:none;padding:2px 4px;font:10px "JetBrains Mono",monospace;color:var(--mut);text-decoration:underline dotted;text-underline-offset:2px;opacity:.7}
+.mute:hover{color:var(--dn);opacity:1}
+#lmuted[hidden]{display:none}
 .tr{font:11px "JetBrains Mono",monospace;color:var(--mut);margin-top:5px;background:none;border:0;padding:0;text-decoration:underline dotted;text-underline-offset:3px}
 .typing span{display:inline-block;width:5px;height:5px;background:var(--a2);margin:0 2px;animation:bl 1s infinite}
 .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
@@ -366,6 +371,22 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 .quick button:hover{border-color:var(--a)}
 .go{display:flex;justify-content:center;text-decoration:none;background:var(--a);color:#fff;font:14px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em;padding:16px;transition:background .2s}
 .go:hover{background:var(--a2);color:#fff}
+.lrow{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lrow span{font-size:12px;color:var(--mut)}
+.qt{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);padding:10px 12px;font-size:13px;background:rgba(123,79,224,.05)}
+.qt[hidden]{display:none}
+.qt>div{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.qt>div>span:first-child{color:var(--mut);font:11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.qt b{font-weight:500;font-size:15px;color:var(--ink)}
+.slip{display:flex;gap:4px}
+.slip button{border:1px solid var(--line2);background:none;min-height:30px;min-width:40px;font:12px "JetBrains Mono",monospace;color:var(--soft)}
+.slip button[aria-pressed=true]{border-color:var(--a);color:var(--ink);background:rgba(123,79,224,.2)}
+.go.dim{opacity:.55}
+.txs{font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.txs[hidden]{display:none}
+.txs a{color:var(--a2)}
+.alt{font-size:12px;color:var(--mut);text-align:center}
+.alt[hidden]{display:none}
 .links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
 .links a,.links button{color:var(--soft);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
 .links a:hover,.links button:hover{color:var(--a2)}
@@ -430,6 +451,7 @@ footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-bet
   <span data-i="foot_data">Token data: Clanker API. Swaps route through Uniswap.</span>
   <span data-i="foot_aff">Independent community project — not operated or endorsed by Clanker.</span>
   <span data-i="foot_nfa">Meme tokens are extremely risky. Nothing here is financial advice.</span>
+  <span style="display:flex;gap:16px"><a href="/terms.html" style="color:var(--mut)" data-i="f_terms">Terms</a><a href="/privacy.html" style="color:var(--mut)" data-i="f_priv">Privacy</a></span>
 </div></footer>
 </div>
 
@@ -477,7 +499,7 @@ try{if(sessionStorage.getItem('pc-seen'))document.documentElement.classList.add(
 /* ---------- languages + UI text ---------- */
 const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['tr','Türkçe'],['vi','Tiếng Việt'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['ja','日本語'],['ko','한국어']];
 const MM={zh:'zh-CN'};
-const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–4 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through Uniswap.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'BUILT FOR',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',w_note_d:'No wallet extension found. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank on your phone in a wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',chart_full:'Full chart'};
+const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–4 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through Uniswap.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'BUILT FOR',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',w_note_d:'No wallet extension found. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank on your phone in a wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',f_terms:'Terms',f_priv:'Privacy',m_link:'link hidden',m_mute:'mute',m_muted:'{n} muted · unmute all',m_unmuted:'Everyone unmuted',m_done:'{n} muted',m_secret:'That looks like a seed phrase or private key. Never share it — message not sent.',m_nolinks:'Links are hidden in the lounge to protect people from scams.',q_get:'You get',q_min:'Minimum',q_fee:'Fee',q_slip:'Slippage',q_uni:'Trade on Uniswap instead',q_noliq:'No route right now',q_err:'Quote unavailable',q_enter:'Enter an amount',q_noquote:'No quote yet',swap_buy:'Buy {s}',swap_sell:'Sell {s}',bal:'Balance',tx_wait:'Working…',tx_quote:'Getting a firm quote…',tx_approve:'Approve {s} in your wallet…',tx_approving:'Approval pending…',tx_confirm:'Confirm the swap in your wallet…',tx_sent:'Swap submitted…',tx_done:'Swap confirmed',tx_pending:'Still pending — check Basescan',tx_cancel:'Cancelled in wallet',tx_fail:'Swap failed — try a smaller size or higher slippage',chart_full:'Full chart'};
 const DICT={en:EN};
 let lang=store.get('uiLang','en');if(!LANGS.some(l=>l[0]===lang))lang='en';
 const t=(k,v={})=>((DICT[lang]||{})[k]||EN[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
@@ -520,7 +542,7 @@ async function applyLang(){
   }
   $$('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   $$('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
-  renderSugg();renderWallet();renderFeedState();
+  renderSugg();renderWallet();renderFeedState();renderMuted();
   if(sel)renderDetail();
   relabelLounge();
 }
@@ -619,7 +641,7 @@ $('#rows').addEventListener('click',e=>{const r=e.target.closest('.row[data-a]')
 $('#rows').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.row[data-a]');if(r)openToken(r.dataset.a)}});
 
 /* ---------- token detail + trade ---------- */
-let side='buy',amt='0.05';
+let side='buy',amt='0.05',slip=store.get('slip',300),swapOn=null,tokBal=null,busy=false;
 function openToken(a){
   sel=findToken(a)||shown.find(x=>x.addr===a)||null;
   if(!sel){fetchTokens(mode,a).then(l=>{sel=l[0]||null;renderDetail();renderChart()});return}
@@ -660,10 +682,18 @@ function renderDetail(){
    </div>
    <div class="trade">
      <div class="seg"><button class="bs" data-s="buy" aria-selected="${side==='buy'}">${esc(t('buy'))}</button><button class="bs" data-s="sell" aria-selected="${side==='sell'}">${esc(t('sell'))}</button></div>
-     <label for="amt">${esc(t('amount'))} (${side==='buy'?'ETH':'$'+esc(x.sym)})</label>
-     <input id="amt" class="num" inputmode="decimal" value="${esc(amt)}">
-     <div class="quick">${(side==='buy'?['0.01','0.05','0.1','0.5']:[]).map(v=>`<button data-q="${v}">${v}</button>`).join('')}</div>
-     <a class="go" id="go" href="${esc(swapUrl())}" target="_blank" rel="noopener">${esc(t(side==='buy'?'go_buy':'go_sell',{s:'$'+x.sym}))} ↗</a>
+     <div class="lrow"><label for="amt">${esc(t('amount'))} (${side==='buy'?'ETH':'$'+esc(x.sym)})</label><span id="balx" class="num"></span></div>
+     <input id="amt" class="num" inputmode="decimal" autocomplete="off" value="${esc(amt)}">
+     <div class="quick">${(side==='buy'?[['0.01','0.01'],['0.05','0.05'],['0.1','0.1'],['0.5','0.5']]:[['25%','p25'],['50%','p50'],['75%','p75'],['Max','p100']]).map(([l,v])=>`<button data-q="${v}">${l}</button>`).join('')}</div>
+     <div class="qt" id="qt" hidden>
+       <div><span>${esc(t('q_get'))}</span><b id="qOut" class="num">—</b></div>
+       <div><span>${esc(t('q_min'))}</span><span id="qMin" class="num">—</span></div>
+       <div><span>${esc(t('q_fee'))}</span><span id="qFee" class="num">—</span></div>
+       <div><span>${esc(t('q_slip'))}</span><span class="slip">${[100,300,500].map(v=>`<button data-sl="${v}" aria-pressed="${slip===v}">${v/100}%</button>`).join('')}</span></div>
+     </div>
+     <a class="go" id="go" href="${esc(swapUrl())}" target="_blank" rel="noopener">${esc(t(side==='buy'?'go_buy':'go_sell',{s:'$'+x.sym}))}</a>
+     <div class="txs" id="txs" hidden></div>
+     <a class="alt" id="uni" href="${esc(swapUrl())}" target="_blank" rel="noopener" hidden>${esc(t('q_uni'))} ↗</a>
      <div class="links">
        <button id="askA">${esc(t('ask'))} →</button>
        <a href="https://www.clanker.world/clanker/${esc(x.addr)}" target="_blank" rel="noopener">Clanker</a>
@@ -673,6 +703,7 @@ function renderDetail(){
    </div>
    <div class="read" id="rd">${esc(readFor(x))}</div></div>`;
   if(lang!=='en')translate(readFor(x),lang).then(s=>{if(s&&$('#rd'))$('#rd').textContent=s});
+  syncTrade();
 }
 let chartFor=null;
 function renderChart(){
@@ -686,15 +717,108 @@ function renderChart(){
   box.innerHTML=`<div class="chartw"><div class="ctop"><span>$${esc(x.sym)} / USD · 15m</span><a href="${esc(full)}" target="_blank" rel="noopener">${esc(t('chart_full'))} ↗</a></div><div class="ch">${src?`<iframe src="${esc(src)}" title="$${esc(x.sym)} price chart" loading="lazy" allow="clipboard-write"></iframe>`:`<div class="ph"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${fake}" fill="none" stroke="${x.chg>=0?'#45d98e':'#ff5a4a'}" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg><span>${esc(t('chart_off'))}</span></div>`}</div></div>`;
 }
 $('#detail').addEventListener('click',async e=>{
-  if(e.target.id==='go'&&acct&&chain!=='0x2105'){toast(t('wrongnet'));switchBase()}
+  if(e.target.closest('#go')&&swapOn){e.preventDefault();doSwap();return}
+  if(e.target.closest('#go')&&acct&&chain!=='0x2105'){toast(t('wrongnet'));switchBase()}
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='dx'){sel=null;renderDetail();renderChart();$$('.row').forEach(r=>r.classList.remove('sel'))}
   else if(b.id==='cp'){try{await navigator.clipboard.writeText(sel.addr);toast(t('copied'))}catch{toast(sel.addr)}}
-  else if(b.dataset.s){side=b.dataset.s;amt=side==='buy'?'0.05':'';renderDetail()}
-  else if(b.dataset.q){amt=b.dataset.q;renderDetail()}
+  else if(b.dataset.s){if(busy)return;side=b.dataset.s;amt=side==='buy'?'0.05':'';renderDetail()}
+  else if(b.dataset.q){const q=b.dataset.q;if(q[0]==='p'){if(tokBal!=null){const v=tokBal*BigInt(q.slice(1))/100n;amt=fromWei(v,18,18)}}else amt=q;$('#amt').value=amt;syncTrade()}
+  else if(b.dataset.sl){slip=+b.dataset.sl;store.set('slip',slip);$$('[data-sl]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sl===slip));syncTrade()}
   else if(b.id==='askA'){setView('agent');askAgent('$'+sel.sym)}
 });
-$('#detail').addEventListener('input',e=>{if(e.target.id==='amt'){amt=e.target.value.replace(',','.');$('#go').href=swapUrl()}});
+$('#detail').addEventListener('input',e=>{if(e.target.id==='amt'){amt=e.target.value.replace(',','.');syncTrade()}});
+
+/* ---------- swap (0x via /api/swap, Uniswap fallback) ---------- */
+const ETHA='0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE';
+const toWei=(v,d=18)=>{v=String(v||'').trim();if(!/^\d*\.?\d*$/.test(v)||!/\d/.test(v))return null;let[i,f='']=v.split('.');f=(f+'0'.repeat(d)).slice(0,d);const w=BigInt((i||'0')+f);return w>0n?w:null};
+const fromWei=(w,d=18,dp=6)=>{let s=BigInt(w).toString().padStart(d+1,'0');const i=s.slice(0,-d),f=s.slice(-d).slice(0,dp).replace(/0+$/,'');return f?i+'.'+f:i};
+const nice=w=>{const n=Number(fromWei(w,18,8));return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?n.toLocaleString('en-US',{maximumFractionDigits:0}):n.toLocaleString('en-US',{maximumSignificantDigits:5})};
+const hex=n=>'0x'+BigInt(n).toString(16);
+const pad=h=>h.replace(/^0x/,'').toLowerCase().padStart(64,'0');
+let qTimer2=0,qId=0,lastQ=null;
+function pair(){const w=toWei(amt);return side==='buy'?{sellToken:ETHA,buyToken:sel.addr,sellAmount:w}:{sellToken:sel.addr,buyToken:ETHA,sellAmount:w}}
+async function swapApi(type,extra={}){
+  const p=pair();if(!p.sellAmount)return{err:'amount'};
+  const q=new URLSearchParams({type,sellToken:p.sellToken,buyToken:p.buyToken,sellAmount:p.sellAmount.toString(),slippageBps:String(slip),...extra});
+  if(acct&&!extra.taker)q.set('taker',acct);
+  try{const r=await fetch('/api/swap?'+q,{signal:AbortSignal.timeout(15000)});if(r.status===501||r.status===404)return{off:true};const j=await r.json().catch(()=>({}));return r.ok?{ok:j}:{err:j.name||j.error||j.reason||'quote',j}}catch{return{off:swapOn!==true,err:'net'}}
+}
+function syncTrade(){
+  if(!sel||!$('#go'))return;
+  const go=$('#go');
+  go.href=swapUrl();$('#uni').href=swapUrl();
+  showBal();
+  if(swapOn===false){$('#qt').hidden=true;$('#uni').hidden=true;go.textContent=t(side==='buy'?'go_buy':'go_sell',{s:'$'+sel.sym})+' ↗';return}
+  clearTimeout(qTimer2);
+  const w=toWei(amt);
+  if(!w){$('#qt').hidden=swapOn!==true;$('#qOut').textContent='—';$('#qMin').textContent='—';$('#qFee').textContent='—';setGo();return}
+  $('#qOut').textContent='…';
+  qTimer2=setTimeout(async()=>{
+    const id=++qId,r=await swapApi('price');if(id!==qId)return;
+    if(r.off){swapOn=false;syncTrade();return}
+    swapOn=true;$('#qt').hidden=false;$('#uni').hidden=false;
+    if(r.err||!r.ok||r.ok.liquidityAvailable===false){lastQ=null;$('#qOut').textContent=r.ok?.liquidityAvailable===false?t('q_noliq'):t('q_err');$('#qMin').textContent='—';$('#qFee').textContent='—';setGo();return}
+    lastQ=r.ok;
+    const outSym=side==='buy'?'$'+sel.sym:'ETH';
+    $('#qOut').textContent=nice(r.ok.buyAmount)+' '+outSym;
+    $('#qMin').textContent=r.ok.minBuyAmount?nice(r.ok.minBuyAmount)+' '+outSym:'—';
+    const fee=r.ok.fees?.integratorFee;
+    $('#qFee').textContent=r.ok.feeBps?(r.ok.feeBps/100)+'%'+(fee?.amount?` · ${nice(fee.amount)} ${fee.token?.toLowerCase()===ETHA.toLowerCase()?'ETH':'$'+sel.sym}`:''):'0%';
+    setGo();
+  },380);
+  setGo();
+}
+function setGo(){
+  const go=$('#go');if(!go)return;
+  if(swapOn!==true){go.textContent=t(side==='buy'?'go_buy':'go_sell',{s:'$'+sel.sym})+(swapOn===false?' ↗':'');return}
+  go.removeAttribute('target');
+  go.textContent=busy?t('tx_wait'):!acct?t('connect'):chain!=='0x2105'?t('w_switch'):!toWei(amt)?t('q_enter'):!lastQ?t('q_noquote'):t(side==='buy'?'swap_buy':'swap_sell',{s:'$'+sel.sym});
+  go.classList.toggle('dim',busy||(!!acct&&chain==='0x2105'&&(!toWei(amt)||!lastQ)));
+}
+async function showBal(){
+  const el=$('#balx');if(!el)return;
+  if(!acct||!prov){el.textContent='';tokBal=null;return}
+  if(side==='buy'){el.textContent=bal!=null?t('bal')+' '+bal.toFixed(4)+' ETH':'';return}
+  try{const r=await prov.request({method:'eth_call',params:[{to:sel.addr,data:'0x70a08231'+pad(acct)},'latest']});tokBal=BigInt(r||'0x0');if($('#balx'))$('#balx').textContent=t('bal')+' '+nice(tokBal)}catch{tokBal=null}
+}
+async function waitTx(h){for(let i=0;i<80;i++){await sleep(1500);try{const r=await prov.request({method:'eth_getTransactionReceipt',params:[h]});if(r)return r.status==='0x1'}catch{}}return null}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function txs(html){const el=$('#txs');if(!el)return;el.hidden=!html;el.innerHTML=html||''}
+async function doSwap(){
+  if(busy||!sel)return;
+  if(!acct){openW();return}
+  if(chain!=='0x2105'){await switchBase();await refreshBal();syncTrade();if(chain!=='0x2105')return}
+  if(!toWei(amt)||!lastQ)return;
+  busy=true;setGo();const S=sel;
+  try{
+    txs(`<span class="dot live"></span>${esc(t('tx_quote'))}`);
+    let r=await swapApi('quote',{taker:acct});
+    if(!r.ok||!r.ok.transaction)throw new Error(r.err||'quote');
+    const need=r.ok.issues?.allowance;
+    if(side==='sell'&&need&&need.spender){
+      txs(`<span class="dot live"></span>${esc(t('tx_approve',{s:'$'+S.sym}))}`);
+      const ah=await prov.request({method:'eth_sendTransaction',params:[{from:acct,to:S.addr,data:'0x095ea7b3'+pad(need.spender)+pad(hex(pair().sellAmount))}]});
+      txs(`<span class="dot live"></span>${esc(t('tx_approving'))} <a href="https://basescan.org/tx/${esc(ah)}" target="_blank" rel="noopener">Basescan ↗</a>`);
+      if(!(await waitTx(ah)))throw new Error('approve');
+      r=await swapApi('quote',{taker:acct});if(!r.ok||!r.ok.transaction)throw new Error(r.err||'quote');
+    }
+    const tx=r.ok.transaction;
+    txs(`<span class="dot live"></span>${esc(t('tx_confirm'))}`);
+    const p={from:acct,to:tx.to,data:tx.data,value:hex(tx.value||0)};
+    if(tx.gas)p.gas=hex(BigInt(tx.gas)*12n/10n);
+    const h=await prov.request({method:'eth_sendTransaction',params:[p]});
+    txs(`<span class="dot live"></span>${esc(t('tx_sent'))} <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">Basescan ↗</a>`);
+    const ok=await waitTx(h);
+    if(ok===false)throw new Error('reverted');
+    txs(`<span class="dot" style="background:var(--up)"></span>${esc(t(ok?'tx_done':'tx_pending'))} <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">Basescan ↗</a>`);
+    toast(t(ok?'tx_done':'tx_pending'));
+    await refreshBal();
+  }catch(e){
+    const c=e?.code;
+    txs(`<span class="dot" style="background:var(--dn)"></span>${esc(c===4001||/reject|denied/i.test(e?.message||'')?t('tx_cancel'):t('tx_fail'))}`);
+  }finally{busy=false;setGo();showBal()}
+}
 
 /* ---------- wallet: EIP-6963 picker + mobile deep links ---------- */
 let acct=null,chain=null,bal=null,prov=null,provName='';
@@ -722,7 +846,7 @@ async function switchBase(){
 async function refreshBal(){
   if(!prov||!acct){bal=null;renderWallet();return}
   try{chain=await prov.request({method:'eth_chainId'});const w=await prov.request({method:'eth_getBalance',params:[acct,'latest']});bal=chain==='0x2105'?Number(BigInt(w))/1e18:null}catch{}
-  renderWallet();
+  renderWallet();if(sel)syncTrade();
 }
 async function useProvider(p,name){
   closeW();
@@ -886,11 +1010,34 @@ function lstatus(){
   const langs=[...new Set(lmsgs.slice(-40).map(m=>m.lang))];
   $('#lchips').innerHTML=langs.map(l=>`<span class="chip">${esc(l.toUpperCase())}</span>`).join('');
 }
+/* moderation */
+const muted=new Set(store.get('muted',[]));
+const floodLog=new Map();
+const BAD=/\b(f+u+c+k+\w*|sh+i+t+\w*|bitch\w*|cunts?|n+i+g+g+(?:a|er)s?|fagg?ots?|retards?|whores?|slut\w*)\b/gi;
+const LINK=/\b(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(?:com|net|org|io|xyz|app|fun|gg|me|co|ly|site|live|link|top|click|vip|pro|finance|claims?|airdrop|to|sh|so|ai|dev|tech|cc|ru|cn)\b(?:\/\S*)?|\bt\.me\/\S+/gi;
+function clean(x){return x.replace(LINK,'['+t('m_link')+']').replace(BAD,w=>w[0]+'*'.repeat(Math.max(2,w.length-1)))}
+function flood(pk,text,at){
+  const L=(floodLog.get(pk)||[]).filter(e=>at-e.at<600);
+  if(L.filter(e=>at-e.at<60).length>=5)return true;
+  if(L.some(e=>e.text===text))return true;
+  L.push({at,text});floodLog.set(pk,L);return false;
+}
+function looksSecret(x){
+  if(/\b(?:0x)?[0-9a-fA-F]{64}\b/.test(x))return true;
+  const w=x.trim().toLowerCase().split(/\s+/);
+  return [12,15,18,21,24].includes(w.length)&&w.every(v=>/^[a-z]{3,8}$/.test(v));
+}
+function renderMuted(){
+  let el=$('#lmuted');
+  if(!el){el=document.createElement('button');el.id='lmuted';el.className='chip';el.style.cssText='margin-inline-start:auto;background:none;cursor:pointer';$('#loungeBox .cinfo').appendChild(el);el.onclick=()=>{muted.clear();store.set('muted',[]);renderMuted();toast(t('m_unmuted'))}}
+  el.hidden=!muted.size;el.textContent=t('m_muted',{n:muted.size});
+}
 async function showMsg(m){
   if(seen.has(m.id))return;seen.add(m.id);lmsgs.push(m);
   const mine=m.pk===me,col=COLORS[hue(m.pk||m.nick)%COLORS.length];
   const d=bubble($('#llog'),{who:m.nick+' · '+m.lang.toUpperCase()+' · '+new Date(m.at*1e3).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),me:mine,text:m.text,color:col});
-  d.dataset.lang=m.lang;d.dataset.orig=m.text;
+  d.dataset.lang=m.lang;d.dataset.orig=m.text;d.dataset.pk=m.pk;
+  if(!mine&&!String(m.id).startsWith('s')){const mb=document.createElement('button');mb.className='mute';mb.textContent=t('m_mute');mb.title=t('m_mute');mb.onclick=()=>{muted.add(m.pk);store.set('muted',[...muted]);$$('#llog .msg').forEach(x=>{if(x.dataset.pk===m.pk)x.remove()});renderMuted();toast(t('m_done',{n:m.nick}))};d.querySelector('.who').appendChild(mb)}
   if(comms!=='lounge'||document.body.dataset.view==='market')$('#lbadge').classList.add('on');
   if(m.lang!==lang&&!mine)await localize(d);
   lstatus();
@@ -913,7 +1060,10 @@ function onEvent(ev){
   if(!ev||ev.kind!==KIND||typeof ev.content!=='string')return;
   const tg=k=>(ev.tags||[]).find(x=>x[0]===k)?.[1];
   if(tg('t')!==TAG)return;
-  const l=(tg('l')||'en').slice(0,5),text=ev.content.slice(0,400).trim();if(!text)return;
+  if(muted.has(ev.pubkey))return;
+  const l=(tg('l')||'en').slice(0,5);let text=ev.content.slice(0,400).trim();if(!text||looksSecret(text))return;
+  if(flood(ev.pubkey,text,ev.created_at))return;
+  text=clean(text);
   people.set(ev.pubkey,{t:Math.max(people.get(ev.pubkey)?.t||0,ev.created_at)});
   showMsg({id:ev.id,pk:ev.pubkey,nick:(tg('n')||'anon').slice(0,16),lang:LANGS.some(x=>x[0]===l)?l:'en',text,at:ev.created_at});
 }
@@ -946,10 +1096,12 @@ async function initLounge(){
 $('#lform').addEventListener('submit',e=>{
   e.preventDefault();
   const text=$('#lin').value.trim();if(!text)return;
+  if(looksSecret(text)){toast(t('m_secret'));return}
+  if(LINK.test(text)){LINK.lastIndex=0;toast(t('m_nolinks'))}LINK.lastIndex=0;
   if(Date.now()-lastSend<2500){toast(t('slow'));return}
   const nick=($('#nick').value.trim()||'anon').slice(0,16);store.set('nick',nick);
   $('#lin').value='';lastSend=Date.now();
-  if(!N||offline){if(!me)me='local-me';showMsg({id:'l'+Date.now(),pk:me,nick,lang,text,at:Date.now()/1e3});return}
+  if(!N||offline){if(!me)me='local-me';showMsg({id:'l'+Date.now(),pk:me,nick,lang,text:clean(text),at:Date.now()/1e3});return}
   const ev=N.finalizeEvent({kind:KIND,created_at:Math.floor(Date.now()/1e3),tags:[['t',TAG],['l',lang],['n',nick]],content:text},sk);
   const msg=JSON.stringify(['EVENT',ev]);
   socks.forEach(s=>{if(s.readyState===1)s.send(msg)});

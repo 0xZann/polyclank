@@ -9,6 +9,8 @@ English is the default language. Visitors can switch to 13 other languages from 
 - `assets/clanker.jpg` — Clanker logo used in the "Built for Clanker" badge, the community section and the footer.
 - `assets/lenis.min.js` — smooth scrolling (Lenis).
 - `og.png` — 1200×630 link preview for X/Telegram/Discord. After you have a domain, change `og:image` and `twitter:image` in `index.html` to the full URL (e.g. `https://yourdomain.com/og.png`), because X needs an absolute URL.
+- `api/swap.js` — 0x Swap API proxy; keeps your 0x key and fee wallet on the server.
+- `terms.html`, `privacy.html` — legal pages.
 - `api/agent.js` — AI agent (Claude). Without an API key the site uses its built-in agent.
 
 ## Deploy to Vercel
@@ -19,6 +21,10 @@ English is the default language. Visitors can switch to 13 other languages from 
    - `AGENT_MODEL` — defaults to `claude-haiku-5-5`.
    - `MYMEMORY_EMAIL` — your email; raises the free translation quota to 50k characters/day.
    - `CLANKER_API_KEY` — if you have a Clanker partner key.
+   - `ZEROX_API_KEY` — turns on in-site swaps (free key at dashboard.0x.org). Without it, Buy/Sell opens Uniswap.
+   - `FEE_RECIPIENT` — your wallet address that receives the swap fee.
+   - `FEE_BPS` — fee in basis points (default `30` = 0.3%, max `100` = 1%).
+4. Analytics: in Vercel open the project → **Analytics** → **Enable**. The script is already in the pages.
 
 ## Visuals
 - Hero globe is drawn with plain WebGL2 (no libraries): glowing dot sphere, message arcs between cities, arrival rings and greeting tags. Drag to spin. Falls back to a 2D canvas when WebGL2 is unavailable.
@@ -29,6 +35,9 @@ English is the default language. Visitors can switch to 13 other languages from 
 - **Trade**: Connect wallet (auto-switches to Base) → Buy/Sell → the button opens a Uniswap swap on Base with the token and amount prefilled. The site never holds user funds.
 - **Wallets**: desktop shows every installed wallet (EIP-6963). On phones the picker opens Polyclank inside Coinbase Wallet, MetaMask, Trust, OKX or Phantom, where connecting works.
 - **Chart**: token card embeds a live 15m chart (GeckoTerminal when a pool address is known, otherwise DexScreener).
+- **Swap**: live 0x quotes (you get / minimum / fee / slippage 1–3–5%), token approval when selling, then the swap — all signed in the user's wallet. Fee is collected in ETH when possible.
+- **Moderation**: links hidden, slurs masked, flood and duplicate messages dropped, per-user mute, and the send box refuses anything that looks like a seed phrase or private key.
+- **Legal**: `terms.html` and `privacy.html` (not legal advice — have a lawyer review before a big launch).
 - **Lounge**: real-time global chat over public Nostr relays (no server or database). Each message carries the sender's language code and is translated into each reader's language.
 - If the feed or relays can't be reached, the page keeps working with clearly labeled sample data.
 

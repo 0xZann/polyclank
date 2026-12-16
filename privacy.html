@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Polyclank</title>
+<meta name="theme-color" content="#050605">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050605'/%3E%3Cpath d='M16 3v4' stroke='%23E9E5D9' stroke-width='2'/%3E%3Ccircle cx='16' cy='3' r='2' fill='%237B4FE0'/%3E%3Cpath d='M5 8h22v16H14l-5 5v-5H5z' fill='none' stroke='%23E9E5D9' stroke-width='2.2'/%3E%3Crect x='10' y='13' width='4' height='4' fill='%23A889FF'/%3E%3Crect x='18' y='13' width='4' height='4' fill='%23A889FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050605;--ink:#E9E5D9;--mut:#8F8D83;--soft:#B9B6AB;--line:#1F201C;--a:#7B4FE0;--a2:#A889FF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter Tight",system-ui,sans-serif}
+a{color:var(--a2)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,6,5,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header div,main,footer div{max-width:760px;margin:0 auto;padding:0 20px}
+header div{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:500 15px "JetBrains Mono",monospace;letter-spacing:.26em}
+.logo svg{width:28px;height:28px}
+.back{font:12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);text-decoration:none;border:1px solid var(--line);padding:10px 14px}
+.back:hover{border-color:var(--a)}
+main{padding-top:48px;padding-bottom:64px}
+small.k{font:12px "JetBrains Mono",monospace;color:var(--a2);letter-spacing:.06em}
+h1{font:400 clamp(44px,8vw,72px)/1 "Instrument Serif",serif;margin:10px 0 8px}
+.date{font:12px "JetBrains Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.sum{border-left:2px solid var(--a);padding:6px 16px;margin:28px 0;color:var(--soft);background:rgba(123,79,224,.06)}
+h2{font:400 30px/1.1 "Instrument Serif",serif;margin:40px 0 10px}
+p,li{color:var(--soft)}
+li{margin-bottom:6px}
+strong{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;font:12px "JetBrains Mono",monospace;color:var(--mut)}
+footer div{display:flex;gap:10px 22px;flex-wrap:wrap}
+footer a{color:var(--mut)}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header><div>
+<a class="logo" href="/"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5v4" stroke="#E9E5D9" stroke-width="1.8"/><circle cx="16" cy="3" r="2.2" fill="#7B4FE0"/><path d="M5 8h22v16H14l-5 5v-5H5z" stroke="#E9E5D9" stroke-width="2"/><rect x="10" y="13" width="4" height="4" fill="#A889FF"/><rect x="18" y="13" width="4" height="4" fill="#A889FF"/></svg>POLYCLANK</a>
+<a class="back" href="/">← Back to terminal</a>
+</div></header>
+<main>
+<small class="k">[ LEGAL ]</small>
+<h1>Privacy Policy</h1>
+<p class="date">Effective December 17, 2026</p>
+<div class="sum"><strong>The short version:</strong> no accounts, no emails, no cookies for tracking. Your wallet address and lounge messages are public by nature. Some text you type is sent to service providers so features like translation and the agent work.</div>
+
+<h2>1. What we collect</h2>
+<ul>
+<li><strong>Nothing to sign up.</strong> Polyclank has no accounts, passwords or email lists.</li>
+<li><strong>Wallet data.</strong> When you connect a wallet, your public address, network and balances are read in your browser to show them and prepare swaps. We do not ask for or receive your private keys or seed phrase.</li>
+<li><strong>Swap requests.</strong> To fetch a quote, your public address, the tokens and the amount are sent through our server to the 0x Swap API.</li>
+<li><strong>Agent questions.</strong> What you type to the agent, the recent conversation, your selected language and a snapshot of public market data are sent through our server to Anthropic to generate a reply (when the AI agent is enabled). We do not store these conversations.</li>
+<li><strong>Translations.</strong> Lounge messages and interface text are sent to the MyMemory translation service so they can be shown in your language.</li>
+<li><strong>Lounge messages.</strong> Messages you post, your chosen display name and language, and an anonymous key generated in your browser are published to public Nostr relays. They are public and may be kept by relay operators indefinitely.</li>
+<li><strong>Analytics.</strong> We use Vercel Web Analytics to count page views. It does not use cookies and does not identify you personally; it records aggregate data such as the page, referrer, country and device type.</li>
+<li><strong>Server logs.</strong> Our hosting provider (Vercel) may keep standard technical logs, such as IP address and request time, for security and reliability.</li>
+</ul>
+
+<h2>2. Stored in your browser</h2>
+<p>Polyclank saves a few things in your browser's local storage so the site remembers you: your language, slippage setting, display name, muted users, last connected wallet name, cached translations and your anonymous lounge key. You can clear them at any time by clearing your browser's site data.</p>
+
+<h2>3. How we use it</h2>
+<p>Only to run the features you use: show market data, prepare swaps, answer agent questions, translate and deliver lounge messages, protect the site from abuse, and understand overall traffic. We do not sell personal information and we do not use it for advertising.</p>
+
+<h2>4. Service providers</h2>
+<p>Clanker (token data), 0x (swap quotes), Uniswap (when you choose it), GeckoTerminal and DexScreener (embedded charts), Anthropic (agent replies), MyMemory (translation), public Nostr relays (lounge), Vercel (hosting and analytics) and your wallet provider each process data under their own privacy policies.</p>
+
+<h2>5. Public blockchains</h2>
+<p>Transactions you sign are recorded permanently on the Base blockchain and are visible to anyone. We cannot change or delete on-chain data.</p>
+
+<h2>6. Your choices and rights</h2>
+<p>You can use the market and charts without connecting a wallet, skip the lounge, and clear local data whenever you like. Depending on where you live (for example California), you may have rights to know about, delete or correct personal information we hold. Because we keep almost nothing that identifies you, there is usually little to return or delete, but you can contact us and we will help where we can. Lounge messages already published to public relays cannot be recalled by us.</p>
+
+<h2>7. Children</h2>
+<p>Polyclank is not intended for anyone under 18, and we do not knowingly collect information from children.</p>
+
+<h2>8. Changes</h2>
+<p>We may update this policy. The date at the top shows the latest version.</p>
+
+<h2>9. Contact</h2>
+<p>Privacy questions can be sent through the official Polyclank channels linked from the website.</p>
+</main>
+<footer><div><span>POLYCLANK · BUILT FOR CLANKER ON BASE</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><span>Independent community project — not operated or endorsed by Clanker.</span></div></footer>
+</body>
+</html>
