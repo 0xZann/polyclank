@@ -212,6 +212,15 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 .seg button{border:0;background:none;padding:0 16px;min-height:40px;font:12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);white-space:nowrap;flex:1;transition:color .2s,background .2s}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 360px;overflow:visible}
+.modes button{padding:0 6px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.modes button i{width:6px;height:6px;flex:none;border-radius:50%;background:currentColor;opacity:.55}
+.modes button[data-m=bull] i{background:var(--up);opacity:1}.modes button[data-m=bear] i{background:var(--dn);opacity:1}.modes button[data-m=new] i{background:var(--a2);opacity:1}
+.modes button[aria-selected=true] i{opacity:1}
+.modes button+button{border-inline-start:1px solid var(--line2)}
+@media(max-width:600px){.modes{flex-basis:100%}.modes button{font-size:11px;letter-spacing:.02em;padding:0 2px;gap:5px}.modes button i{width:5px;height:5px}}
+@media(max-width:360px){.modes button i{display:none}}
+@media(hover:none){.keys{display:none}}
 .search{flex:1 1 220px;border:1px solid var(--line2);background:transparent;border-radius:0;padding:0 14px;min-height:42px;font-size:16px}
 .fs{font:11px "JetBrains Mono",monospace;color:var(--mut);display:flex;align-items:center;gap:8px;padding:10px 14px 0;text-transform:uppercase;letter-spacing:.05em}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--mut);flex:none}
@@ -240,16 +249,16 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
   <div class="wrap">
     <div class="shead rv">
       <div><small>[ 01 ]</small><h2 data-i="t_term">The terminal</h2></div>
-      <span class="eyebrow"><span data-i="keys">Press / to search · 1–4 to switch tabs</span></span>
+      <span class="eyebrow keys"><span data-i="keys">Press / to search · 1–4 to switch tabs</span></span>
     </div>
     <div class="term">
       <section class="pane rv" id="market">
         <div class="ptop">
-          <div class="seg" role="tablist" id="modes">
-            <button role="tab" data-m="trending" aria-selected="true" data-i="tab_trending">Trending</button>
-            <button role="tab" data-m="bull" aria-selected="false" data-i="tab_bull">Bullish</button>
-            <button role="tab" data-m="bear" aria-selected="false" data-i="tab_bear">Bearish</button>
-            <button role="tab" data-m="new" aria-selected="false" data-i="tab_new">New</button>
+          <div class="seg modes" role="tablist" id="modes">
+            <button role="tab" data-m="trending" aria-selected="true"><i></i><span data-i="tab_trending">Trending</span></button>
+            <button role="tab" data-m="bull" aria-selected="false"><i></i><span data-i="tab_bull">Bullish</span></button>
+            <button role="tab" data-m="bear" aria-selected="false"><i></i><span data-i="tab_bear">Bearish</span></button>
+            <button role="tab" data-m="new" aria-selected="false"><i></i><span data-i="tab_new">New</span></button>
           </div>
           <input class="search" id="q" type="search" autocomplete="off" data-ph="search" placeholder="Search name, ticker or 0x…">
         </div>
