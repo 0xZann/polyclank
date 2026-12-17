@@ -773,6 +773,13 @@ header .sprog{opacity:0;transition:opacity .3s}header.sc .sprog{opacity:1}
 html.lite .aur i,html.lite .hero h1 em,html.lite .big em,html.lite .cta.blue::after,html.lite #wallet::after,html.lite .go::after,html.lite .logo svg,html.lite .avt.bot,html.lite .step small{animation:none!important}
 html.lite .hero h1 em{animation:rise .9s .24s both!important}
 @media (prefers-reduced-motion:reduce){.aur i,.steps .step{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* tabs fit: content-sized, even breathing room */
+.modes{display:flex!important;gap:0!important}
+.modes button{flex:1 1 auto!important;min-width:0;padding:0 8px!important;white-space:nowrap;letter-spacing:0!important}
+.modes button.svt{flex:0 0 40px!important;padding:0!important}
+@media(max-width:600px){.modes button{padding:0 6px!important;font-size:13px!important;letter-spacing:0!important}.modes button.svt{flex-basis:36px!important}}
+@media(max-width:350px){.modes button{font-size:12px!important;padding:0 4px!important}}
 </style>
 <nav class="bnav" id="bnav">
   <button data-v="market" aria-current="true" data-i="nav_market">Market</button>
