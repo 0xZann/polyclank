@@ -865,13 +865,15 @@ const short=a=>a?a.slice(0,6)+'…'+a.slice(-4):'';
 const MODES={trending:{sortBy:'volume-h24',sort:'desc'},bull:{sortBy:'price-percent-h24',sort:'desc'},bear:{sortBy:'price-percent-h24',sort:'asc'},new:{sort:'desc'}};
 const cache={};let mode='trending',live=null,sel=null,lastChg={},shown=[];
 /* ---------- scam filter: known bot-farmed tokens + their deployers ---------- */
-const BLOCK_SYM=new Set(['UBF','USFF','USQR','ABR','NOTF','USOD']);
-const BLOCK_NAME=/^\s*(united\s*states|american|national|u\.?\s?s\.?\s?a?\b|usa\b|federal|treasury|white\s*house)/i;
+const BLOCK_SYM=new Set(['UBF','USFF','USQR','ABR','NOTF','USOD','C','USCR','PAD','GOTF']);
+const BLOCK_SYMRE=/^(US[A-Z]{2}|[A-Z]{1,2}OTF)$/;
+const BLOCK_NAME=/^\s*(united\s*states|american|national|u\.?\s?s\.?\s?a?\b|usa\b|federal|treasury|white\s*house)|public\s*american/i;
 const badDev=new Set(store.get('baddev',[]));
-const isScam=x=>BLOCK_SYM.has(x.sym)||BLOCK_NAME.test(x.name)||(x.dev&&badDev.has(x.dev));
+const badSym=x=>BLOCK_SYM.has(x.sym)||BLOCK_SYMRE.test(x.sym);
+const isScam=x=>badSym(x)||BLOCK_NAME.test(x.name)||(x.dev&&badDev.has(x.dev));
 function scrub(l,q){
   let grew=false;
-  for(const x of l)if(x.dev&&(BLOCK_SYM.has(x.sym)||BLOCK_NAME.test(x.name))&&!badDev.has(x.dev)){badDev.add(x.dev);grew=true}
+  for(const x of l)if(x.dev&&(badSym(x)||BLOCK_NAME.test(x.name))&&!badDev.has(x.dev)){badDev.add(x.dev);grew=true}
   if(grew)store.set('baddev',[...badDev].slice(-300));
   return l.filter(x=>!isScam(x)||(q&&x.addr?.toLowerCase()===q.toLowerCase()));
 }
