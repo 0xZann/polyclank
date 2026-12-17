@@ -608,6 +608,27 @@ footer{font-size:13px!important}
 .globe .hsay{font-size:13px!important;padding:9px 12px!important;gap:8px}.big{font-size:56px!important}}
 </style>
 <style id="v22">
+/* compact token list + detail */
+.row{padding:8px 8px!important;gap:10px!important;grid-template-columns:36px minmax(0,1fr) 84px 84px 76px!important}
+.row .av{width:36px!important;height:36px!important;border-radius:10px!important;font-size:12px!important}
+.tk b{font-size:15px!important;line-height:1.25}
+.tk small{font-size:12px!important;line-height:1.3}
+.r,.chg{font-size:13px!important}
+.chg{padding:3px 7px!important;justify-self:end}
+.skel{height:52px!important}
+.dtop{gap:10px!important}
+.dtop>div{min-width:0;flex:1}
+.dtop h3{font-size:28px!important;line-height:1.05!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtop .addr{white-space:nowrap;font-size:12px!important;margin-top:4px}
+.dtop .svb{white-space:nowrap;height:36px;padding:0 12px;font-size:13px;flex:none}
+.dtop .x{width:36px!important;height:36px!important;font-size:18px!important;margin-inline-start:0!important}
+.dtop .av{width:44px!important;height:44px!important;border-radius:12px!important;flex:none}
+.kv{gap:10px!important}
+.kv>div{padding:10px 12px!important;min-width:0}
+.kv b{font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.kv small{font-size:11.5px!important}
+@media(max-width:600px){.row{grid-template-columns:36px minmax(0,1fr) 70px 66px!important;gap:8px!important}.dtop h3{font-size:24px!important}.kv b{font-size:16px!important}}
+
 /* header: transparent at top, frosted on scroll */
 header{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;transition:background-color .35s,border-color .35s,-webkit-backdrop-filter .35s,backdrop-filter .35s!important}
 header.sc{background:rgba(9,7,16,.55)!important;-webkit-backdrop-filter:blur(18px) saturate(160%)!important;backdrop-filter:blur(18px) saturate(160%)!important;border-bottom-color:var(--line)!important;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -900,7 +921,7 @@ async function savedList(){
 }
 async function fetchTokens(m,q=''){
   if(m==='saved')return savedList();
-  const p=new URLSearchParams({chainId:8453,includeMarket:'true',limit:30,...MODES[m]});
+  const p=new URLSearchParams({chainId:8453,includeMarket:'true',limit:20,...MODES[m]});
   if(q)p.set('q',q);
   for(const base of['/api/clanker?','https://www.clanker.world/api/tokens?']){
     try{
@@ -993,7 +1014,7 @@ function readFor(x){
 function renderDetail(){
   const x=sel;if(!x){$('#detail').innerHTML='';return}
   $('#detail').innerHTML=`<div class="dcard">
-   <div class="dtop">${avatar(x,52)}
+   <div class="dtop">${avatar(x,44)}
      <div><h3>$${esc(x.sym)}</h3><button class="addr num" id="cp">${esc(short(x.addr))} · copy</button></div>
      <button class="svb${isSaved(x.addr)?' on':''}" id="svb">${isSaved(x.addr)?'★ '+esc(t('sv_saved')):'☆ '+esc(t('sv_save'))}</button><button class="x" id="dx" aria-label="Close" style="margin-inline-start:8px">×</button></div>
    <div class="kv">
