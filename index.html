@@ -608,6 +608,11 @@ footer{font-size:13px!important}
 .globe .hsay{font-size:13px!important;padding:9px 12px!important;gap:8px}.big{font-size:56px!important}}
 </style>
 <style id="v22">
+/* header: transparent at top, frosted on scroll */
+header{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;transition:background-color .35s,border-color .35s,-webkit-backdrop-filter .35s,backdrop-filter .35s!important}
+header.sc{background:rgba(9,7,16,.55)!important;-webkit-backdrop-filter:blur(18px) saturate(160%)!important;backdrop-filter:blur(18px) saturate(160%)!important;border-bottom-color:var(--line)!important;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+header .sprog{opacity:0;transition:opacity .3s}header.sc .sprog{opacity:1}
+
 /* ===== v2.2 motion — transform/opacity only, lite mode on weak devices ===== */
 .pill{border:0!important;background:none!important;padding:0!important;color:#B9A8E8!important;font:600 14px Inter,sans-serif!important;gap:10px!important}
 .pill i{width:22px!important;height:2px!important;border-radius:2px!important;background:linear-gradient(90deg,#A889FF,transparent)!important;box-shadow:none!important}
@@ -1495,7 +1500,7 @@ $('#lform').addEventListener('submit',e=>{
 });
 
 /* ---------- motion: header, reveal, spotlight, counters, hero line ---------- */
-addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>8),{passive:true});
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>8),{passive:true});$('#hdr').classList.toggle('sc',scrollY>8);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
 /* ---------- motion helpers (cheap) ---------- */
