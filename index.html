@@ -347,7 +347,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
         </div>
         <div id="loungeBox" style="display:none">
           <div class="cinfo"><span class="dot" id="ldot"></span><span id="lstate">…</span><span id="lchips" style="display:flex;gap:4px;flex-wrap:wrap"></span></div>
-          <div class="lsw" role="tablist"><button type="button" data-lv="room" aria-selected="true"><span data-i="dm_room">Room</span></button><button type="button" data-lv="dm" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span data-i="dm_priv">Private</span><em id="dmbadge"></em></button><button type="button" data-lv="top" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M10 14h4v3h-4zM8 20h8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Top</span></button></div>
+          <div class="lsw" role="tablist"><button type="button" data-lv="room" aria-selected="true"><span data-i="dm_room">Room</span></button><button type="button" data-lv="dm" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span data-i="dm_priv">Private</span><em id="dmbadge"></em></button><button type="button" data-lv="top" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M10 14h4v3h-4zM8 20h8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Top</span></button></div>
           <div id="roomV" style="display:contents">
           <div class="rbar" id="rbar" data-lenis-prevent></div>
           <div class="log" id="llog" data-lenis-prevent aria-live="polite"></div>
@@ -630,6 +630,7 @@ footer{font-size:13px!important}
 .globe .hsay{font-size:13px!important;padding:9px 12px!important;gap:8px}.big{font-size:56px!important}}
 </style>
 <style id="v22">
+.lsw button[hidden]{display:none!important}
 /* rooms, alerts, leaderboard, risk, share */
 .rbar{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 2px;scrollbar-width:none}.rbar::-webkit-scrollbar{display:none}
 .rbar button{flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--soft);font:600 12.5px Inter,sans-serif;white-space:nowrap}
@@ -1226,7 +1227,7 @@ function renderDetail(){
      <div><small>${esc(t('liq'))}</small><b>${esc(usd(x.liq))}</b></div>
      <div><small>${esc(t('age'))}</small><b>${esc(ago(x.created))}</b></div>
    </div>
-   <div class="drow"><span class="rk rk-${riskOf(x).lvl}">Risk ${riskOf(x).lvl.toUpperCase()}</span><button type="button" class="rmb" id="rmb"># $${esc(x.sym)} chat room</button></div>
+   <div class="drow">${FEAT.risk?`<span class="rk rk-${riskOf(x).lvl}">Risk ${riskOf(x).lvl.toUpperCase()}</span>`:''}<button type="button" class="rmb" id="rmb">$${esc(x.sym)} chat room</button></div>
    <div class="trade">
      <div class="seg"><button class="bs" data-s="buy" aria-selected="${side==='buy'}">${esc(t('buy'))}</button><button class="bs" data-s="sell" aria-selected="${side==='sell'}">${esc(t('sell'))}</button></div>
      <div class="lrow"><label for="amt">${esc(t('amount'))} (${side==='buy'?'ETH':'$'+esc(x.sym)})</label><span id="balx" class="num"></span></div>
@@ -1335,6 +1336,7 @@ async function waitTx(h){for(let i=0;i<80;i++){await sleep(1500);try{const r=awa
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let agentSt=null;
 function txs(html){if(agentSt){agentSt.hidden=!html;agentSt.innerHTML=html||''}const el=$('#txs');if(!el)return;el.hidden=!html;el.innerHTML=html||''}
+const FEAT={share:false,alerts:false,risk:false,top:false};
 let lastOk=false;
 function shareUrl(sym,sd='buy'){const L=LANGS.find(l=>l[0]===lang)?.[1]||'English';const txt=sd==='buy'?`Just bought $${sym} on Base right from the @Polyclank agent chat${lang!=='en'?`, in ${L}`:''}.\n\nEvery language. One trading floor.`:`Just swapped my $${sym} on Base from the @Polyclank agent chat.`;return'https://x.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://polyclank.fun')}
 async function doSwap(){
@@ -1364,7 +1366,7 @@ async function doSwap(){
     const ok=await waitTx(h);
     if(ok===false)throw new Error('reverted');
     txs(`<span class="dot" style="background:var(--up)"></span>${esc(t(ok?'tx_done':'tx_pending'))} <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">Basescan ↗</a>`);
-    toast(t(ok?'tx_done':'tx_pending'));lastOk=!!ok;if(ok&&!agentSt){const el=$('#txs');if(el)el.insertAdjacentHTML('beforeend',` <a href="${shareUrl(S.sym,side)}" target="_blank" rel="noopener" class="shx">Share on X ↗</a>`)}
+    toast(t(ok?'tx_done':'tx_pending'));lastOk=!!ok;if(ok&&!agentSt&&FEAT.share){const el=$('#txs');if(el)el.insertAdjacentHTML('beforeend',` <a href="${shareUrl(S.sym,side)}" target="_blank" rel="noopener" class="shx">Share on X ↗</a>`)}
     await refreshBal();
   }catch(e){
     const c=e?.code;
@@ -1602,7 +1604,7 @@ async function riskCard(ref,holder){
    <div class="rkm"><i style="width:${Math.min(100,15+r.sc*14)}%"></i></div>
    <ul class="rkl">${rows.map(v=>`<li class="${v[0]==='!'?'bad':'ok'}"><span>${v[0]}</span>${esc(v[1])}</li>`).join('')}</ul>
    <div class="rkn">Based on market data only, not holders or contract code. Not financial advice.</div>
-   <div class="rka"><button type="button" class="scmore rko">Open chart</button><button type="button" class="scmore rkr"># Chat room</button></div></div>`;
+   <div class="rka"><button type="button" class="scmore rko">Open chart</button><button type="button" class="scmore rkr">Chat room</button></div></div>`;
   b.querySelector('.rko').onclick=()=>{if(!shown.some(v=>v.addr===x.addr))shown=[x,...shown];if(innerWidth<=900)setView('market');openToken(x.addr)};
   b.querySelector('.rkr').onclick=()=>openRoom(x);
   const l=$('#alog');l.scrollTop=l.scrollHeight;
@@ -1624,7 +1626,7 @@ async function swapCard(p,holder){
     <label class="scr"><span class="scl">${sd==='buy'?'You pay':'You sell'}</span><input class="sci num" inputmode="decimal" value="${esc(am)}" placeholder="0.0"><span class="scu">${sd==='buy'?'ETH':'$'+esc(x.sym)}</span></label>
     <div class="scp">${(sd==='buy'?['0.005','0.01','0.05','0.1']:['25%','50%','100%']).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div>
     <div class="scq"><span>You get</span><b class="sco num">—</b></div>
-    <div class="scq"><span>Risk</span><span class="rk rk-${riskOf(x).lvl}">${riskOf(x).lvl.toUpperCase()}</span></div>
+    ${FEAT.risk?`<div class="scq"><span>Risk</span><span class="rk rk-${riskOf(x).lvl}">${riskOf(x).lvl.toUpperCase()}</span></div>`:''}
     <button type="button" class="scgo">Swap</button>
     <div class="scst" hidden></div>
     <button type="button" class="scmore">Open full chart ↗</button>
@@ -1653,7 +1655,7 @@ async function swapCard(p,holder){
     if(chain!=='0x2105'){await switchBase();await refreshBal();label();if(chain!=='0x2105')return}
     if(!q){await quote();if(!q)return}
     use();lastQ=q;agentSt=st;go.classList.add('dim');
-    try{await doSwap()}finally{agentSt=null;label();if(lastOk){holder.classList.add('done');go.textContent='✓ '+t('tx_done');burst(go);const sh=document.createElement('a');sh.className='scshare';sh.href=shareUrl(x.sym,sd);sh.target='_blank';sh.rel='noopener';sh.innerHTML='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77z"/></svg>Share on X';st.after(sh)}}
+    try{await doSwap()}finally{agentSt=null;label();if(lastOk){holder.classList.add('done');go.textContent='✓ '+t('tx_done');burst(go);if(FEAT.share){const sh=document.createElement('a');sh.className='scshare';sh.href=shareUrl(x.sym,sd);sh.target='_blank';sh.rel='noopener';sh.innerHTML='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77z"/></svg>Share on X';st.after(sh)}}}
   });
   b.querySelector('.scmore').addEventListener('click',()=>{if(innerWidth<=900)setView('market');openToken(x.addr)});
   if(p.side==='sell'&&p.pct&&p.amt&&acct){use();await showBal();if(tokBal!=null){am=fromWei(tokBal*BigInt(Math.min(100,Math.max(1,Math.round(+p.amt))))/100n,18,18);inp.value=am}}
@@ -1676,7 +1678,7 @@ async function askAgent(text){
   let reply=null;
   const tp=parseTrade(text);
   const rq=RISKQ.test(text)&&(text.match(/\$([A-Za-z][A-Za-z0-9]{1,11})/)||text.match(/\b(0x[a-fA-F0-9]{40})\b/));
-  if(rq&&!tp){try{const rc=await riskCard(rq[1],typing);if(rc===true){ahist.push({role:'assistant',content:'[risk card]'});return}reply=rc}catch(e){console.warn(e)}}
+  if(rq&&!tp&&FEAT.risk){try{const rc=await riskCard(rq[1],typing);if(rc===true){ahist.push({role:'assistant',content:'[risk card]'});return}reply=rc}catch(e){console.warn(e)}}
   if(tp){try{const card=await swapCard(tp,typing);if(card===true){ahist.push({role:'assistant',content:'[swap card]'});return}reply=card}catch(e){console.warn(e)}}
   if(!reply)try{
     const r=await fetch('/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message:text,lang,history:ahist.slice(-10,-1),market:snapshot()}),signal:AbortSignal.timeout(25000)});
@@ -1813,11 +1815,11 @@ function setRoom(r){
 function renderRooms(){
   const L=recentRooms();const pin=PIN_CA.toLowerCase();
   const items=[{addr:null,name:'Global'},...L.filter(x=>x.addr!==pin)];
-  $('#rbar').innerHTML=items.map(x=>`<button type="button" data-ra="${esc(x.addr||'')}" data-rn="${esc(x.name)}" class="${(room.addr||'')===(x.addr||'')?'on':''}">${x.addr?'#':'🌍'} ${esc(x.name)}</button>`).join('');
+  $('#rbar').innerHTML=items.map(x=>`<button type="button" data-ra="${esc(x.addr||'')}" data-rn="${esc(x.name)}" class="${(room.addr||'')===(x.addr||'')?'on':''}">${x.addr?'💬':'🌍'} ${esc(x.name)}</button>`).join('');
 }
 function openRoom(x){
   if(!x)return;setRoom({tag:'polyclank-room-'+x.addr.toLowerCase(),name:'$'+x.sym,addr:x.addr.toLowerCase()});
-  setComms('lounge');setLV('room');if(innerWidth<=900)setView('lounge');else $('#comms').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  setComms('lounge');setLV('room');if(innerWidth<=900){setView('lounge');requestAnimationFrame(()=>{if(typeof lenis!=='undefined'&&lenis)lenis.scrollTo(0,{immediate:true});else scrollTo(0,0)})}else $('#comms').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#rbar button');if(!b)return;const a=b.dataset.ra;if((room.addr||'')===a)return;setRoom(a?{tag:'polyclank-room-'+a,name:b.dataset.rn,addr:a}:{tag:TAG,name:'Global',addr:null})});
 
@@ -1838,7 +1840,7 @@ function renderTop(){
 
 /* ---------- launch alerts in the Global room ---------- */
 const alerted=new Set(store.get('alerted',[]));let lastAlert=0;
-async function scanAlerts(){
+async function scanAlerts(){if(!FEAT.alerts)return;
   try{const l=await fetchTokens('new');const now=Date.now();
     const hot=l.filter(x=>!isScam(x)&&x.created&&(now-new Date(x.created))/6e4<180&&((x.vol||0)>=15000||(x.chg||0)>=150)&&!alerted.has(x.addr)).sort((a,b)=>(b.vol||0)-(a.vol||0));
     if(hot[0])pushAlert(hot[0]);
