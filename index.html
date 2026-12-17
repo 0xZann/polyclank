@@ -1404,7 +1404,7 @@ const vt=(...c)=>c.map((x,i)=>`<rect x="${i*10}" width="10.05" height="20" fill=
 const FLAG={
  en:()=>Array.from({length:13},(_,i)=>`<rect y="${i*20/13}" width="30" height="${20/13+.05}" fill="${i%2?'#fff':'#b22234'}"/>`).join('')+'<rect width="12" height="10.77" fill="#3c3b6e"/>'+[[2,2],[5,2],[8,2],[3.5,4.2],[6.5,4.2],[2,6.4],[5,6.4],[8,6.4],[3.5,8.6],[6.5,8.6]].map(([x,y])=>`<circle cx="${x+.5}" cy="${y}" r=".55" fill="#fff"/>`).join(''),
  es:()=>'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
- pt:()=>'<rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5 27 10 15 17.5 3 10Z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/><path d="M10.8 9.2q4.2-1.4 8.4 1.4" stroke="#fff" stroke-width=".7" fill="none"/>',
+ pt:()=>'<rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="3.6" fill="none" stroke="#ffe900" stroke-width="1"/><path d="M10.4 8h3.2v2.8q0 1.6-1.6 2.1-1.6-.5-1.6-2.1Z" fill="#fff" stroke="#da291c" stroke-width=".5"/>',
  fr:()=>vt('#0055a4','#fff','#ef4135'),
  de:()=>hz('#000','#dd0000','#ffce00'),
  tr:()=>'<rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/>'+star(17.6,10,2.3,Math.PI/10).replace('#ffde00','#fff'),
