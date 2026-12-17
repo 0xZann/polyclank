@@ -192,6 +192,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
       </div>
     </div>
     <div class="globe" id="globeBox">
+      <a class="coin3d" href="/token" aria-label="$POLY launching soon"><span class="cface"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5v4" stroke="#fff" stroke-width="2"/><circle cx="16" cy="3" r="2.4" fill="#fff"/><path d="M5 8h22v16H14l-5 5v-5H5z" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="18" y="13" width="4" height="4" fill="#fff"/></svg></span><span class="cback">$POLY</span><span class="clbl">$POLY · soon</span></a>
       <canvas id="globe" role="img" aria-label="A rotating globe of points with messages travelling between cities, each arriving translated"></canvas>
       <div class="hsay" aria-live="off"><b id="sayA">gm, anyone in $POLY?</b><span>→</span><b id="sayB">gm, ¿alguien en $POLY?</b></div>
       <div class="gl t"><span><i></i><span data-i="routes">Live routes</span></span><span style="display:inline-flex;align-items:center;gap:7px"><i class="bsq"></i>BASE · 8453</span></div>
@@ -630,6 +631,36 @@ footer{font-size:13px!important}
 .globe .hsay{font-size:13px!important;padding:9px 12px!important;gap:8px}.big{font-size:56px!important}}
 </style>
 <style id="v22">
+/* ===== 3D layer ===== */
+.hero{perspective:1400px}
+.hero h1,.hero .eco,.hero .polyca,.hero .hrow,.hero .stats,.hero .globe{will-change:transform;transition:transform .12s linear}
+.hero h1{transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px),0)}
+.hero .eco,.hero .polyca{transform:translate3d(calc(var(--px,0)*-8px),calc(var(--py,0)*-6px),0)}
+.hero .stats{transform:translate3d(calc(var(--px,0)*10px),calc(var(--py,0)*8px),0)}
+.hero .globe{transform:rotateY(calc(var(--px,0)*10deg)) rotateX(calc(var(--py,0)*-8deg)) translate3d(calc(var(--px,0)*18px),calc(var(--py,0)*12px),0);transform-style:preserve-3d}
+.coin3d{position:absolute;right:7%;top:17%;z-index:5;width:84px;height:84px;transform-style:preserve-3d;animation:cspin 6s cubic-bezier(.45,0,.55,1) infinite,cbob 3.4s ease-in-out infinite;text-decoration:none;cursor:pointer}
+.coin3d .cface,.coin3d .cback{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;background:radial-gradient(circle at 35% 28%,#C9B6FF 0%,#8B5CF6 34%,#5A2FD0 66%,#2a136e 100%);box-shadow:0 0 0 3px rgba(255,255,255,.08),0 0 0 7px rgba(168,137,255,.18),0 10px 30px rgba(0,0,0,.45),0 0 40px rgba(139,92,246,.6),inset 0 -6px 14px rgba(20,6,60,.55),inset 0 5px 10px rgba(255,255,255,.35)}
+.coin3d .cface svg{width:52%;height:52%}
+.coin3d .cback{transform:rotateY(180deg);font:800 17px "Inter Tight",Inter,sans-serif;color:#fff;letter-spacing:-.02em}
+.coin3d .cface::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:cshine 3s ease-in-out infinite}
+.coin3d .clbl{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%) rotateY(0);white-space:nowrap;font:700 11px Inter,sans-serif;color:#E4DBFF;padding:4px 9px;border-radius:999px;background:rgba(20,12,44,.85);border:1px solid rgba(168,137,255,.45);animation:cnospin 6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes cspin{0%,55%{transform:rotateY(0)}75%,100%{transform:rotateY(360deg)}}
+@keyframes cnospin{0%,55%{transform:translateX(-50%) rotateY(0)}75%,100%{transform:translateX(-50%) rotateY(-360deg)}}
+@keyframes cbob{50%{translate:0 -8px}}
+@keyframes cshine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
+@media(max-width:600px){.coin3d{width:60px;height:60px;right:5%;top:19%}.coin3d .cback{font-size:13px}}
+/* tilt cards */
+.tilt{position:relative;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tilt.tl{transition:transform .08s linear}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .3s;z-index:3}
+.tilt.tl::before{opacity:1}
+/* 3D view transitions */
+@keyframes vin{from{opacity:0;transform:perspective(1200px) rotateY(-12deg) rotateX(4deg) translate3d(40px,10px,-90px)}}
+.vin{animation:vin .55s cubic-bezier(.2,.8,.2,1) both!important;transform-origin:50% 50%}
+html.lite .coin3d,html.lite .coin3d .cface::after,html.lite .coin3d .clbl{animation:none!important}
+html.lite .hero h1,html.lite .hero .eco,html.lite .hero .polyca,html.lite .hero .stats,html.lite .hero .globe{transform:none!important}
+@media(prefers-reduced-motion:reduce){.coin3d,.coin3d *{animation:none!important}.hero *{transform:none!important}.vin{animation:none!important}}
+
 .lsw button[hidden]{display:none!important}
 /* rooms, alerts, leaderboard, risk, share */
 .rbar{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 2px;scrollbar-width:none}.rbar::-webkit-scrollbar{display:none}
@@ -1763,6 +1794,7 @@ async function showMsg(m){
   const d=bubble($('#llog'),{who:m.nick+' · '+m.lang.toUpperCase()+' · '+new Date(m.at*1e3).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),me:mine,text:m.text,color:col});
   d.dataset.lang=m.lang;d.dataset.orig=m.text;d.dataset.pk=m.pk;
   if(!mine&&!String(m.id).startsWith('s')){const mb=document.createElement('button');mb.className='mute';mb.textContent=t('m_mute');mb.title=t('m_mute');const dm=document.createElement('button');dm.className='mute dmb';dm.textContent=t('dm_btn');dm.onclick=()=>openDM(m.pk,m.nick);d.querySelector('.who').appendChild(dm);mb.onclick=()=>{muted.add(m.pk);store.set('muted',[...muted]);$$('#llog .msg').forEach(x=>{if(x.dataset.pk===m.pk)x.remove()});renderMuted();toast(t('m_done',{n:m.nick}))};d.querySelector('.who').appendChild(mb)}
+  if(!mine&&!String(m.id).startsWith('s')){const L2C={en:'NYC',ja:'TYO',ko:'SEL',zh:'SHA',es:'MEX',pt:'SAO',fr:'PAR',de:'BER',tr:'IST',ru:'MOW',ar:'DXB',hi:'BOM',vi:'SGN'};let a=L2C[m.lang]||'LOS',b=L2C[lang]||'NYC';if(a===b)b=a==='NYC'?'LDN':'NYC';window.globePing?.(a,b)}
   if(comms!=='lounge'||document.body.dataset.view==='market')$('#lbadge').classList.add('on');
   if(m.lang!==lang&&!mine)await localize(d);
   lstatus();
@@ -2010,6 +2042,29 @@ $$('.rv').forEach(el=>io.observe(el));
   document.fonts?.ready.then(()=>segs.forEach(g=>place(g,true)));
 }
 
+
+/* ---------- 3D: parallax hero + tilt cards ---------- */
+{
+  const lite=document.documentElement.classList.contains('lite')||reduce;
+  const hero=document.querySelector('.hero');
+  if(!lite&&hero){
+    let tx=0,ty=0,cx=0,cy=0,raf=0;
+    const tick=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;hero.style.setProperty('--px',cx.toFixed(3));hero.style.setProperty('--py',cy.toFixed(3));raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)?requestAnimationFrame(tick):0};
+    const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+    addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||scrollY>innerHeight)return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;go()},{passive:true});
+    addEventListener('deviceorientation',e=>{if(e.gamma==null||scrollY>innerHeight)return;tx=Math.max(-.5,Math.min(.5,e.gamma/40));ty=Math.max(-.5,Math.min(.5,(e.beta-45)/50));go()},{passive:true});
+  }
+  const SEL='.step,.stats>div,.dcard,.swk,.lbl li,.dmi';
+  if(!lite){
+    let cur=null;
+    const set=(el,e)=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height,mx=el.matches('.dcard')?4:8;el.classList.add('tilt','tl');el.style.transform=`perspective(900px) rotateX(${(.5-py)*mx}deg) rotateY(${(px-.5)*mx}deg) translateZ(6px)`;el.style.setProperty('--gx',px*100+'%');el.style.setProperty('--gy',py*100+'%')};
+    const reset=el=>{if(!el)return;el.classList.remove('tl');el.style.transform=''};
+    document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&e.buttons===0)return;const el=e.target.closest(SEL);if(el!==cur){reset(cur);cur=el}if(el&&!e.target.closest('input,button:not(.dmi),a'))set(el,e);else if(el)reset(el)},{passive:true});
+    document.addEventListener('pointerleave',()=>{reset(cur);cur=null});
+    document.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){reset(cur);cur=null}},{passive:true});
+    document.addEventListener('scroll',()=>{if(cur){reset(cur);cur=null}},{passive:true});
+  }
+}
 /* ---------- motion helpers (cheap) ---------- */
 {
   const lite=reduce||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||navigator.connection?.saveData;
@@ -2133,6 +2188,7 @@ float fill=d<1.?.09*(1.-d*d*.5):0.;float rim=exp(-pow((d-1.)*11.,2.))*.55;float 
     arcs.push({a:C[i],b:C[j],t:0,sp:.008+Math.random()*.006,h:.22+Math.random()*.22});
     count++;$('#gCount').textContent=String(count).padStart(3,'0');$('#gRoute').textContent=C[i].k+' → '+C[j].k;
   }
+  window.globePing=(f,t)=>{const A=C.find(c=>c.k===f),B=C.find(c=>c.k===t);if(!A||!B||A===B)return;arcs.push({a:A,b:B,t:0,sp:.016,h:.38,hot:1});count++;$('#gCount').textContent=String(count).padStart(3,'0');$('#gRoute').textContent=A.k+' → '+B.k};
   function tag(c){const d=document.createElement('span');d.textContent=c.w;d.className='gtag';const old=rings.find(r=>r.c===c);if(old){old.life=1;return}if(rings.length>=4){const o=rings.shift();o.el.remove()}tagBox.appendChild(d);rings.push({c,life:1,el:d,w:d.offsetWidth})}
   new IntersectionObserver(es=>{const was=run;run=es[0].isIntersecting;if(run&&!was&&!reduce)requestAnimationFrame(frame)}).observe(box);
   function frame(now){
@@ -2185,6 +2241,7 @@ function globe2d(){
     arcs.push({a:C[i],b:C[j],t:0,sp:.006+Math.random()*.006,h:.18+Math.random()*.2});
     count++;$('#gCount').textContent=String(count).padStart(3,'0');$('#gRoute').textContent=C[i].k+' → '+C[j].k;
   }
+  window.globePing=(f,t)=>{const A=C.find(c=>c.k===f),B=C.find(c=>c.k===t);if(!A||!B||A===B)return;arcs.push({a:A,b:B,t:0,sp:.016,h:.38,hot:1});count++;$('#gCount').textContent=String(count).padStart(3,'0');$('#gRoute').textContent=A.k+' → '+B.k};
   const io2=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!reduce)requestAnimationFrame(frame)});io2.observe(box);
   function frame(now){
     if(!reduce){rot+=.0016+mx*.01}
