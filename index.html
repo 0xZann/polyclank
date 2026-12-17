@@ -99,8 +99,10 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 .logo b{font:500 17px "JetBrains Mono",monospace;letter-spacing:.28em}
 .nav{display:flex;gap:28px;font-size:14px}
 .nav a{text-decoration:none;color:var(--soft);transition:color .2s}.nav a:hover{color:var(--a2)}
-.lang{appearance:none;border:1px solid var(--line2);background:transparent;padding:0 30px 0 14px;min-height:44px;font:13px "JetBrains Mono",monospace;letter-spacing:.06em;border-radius:0;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:150px}
-.lang option{background:#0b0c0a}
+.lang{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:transparent;padding:0 12px;min-height:44px;font:13px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--ink);transition:border-color .2s}
+.lang:hover,.lang[aria-expanded=true]{border-color:var(--a)}
+.lang svg{width:16px;height:16px;flex:none}.lang .cv{width:10px;height:10px;transition:transform .25s}
+.lang[aria-expanded=true] .cv{transform:rotate(180deg)}
 .cta{display:inline-flex;align-items:center;gap:10px;font:13px "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:0;background:var(--ink);color:var(--bg);padding:0 18px;min-height:44px;white-space:nowrap;transition:background .2s,color .2s}
 .cta i{width:7px;height:7px;border-radius:50%;background:var(--a);flex:none}
 .cta:hover{background:var(--a);color:#fff}.cta:hover i{background:#fff}
@@ -110,7 +112,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 .cta.blue{background:var(--a);color:#fff;padding:0 24px;min-height:52px}.cta.blue:hover{background:var(--ink);color:var(--bg)}
 .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);min-height:52px;padding:0 22px}.cta.ghost:hover{border-color:var(--a);background:transparent;color:var(--ink)}
 @media(max-width:900px){.nav{display:none}}
-@media(max-width:600px){header .wrap{height:64px;gap:8px}.logo b{font-size:14px;letter-spacing:.18em}.logo svg{width:26px;height:26px}.lang{max-width:70px;padding:0 22px 0 10px;font-size:12px}.cta{padding:0 12px;font-size:11px}}
+@media(max-width:600px){header .wrap{height:64px;gap:8px}.logo b{font-size:14px;letter-spacing:.18em}.logo svg{width:26px;height:26px}.lang{padding:0 9px;gap:6px;font-size:12px}.lang .gl{display:none}.cta{padding:0 12px;font-size:11px}}
 </style>
 <header id="hdr">
   <div class="wrap">
@@ -129,7 +131,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
       <a href="#terminal" data-go="lounge" data-i="nav_lounge">Lounge</a>
       <a href="#how" data-i="n_how">How it works</a>
     </nav>
-    <select class="lang" id="lang" aria-label="Language"></select>
+    <button class="lang" id="langBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Language"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span id="langCode">EN</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
     <button class="cta" id="wallet"><i></i><span data-i="connect">Connect wallet</span></button>
   </div>
 </header>
@@ -488,6 +490,37 @@ footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-bet
     <div id="wbody"></div>
   </div>
 </div>
+<style>
+.lmenu{position:fixed;inset:0;z-index:130}
+.lmenu[hidden]{display:none}
+.lmenu .sh{position:absolute;inset:0;background:rgba(5,6,5,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .2s}
+.lbox{position:absolute;top:84px;right:max(16px,calc((100vw - 1320px)/2 + 48px));width:420px;max-width:calc(100vw - 32px);background:#0b0a10;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(123,79,224,.18);animation:drop .28s cubic-bezier(.2,.7,.2,1)}
+.lhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.lhead b{font:400 28px/1 "Instrument Serif",serif;font-weight:400}
+.lhead button{border:1px solid var(--line2);background:none;width:40px;height:40px;font-size:18px}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:12px}
+.lopt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(233,229,217,.02);padding:10px 12px;min-height:56px;text-align:start;color:var(--ink);transition:border-color .2s,background .2s}
+.lopt:hover{border-color:var(--a);background:rgba(123,79,224,.08)}
+.lopt .cd{width:34px;height:34px;flex:none;display:grid;place-items:center;font:11px "JetBrains Mono",monospace;letter-spacing:.04em;border:1px solid var(--line2);color:var(--soft)}
+.lopt span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.lopt b{font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lopt small{font-size:12px;color:var(--mut)}
+.lopt[aria-current=true]{border-color:var(--a);background:rgba(123,79,224,.16)}
+.lopt[aria-current=true] .cd{background:var(--a);border-color:var(--a);color:#fff}
+.lnote{margin:0;padding:0 16px 14px;font-size:12px;color:var(--mut)}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes fadeIn{from{opacity:0}}
+@media(max-width:600px){.lbox{top:auto;bottom:0;right:0;left:0;width:auto;max-width:none;max-height:86vh;overflow-y:auto;border-inline:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);animation:up .32s cubic-bezier(.2,.7,.2,1)}.lbox::before{content:"";display:block;width:40px;height:4px;background:var(--line2);margin:10px auto 0}}
+</style>
+<div class="lmenu" id="lmenu" hidden role="dialog" aria-modal="true" aria-labelledby="lttl">
+  <div class="sh" data-close></div>
+  <div class="lbox" data-lenis-prevent>
+    <div class="lhead"><b id="lttl" data-i="l_title">Language</b><button data-close aria-label="Close">×</button></div>
+    <div class="lgrid" id="lgrid"></div>
+    <p class="lnote" data-i="l_note">The interface, agent replies and lounge messages switch to this language.</p>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/lenis.min.js"></script>
@@ -502,7 +535,7 @@ try{if(sessionStorage.getItem('pc-seen'))document.documentElement.classList.add(
 /* ---------- languages + UI text ---------- */
 const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['tr','Türkçe'],['vi','Tiếng Việt'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['ja','日本語'],['ko','한국어']];
 const MM={zh:'zh-CN'};
-const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–4 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through Uniswap.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'BUILT FOR',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',w_loading:'Loading…',w_note_d:'No wallet found in this browser. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank inside your wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',f_terms:'Terms',f_priv:'Privacy',m_link:'link hidden',m_mute:'mute',m_muted:'{n} muted · unmute all',m_unmuted:'Everyone unmuted',m_done:'{n} muted',m_secret:'That looks like a seed phrase or private key. Never share it — message not sent.',m_nolinks:'Links are hidden in the lounge to protect people from scams.',q_get:'You get',q_min:'Minimum',q_fee:'Fee',q_slip:'Slippage',q_uni:'Trade on Uniswap instead',q_noliq:'No route right now',q_err:'Quote unavailable',q_enter:'Enter an amount',q_noquote:'No quote yet',swap_buy:'Buy {s}',swap_sell:'Sell {s}',bal:'Balance',tx_wait:'Working…',tx_quote:'Getting a firm quote…',tx_approve:'Approve {s} in your wallet…',tx_approving:'Approval pending…',tx_confirm:'Confirm the swap in your wallet…',tx_sent:'Swap submitted…',tx_done:'Swap confirmed',tx_pending:'Still pending — check Basescan',tx_cancel:'Cancelled in wallet',tx_fail:'Swap failed — try a smaller size or higher slippage',chart_full:'Full chart'};
+const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–4 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through Uniswap.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'BUILT FOR',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',l_title:'Language',l_note:'The interface, agent replies and lounge messages switch to this language.',w_loading:'Loading…',w_note_d:'No wallet found in this browser. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank inside your wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',f_terms:'Terms',f_priv:'Privacy',m_link:'link hidden',m_mute:'mute',m_muted:'{n} muted · unmute all',m_unmuted:'Everyone unmuted',m_done:'{n} muted',m_secret:'That looks like a seed phrase or private key. Never share it — message not sent.',m_nolinks:'Links are hidden in the lounge to protect people from scams.',q_get:'You get',q_min:'Minimum',q_fee:'Fee',q_slip:'Slippage',q_uni:'Trade on Uniswap instead',q_noliq:'No route right now',q_err:'Quote unavailable',q_enter:'Enter an amount',q_noquote:'No quote yet',swap_buy:'Buy {s}',swap_sell:'Sell {s}',bal:'Balance',tx_wait:'Working…',tx_quote:'Getting a firm quote…',tx_approve:'Approve {s} in your wallet…',tx_approving:'Approval pending…',tx_confirm:'Confirm the swap in your wallet…',tx_sent:'Swap submitted…',tx_done:'Swap confirmed',tx_pending:'Still pending — check Basescan',tx_cancel:'Cancelled in wallet',tx_fail:'Swap failed — try a smaller size or higher slippage',chart_full:'Full chart'};
 const DICT={en:EN};
 let lang=store.get('uiLang','en');if(!LANGS.some(l=>l[0]===lang))lang='en';
 const t=(k,v={})=>((DICT[lang]||{})[k]||EN[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
@@ -1351,9 +1384,21 @@ if(!reduce&&matchMedia('(hover:hover)').matches){
 }
 
 /* ---------- boot ---------- */
-$('#lang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${esc(innerWidth<600?c.toUpperCase():n)}</option>`).join('');
-$('#lang').value=lang;
-$('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('uiLang',lang);applyLang()});
+const LEN={en:'English',es:'Spanish',pt:'Portuguese',fr:'French',de:'German',tr:'Turkish',vi:'Vietnamese',ru:'Russian',ar:'Arabic',hi:'Hindi',zh:'Chinese',ja:'Japanese',ko:'Korean'};
+function renderLangs(){
+  $('#langCode').textContent=lang.toUpperCase();
+  $('#lgrid').innerHTML=LANGS.map(([c,n])=>`<button class="lopt" data-l="${c}" aria-current="${c===lang}" lang="${c}"><i class="cd">${c.toUpperCase()}</i><span><b>${esc(n)}</b><small>${esc(LEN[c]||'')}</small></span></button>`).join('');
+}
+function openL(){renderLangs();$('#lmenu').hidden=false;$('#langBtn').setAttribute('aria-expanded','true');lenis?.stop?.();setTimeout(()=>$('#lgrid [aria-current=true]')?.focus(),40)}
+function closeL(){$('#lmenu').hidden=true;$('#langBtn').setAttribute('aria-expanded','false');lenis?.start?.();$('#langBtn').focus()}
+$('#langBtn').addEventListener('click',()=>$('#lmenu').hidden?openL():closeL());
+$('#lmenu').addEventListener('click',async e=>{
+  if(e.target.closest('[data-close]')){closeL();return}
+  const b=e.target.closest('[data-l]');if(!b)return;
+  if(b.dataset.l!==lang){lang=b.dataset.l;store.set('uiLang',lang);renderLangs();closeL();toast(LANGS.find(l=>l[0]===lang)[1]);await applyLang()}else closeL();
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lmenu').hidden)closeL()});
+renderLangs();
 addEventListener('resize',renderWallet);
 applyLang().then(()=>bubble($('#alog'),{who:'POLYCLANK AGENT',bot:true,text:t('hello')}));
 loadMarket().then(()=>Promise.all(['bull','bear','new'].map(ensure)));
