@@ -629,6 +629,9 @@ footer{font-size:13px!important}
 .globe .hsay{font-size:13px!important;padding:9px 12px!important;gap:8px}.big{font-size:56px!important}}
 </style>
 <style id="v22">
+.row.pinned{background:linear-gradient(90deg,rgba(123,79,224,.22),rgba(123,79,224,.04))!important;border:1px solid rgba(168,137,255,.4)!important;border-radius:16px!important;margin-bottom:6px}
+.pinb{display:inline-block;margin-right:6px;vertical-align:1px;font:800 9.5px Inter,sans-serif;letter-spacing:.08em;padding:3px 7px;border-radius:999px;background:var(--g);color:#fff}
+
 /* agent swap card */
 .bub.scb{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;max-width:min(380px,100%)!important;width:100%}
 .swk{border-radius:20px;border:1px solid rgba(168,137,255,.45);background:linear-gradient(180deg,rgba(40,28,80,.92),rgba(20,14,40,.95));box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 40px rgba(123,79,224,.18);padding:14px;display:flex;flex-direction:column;gap:10px;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
@@ -1107,19 +1110,23 @@ function avatar(x,size){
 }
 function rowHTML(x){
   const cls=x.chg==null?'':x.chg>=0?'up':'dn';
-  return`<li class="row${sel&&sel.addr===x.addr?' sel':''}" data-a="${esc(x.addr)}" tabindex="0">${avatar(x)}
-  <span class="tk"><b>$${esc(x.sym)}${isSaved(x.addr)?'<span class="star">★</span>':''}</b><small>${esc(x.name)} · ${esc(ago(x.created))}${held.has(x.addr)?` · <span class="hold">${esc(t('held'))} ${esc(nice(held.get(x.addr)))}${x.price?' ≈ '+esc(usd(Number(fromWei(held.get(x.addr),18,6))*x.price)):''}</span>`:''}</small></span>
+  return`<li class="row${sel&&sel.addr===x.addr?' sel':''}${x.pin?' pinned':''}" data-a="${esc(x.addr)}" tabindex="0">${avatar(x)}
+  <span class="tk"><b>$${esc(x.sym)}${isSaved(x.addr)?'<span class="star">★</span>':''}</b><small>${x.pin?'<span class="pinb">PINNED</span>':''}${esc(x.name)} · ${esc(ago(x.created))}${held.has(x.addr)?` · <span class="hold">${esc(t('held'))} ${esc(nice(held.get(x.addr)))}${x.price?' ≈ '+esc(usd(Number(fromWei(held.get(x.addr),18,6))*x.price)):''}</span>`:''}</small></span>
   <span class="r num">${esc(usd(x.mcap))}</span><span class="r num hv">${esc(usd(x.vol))}</span>
   <span class="chg num ${cls}">${esc(pct(x.chg))}</span></li>`;
 }
+/* pinned $POLY */
+const PIN_CA='0xc705A13b3672EB99cfEF03C02c7951850D24Cccc';let pinTok=null,pinAt=0;
+async function getPin(){if(pinTok&&Date.now()-pinAt<30000)return pinTok;try{const l=await fetchTokens('trending',PIN_CA);const x=l.find(v=>v.addr?.toLowerCase()===PIN_CA.toLowerCase());if(x){pinTok=x;pinAt=Date.now()}}catch{}return pinTok}
 let qTimer=0,reqId=0;
 async function loadMarket(silent){
   const id=++reqId,q=$('#q').value.trim();
   const hdr=$('#rows .hdr').outerHTML;
   if(!silent)$('#rows').innerHTML=hdr+'<li class="skel"></li>'.repeat(8);
-  const list=await fetchTokens(mode,q);
+  let list=await fetchTokens(mode,q);
   if(id!==reqId)return;
   if(!q)cache[mode]=list;
+  if(!q&&mode!=='saved'){const pt=await getPin();if(id!==reqId)return;if(pt){list=[{...pt,pin:1},...list.filter(v=>v.addr?.toLowerCase()!==PIN_CA.toLowerCase())]}}
   shown=list;
   if(!silent){const r=$('#rows');r.classList.remove('anim');void r.offsetWidth;r.classList.add('anim');clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove('anim'),1400)}
   $('#rows').innerHTML=hdr+(list.length?list.map(rowHTML).join(''):`<li class="row hdr">${esc(t(mode==='saved'?'sv_empty':'empty'))}</li>`);
