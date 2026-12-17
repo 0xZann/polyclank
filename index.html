@@ -843,10 +843,21 @@ const short=a=>a?a.slice(0,6)+'…'+a.slice(-4):'';
 /* ---------- market ---------- */
 const MODES={trending:{sortBy:'volume-h24',sort:'desc'},bull:{sortBy:'price-percent-h24',sort:'desc'},bear:{sortBy:'price-percent-h24',sort:'asc'},new:{sort:'desc'}};
 const cache={};let mode='trending',live=null,sel=null,lastChg={},shown=[];
+/* ---------- scam filter: known bot-farmed tokens + their deployers ---------- */
+const BLOCK_SYM=new Set(['UBF','USFF','USQR','ABR','NOTF','USOD']);
+const BLOCK_NAME=/^\s*(united\s*states|american|national|u\.?\s?s\.?\s?a?\b|usa\b|federal|treasury|white\s*house)/i;
+const badDev=new Set(store.get('baddev',[]));
+const isScam=x=>BLOCK_SYM.has(x.sym)||BLOCK_NAME.test(x.name)||(x.dev&&badDev.has(x.dev));
+function scrub(l,q){
+  let grew=false;
+  for(const x of l)if(x.dev&&(BLOCK_SYM.has(x.sym)||BLOCK_NAME.test(x.name))&&!badDev.has(x.dev)){badDev.add(x.dev);grew=true}
+  if(grew)store.set('baddev',[...badDev].slice(-300));
+  return l.filter(x=>!isScam(x)||(q&&x.addr?.toLowerCase()===q.toLowerCase()));
+}
 function norm(x){
   const m=x.related?.market||x.market||x.marketData||{};
   const n=k=>{const v=m[k]??x[k];return v==null||v===''?null:Number(v)};
-  return{addr:x.contract_address||x.address,name:x.name||'Unknown',sym:(x.symbol||'?').toUpperCase(),img:x.img_url||x.image_url||x.image||'',created:x.created_at||x.deployed_at||null,mcap:n('marketCap'),vol:n('volume24h'),chg:n('priceChangePercent24h'),price:n('priceUsd'),liq:n('liquidityUsd'),pool:[x.pool_address,x.pair_address,x.pool_id,x.pool].find(v=>typeof v==='string'&&/^0x[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$/.test(v))||null};
+  return{addr:x.contract_address||x.address,name:x.name||'Unknown',sym:(x.symbol||'?').toUpperCase(),img:x.img_url||x.image_url||x.image||'',created:x.created_at||x.deployed_at||null,mcap:n('marketCap'),vol:n('volume24h'),chg:n('priceChangePercent24h'),price:n('priceUsd'),liq:n('liquidityUsd'),dev:String(x.admin||x.requestor_address||x.deployer||x.msg_sender||x.creator||'').toLowerCase()||null,pool:[x.pool_address,x.pair_address,x.pool_id,x.pool].find(v=>typeof v==='string'&&/^0x[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$/.test(v))||null};
 }
 const SAMPLE=[['Sundial','DIAL',4.2e6,1.9e6,184],['Pierogi','PIRO',1.1e6,8.6e5,96],['Ferrous','FERR',9.8e6,2.4e6,41],['Low Tide','TIDE',3.3e5,2.1e5,312],['Quarry','QRY',2.7e6,6.1e5,-22],['Moth Club','MOTH',7.4e5,4.4e5,-48],['Paper Lamp','LAMP',1.6e6,3.2e5,12],['Gull','GULL',5.2e5,9.9e5,-61],['Okra','OKRA',2.2e5,1.4e5,58],['Saltbox','SALT',6.1e6,1.1e6,-9],['Kiln','KILN',8.8e4,7.2e4,420],['Halyard','HLYD',3.9e5,1.2e5,-33]].map(([name,sym,mcap,vol,chg],i)=>({addr:'0x'+(hue(sym)*2654435761>>>0).toString(16).padStart(8,'0').repeat(5),name,sym,img:'',created:new Date(Date.now()-(i*5+1)*36e5*(i%3?1:7)).toISOString(),mcap,vol,chg,price:mcap/1e11,liq:mcap*.14}));
 function sortFor(m,l){
@@ -889,7 +900,7 @@ async function savedList(){
 }
 async function fetchTokens(m,q=''){
   if(m==='saved')return savedList();
-  const p=new URLSearchParams({chainId:8453,includeMarket:'true',limit:20,...MODES[m]});
+  const p=new URLSearchParams({chainId:8453,includeMarket:'true',limit:30,...MODES[m]});
   if(q)p.set('q',q);
   for(const base of['/api/clanker?','https://www.clanker.world/api/tokens?']){
     try{
@@ -900,7 +911,7 @@ async function fetchTokens(m,q=''){
       if(!Array.isArray(arr))continue;
       live=true;
       if(j.total)countTo($('#sTok'),Number(j.total));
-      let l=arr.map(norm).filter(x=>x.addr);
+      let l=scrub(arr.map(norm).filter(x=>x.addr),q);
       if(m==='bull'){const f=l.filter(x=>x.chg>0);if(f.length>3)l=f}
       if(m==='bear'){const f=l.filter(x=>x.chg<0);if(f.length>3)l=f}
       if(m==='new')l=sortFor('new',l);
