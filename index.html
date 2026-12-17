@@ -1814,7 +1814,7 @@ if(!reduce)setInterval(()=>{
 }
 
 /* ---------- hero globe: WebGL2 (no libraries), 2D fallback ---------- */
-const CITY=[['NYC',40.7,-74,'gm'],['LAX',34,-118,'wagmi'],['SAO',-23.5,-46.6,'bom dia'],['MEX',19.4,-99.1,'hola'],['LDN',51.5,-.1,'cheers'],['PAR',48.9,2.35,'salut'],['BER',52.5,13.4,'moin'],['IST',41,29,'selam'],['MOW',55.7,37.6,'привет'],['DXB',25.2,55.3,'مرحبا'],['BOM',19,72.8,'नमस्ते'],['SGN',10.8,106.7,'xin chào'],['SHA',31.2,121.5,'你好'],['SEL',37.6,127,'안녕'],['TYO',35.7,139.7,'やあ'],['LOS',6.5,3.4,'gm']];
+const CITY=[['NYC',40.7,-74,'gm'],['LAX',34,-118,'wagmi'],['SAO',-23.5,-46.6,'bom dia'],['MEX',19.4,-99.1,'hola'],['LDN',51.5,-.1,'cheers'],['PAR',48.9,2.35,'bonjour'],['BER',52.5,13.4,'moin'],['IST',41,29,'merhaba'],['MOW',55.7,37.6,'привет'],['DXB',25.2,55.3,'مرحبا'],['BOM',19,72.8,'नमस्ते'],['SGN',10.8,106.7,'xin chào'],['SHA',31.2,121.5,'你好'],['SEL',37.6,127,'안녕'],['TYO',35.7,139.7,'やあ'],['LOS',6.5,3.4,'gm']];
 const v3=(lat,lon)=>{const a=lat*Math.PI/180,b=-lon*Math.PI/180;return[Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)]};
 const slerp=(a,b,t,h)=>{const d=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])))||1e-6,s=Math.sin(d),k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s,l=1+h*Math.sin(Math.PI*t);return[(a[0]*k1+b[0]*k2)*l,(a[1]*k1+b[1]*k2)*l,(a[2]*k1+b[2]*k2)*l]};
 function globeGL(){
@@ -1916,7 +1916,7 @@ function globe2d(){
   new ResizeObserver(size).observe(box);size();
   const P=[],n=900,ga=Math.PI*(3-Math.sqrt(5));
   for(let i=0;i<n;i++){const y=1-i/(n-1)*2,r=Math.sqrt(1-y*y),th=ga*i;P.push([Math.cos(th)*r,y,Math.sin(th)*r])}
-  const CITY2=[['NYC',40.7,-74,'en','gm'],['LAX',34,-118,'en','wagmi'],['SAO',-23.5,-46.6,'pt','bom dia'],['MEX',19.4,-99.1,'es','hola'],['LDN',51.5,-.1,'en','cheers'],['PAR',48.9,2.35,'fr','salut'],['BER',52.5,13.4,'de','moin'],['IST',41,29,'tr','selam'],['MOW',55.7,37.6,'ru','привет'],['DXB',25.2,55.3,'ar','مرحبا'],['BOM',19,72.8,'hi','नमस्ते'],['SGN',10.8,106.7,'vi','xin chào'],['SHA',31.2,121.5,'zh','你好'],['SEL',37.6,127,'ko','안녕'],['TYO',35.7,139.7,'ja','やあ'],['LOS',6.5,3.4,'en','gm']];
+  const CITY2=[['NYC',40.7,-74,'en','gm'],['LAX',34,-118,'en','wagmi'],['SAO',-23.5,-46.6,'pt','bom dia'],['MEX',19.4,-99.1,'es','hola'],['LDN',51.5,-.1,'en','cheers'],['PAR',48.9,2.35,'fr','bonjour'],['BER',52.5,13.4,'de','moin'],['IST',41,29,'tr','merhaba'],['MOW',55.7,37.6,'ru','привет'],['DXB',25.2,55.3,'ar','مرحبا'],['BOM',19,72.8,'hi','नमस्ते'],['SGN',10.8,106.7,'vi','xin chào'],['SHA',31.2,121.5,'zh','你好'],['SEL',37.6,127,'ko','안녕'],['TYO',35.7,139.7,'ja','やあ'],['LOS',6.5,3.4,'en','gm']];
   const C=CITY.map(c=>({k:c[0],p:v3(c[1],c[2]),w:c[3]}));
   let rot=0,tilt=-.32,arcs=[],tags=[],count=0,last=0,mx=0;
   box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
