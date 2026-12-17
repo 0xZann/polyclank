@@ -23,6 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Polyclank">
 <meta name="twitter:title" content="Polyclank — Every language. One trading floor.">
 <meta name="twitter:description" content="Talk to an agent and to traders worldwide in any language. Trade Clanker tokens on Base.">
 <meta name="twitter:image" content="https://polyclank.fun/og.png">
@@ -130,6 +131,8 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
       <a href="#terminal" data-i="n_term">Terminal</a>
       <a href="#terminal" data-go="lounge" data-i="nav_lounge">Lounge</a>
       <a href="#how" data-i="n_how">How it works</a>
+      <a class="soc" href="https://x.com/Polyclank" target="_blank" rel="noopener" aria-label="Polyclank on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.4 4.73H5.58z"/></svg></a>
+      <a class="soc" href="https://t.me/polyclank" target="_blank" rel="noopener" aria-label="Polyclank on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.24 1.06-.87 1.32-1.76.82l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.35 13.07 1.54 11.57c-1.04-.33-1.06-1.04.22-1.54L20.55 2.8c.87-.32 1.63.2 1.35 1.5z"/></svg></a>
     </nav>
     <button class="lang" id="langBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Language"><i id="langFlag"></i><span id="langCode">EN</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
     <button class="cta" id="wallet"><i></i><span data-i="connect">Connect wallet</span></button>
@@ -180,6 +183,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
           <a class="cta blue" href="#terminal" data-i="open">Open terminal</a>
           <a class="cta ghost" href="#terminal" data-go="lounge" data-i="join">Join the lounge</a>
         </div>
+        <span class="socs hsoc"><a href="https://x.com/Polyclank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.4 4.73H5.58z"/></svg>@Polyclank</a><a href="https://t.me/polyclank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.24 1.06-.87 1.32-1.76.82l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.35 13.07 1.54 11.57c-1.04-.33-1.06-1.04.22-1.54L20.55 2.8c.87-.32 1.63.2 1.35 1.5z"/></svg>Telegram</a></span>
       </div>
       <div class="stats">
         <div><b id="sTok">—</b><small data-i="s_tok">Tokens tracked</small></div>
@@ -480,6 +484,7 @@ footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-bet
   <span data-i="foot_data">Token data: Clanker API. Swaps route through Uniswap.</span>
   <span data-i="foot_aff">Independent community project — not operated or endorsed by Clanker.</span>
   <span data-i="foot_nfa">Meme tokens are extremely risky. Nothing here is financial advice.</span>
+  <span class="socs"><a href="https://x.com/Polyclank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.4 4.73H5.58z"/></svg>@Polyclank</a><a href="https://t.me/polyclank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.24 1.06-.87 1.32-1.76.82l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.35 13.07 1.54 11.57c-1.04-.33-1.06-1.04.22-1.54L20.55 2.8c.87-.32 1.63.2 1.35 1.5z"/></svg>Telegram</a></span>
   <span style="display:flex;gap:16px"><a href="/terms.html" style="color:var(--mut)" data-i="f_terms">Terms</a><a href="/privacy.html" style="color:var(--mut)" data-i="f_priv">Privacy</a></span>
 </div></footer>
 </div>
@@ -623,6 +628,18 @@ footer{font-size:13px!important}
 .globe .hsay{font-size:13px!important;padding:9px 12px!important;gap:8px}.big{font-size:56px!important}}
 </style>
 <style id="v22">
+/* socials */
+.nav .soc{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--soft);transition:color .2s,border-color .2s,transform .2s;padding:0!important}
+.nav .soc:hover{color:#fff;border-color:var(--a2);transform:translateY(-2px)}
+.nav .soc svg{width:17px;height:17px}
+.socs{display:flex;gap:10px;flex-wrap:wrap}
+.socs a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink)!important;font:600 14px Inter,sans-serif;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.socs a:hover{border-color:var(--a2);background:rgba(123,79,224,.15);transform:translateY(-2px)}
+.socs svg{width:16px;height:16px}
+.hsoc{display:none!important}
+.nav{align-items:center}
+@media(max-width:900px){.hsoc{display:flex!important;width:100%}}
+
 /* ===== v2.3 tabs: display font, icons, sliding indicator ===== */
 .seg,.lsw{position:relative;isolation:isolate}
 .seg .ind,.lsw .ind{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:var(--g);box-shadow:0 6px 18px rgba(123,79,224,.45),inset 0 1px 0 rgba(255,255,255,.25);z-index:-1;transition:transform .45s cubic-bezier(.3,1.25,.4,1),width .45s cubic-bezier(.3,1.25,.4,1),opacity .2s;pointer-events:none}
