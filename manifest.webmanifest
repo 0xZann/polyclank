@@ -1,0 +1,14 @@
+{
+  "name": "Polyclank",
+  "short_name": "Polyclank",
+  "description": "Multilingual trading floor for Clanker tokens on Base: agent, global lounge, terminal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050605",
+  "theme_color": "#050605",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
