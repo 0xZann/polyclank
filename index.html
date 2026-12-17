@@ -631,7 +631,7 @@ footer{font-size:13px!important}
 <style id="v22">
 /* agent swap card */
 .bub.scb{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;max-width:min(380px,100%)!important;width:100%}
-.sc{border-radius:20px;border:1px solid rgba(168,137,255,.45);background:linear-gradient(180deg,rgba(40,28,80,.92),rgba(20,14,40,.95));box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 40px rgba(123,79,224,.18);padding:14px;display:flex;flex-direction:column;gap:10px;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.swk{border-radius:20px;border:1px solid rgba(168,137,255,.45);background:linear-gradient(180deg,rgba(40,28,80,.92),rgba(20,14,40,.95));box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 40px rgba(123,79,224,.18);padding:14px;display:flex;flex-direction:column;gap:10px;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 .sch{display:flex;align-items:center;gap:10px}.sch .av{border-radius:12px!important;flex:none}
 .sch>div{min-width:0;flex:1}.sch b{display:block;font:800 17px "Inter Tight",Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sch small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scs{flex:none;white-space:nowrap;margin-left:auto;font:800 11px Inter;letter-spacing:.08em;padding:5px 9px;border-radius:999px}
@@ -1533,7 +1533,7 @@ async function swapCard(p,holder){
   let sd=p.side,am=sd==='buy'?(p.amt&&!p.pct?p.amt:'0.01'):(p.amt&&!p.pct?p.amt:''),q=null,qid=0;
   const b=holder.querySelector('.bub');
   b.classList.add('scb');
-  b.innerHTML=`<div class="sc">
+  b.innerHTML=`<div class="swk">
     <div class="sch">${avatar(x,40)}<div><b>$${esc(x.sym)}</b><small>${esc(x.name)} · Base</small></div><span class="scs ${sd}">${sd==='buy'?'BUY':'SELL'}</span></div>
     <label class="scr"><span class="scl">${sd==='buy'?'You pay':'You sell'}</span><input class="sci num" inputmode="decimal" value="${esc(am)}" placeholder="0.0"><span class="scu">${sd==='buy'?'ETH':'$'+esc(x.sym)}</span></label>
     <div class="scp">${(sd==='buy'?['0.005','0.01','0.05','0.1']:['25%','50%','100%']).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div>
