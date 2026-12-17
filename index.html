@@ -177,6 +177,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
     <div class="hl">
       <h1><span data-i="h1a">Every language.</span><br><span data-i="h1b">One</span> <em data-i="h1c">trading floor.</em></h1>
       <a class="eco" data-tilt href="https://www.clanker.world" target="_blank" rel="noopener"><img src="assets/clanker.jpg" alt="Clanker logo" width="30" height="30"><span><span data-i="eco1">Built for</span> Clanker on <i class="bsq" style="vertical-align:-1px;margin-inline:2px 4px"></i>Base</span></a>
+      <div class="polyca" id="polyca"><img src="assets/poly.png" alt="$POLY logo" width="40" height="40"><div class="pct"><b>$POLY <span class="l1">is live on Clanker</span><span class="l2">is live</span></b><button type="button" class="pcaddr num" id="pcCopy" title="Copy contract address">0xc705…Cccc<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><button type="button" class="pcbuy" id="pcBuy">Buy $POLY</button></div>
       <div class="hrow">
         <p data-i="hero_p">Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.</p>
         <div class="btns">
@@ -482,6 +483,7 @@ footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-bet
 <footer><div class="wrap">
   <span style="display:inline-flex;align-items:center;gap:8px"><img src="assets/clanker.jpg" alt="" width="18" height="18" style="width:18px;height:18px;min-width:18px;display:block;flex:none">Polyclank · Built for Clanker on Base</span>
   <span data-i="foot_data">Token data: Clanker API. Swaps route through Uniswap.</span>
+  <span>$POLY CA: <span class="num" style="word-break:break-all">0xc705A13b3672EB99cfEF03C02c7951850D24Cccc</span></span>
   <span data-i="foot_aff">Independent community project — not operated or endorsed by Clanker.</span>
   <span data-i="foot_nfa">Meme tokens are extremely risky. Nothing here is financial advice.</span>
   <span class="socs"><a href="https://x.com/Polyclank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.4 4.73H5.58z"/></svg>@Polyclank</a><a href="https://t.me/polyclank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.24 1.06-.87 1.32-1.76.82l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.35 13.07 1.54 11.57c-1.04-.33-1.06-1.04.22-1.54L20.55 2.8c.87-.32 1.63.2 1.35 1.5z"/></svg>Telegram</a></span>
@@ -628,6 +630,19 @@ footer{font-size:13px!important}
 .globe .hsay{font-size:13px!important;padding:9px 12px!important;gap:8px}.big{font-size:56px!important}}
 </style>
 <style id="v22">
+/* $POLY live strip */
+.polyca{align-self:flex-start;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 8px;border-radius:20px;border:1px solid rgba(168,137,255,.45);background:linear-gradient(135deg,rgba(123,79,224,.22),rgba(123,79,224,.06));box-shadow:0 10px 30px rgba(123,79,224,.2);max-width:100%;animation:rise .8s .5s cubic-bezier(.2,.8,.2,1) both}
+.polyca img{width:40px;height:40px;border-radius:12px;flex:none}
+.pct{display:flex;flex-direction:column;min-width:0}
+.pct b{font:800 16px "Inter Tight",Inter,sans-serif;color:#fff;white-space:nowrap}
+.pct b span{font-weight:600;color:#7ff0b6}
+.pcaddr{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0 0;color:var(--soft);font-size:13px;cursor:pointer}
+.pcaddr svg{width:13px;height:13px}
+.pcaddr:hover{color:#fff}
+.pcbuy{margin-left:6px;border:0;border-radius:14px;padding:0 16px;min-height:44px;background:var(--g);color:#fff;font:700 14px Inter,sans-serif;box-shadow:0 8px 22px rgba(123,79,224,.45);flex:none;cursor:pointer;transition:transform .2s}
+.pcbuy:active{transform:scale(.95)}
+.pct .l2{display:none}@media(max-width:400px){.pct .l1{display:none}.pct .l2{display:inline}}
+
 /* socials */
 .nav .soc{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--soft);transition:color .2s,border-color .2s,transform .2s;padding:0!important}
 .nav .soc:hover{color:#fff;border-color:var(--a2);transform:translateY(-2px)}
@@ -1769,6 +1784,18 @@ $$('.rv').forEach(el=>io.observe(el));
   addEventListener('load',()=>segs.forEach(g=>place(g,true)));
   document.fonts?.ready.then(()=>segs.forEach(g=>place(g,true)));
 }
+
+/* ---------- $POLY quick access ---------- */
+const POLY_CA='0xc705A13b3672EB99cfEF03C02c7951850D24Cccc';
+$('#pcCopy').addEventListener('click',()=>{navigator.clipboard?.writeText(POLY_CA).then(()=>toast(t('copied'))).catch(()=>toast(POLY_CA))});
+$('#pcBuy').addEventListener('click',async()=>{
+  let x=Object.values(cache).flat().find(v=>v.addr?.toLowerCase()===POLY_CA.toLowerCase());
+  if(!x){try{const l=await fetchTokens('trending',POLY_CA);x=l.find(v=>v.addr?.toLowerCase()===POLY_CA.toLowerCase())||null}catch{}}
+  if(!x){window.open('https://www.clanker.world/clanker/'+POLY_CA,'_blank','noopener');return}
+  if(!shown.some(v=>v.addr===x.addr))shown=[x,...shown];
+  if(innerWidth<=900)setView('market');
+  openToken(x.addr);
+});
 /* ---------- motion helpers (cheap) ---------- */
 {
   const lite=reduce||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||navigator.connection?.saveData;
