@@ -932,7 +932,8 @@ $('#wallet').addEventListener('click',async()=>{
   if(ak){try{await ak.open(acct?{view:'Account'}:undefined);return}catch{}}
   dispatchEvent(new Event('eip6963:requestProvider'));setTimeout(openW,60);
 });
-(window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>initAppKit(),{timeout:1200});
+initAppKit();
+['pointerenter','touchstart','focus'].forEach(ev=>$('#wallet').addEventListener(ev,()=>initAppKit(),{passive:true,once:true}));
 // silent reconnect for returning users
 setTimeout(async()=>{
   const last=store.get('wallet',null);if(!last)return;
