@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://relay.walletconnect.org" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#050605;--ink:#E9E5D9;--mut:#8F8D83;--soft:#B9B6AB;--line:#1F201C;--line2:#2A2B26;--card:rgba(11,12,10,.78);--a:#7B4FE0;--a2:#A889FF;--up:#45d98e;--dn:#ff5a4a}
 *{box-sizing:border-box;min-width:0}
@@ -82,16 +82,6 @@ html.seen .hero h1{--d0:.1s}
 @keyframes iOut{to{visibility:hidden}}
 html.seen .intro{display:none}
 </style>
-<div class="intro" aria-hidden="true">
-  <div class="door dt"></div><div class="door db"></div>
-  <svg viewBox="0 0 32 32" fill="none">
-    <path d="M16 3.5v4" stroke="#E9E5D9" stroke-width="1.4"/>
-    <circle class="an" cx="16" cy="3" r="2.2" fill="#7B4FE0"/>
-    <path class="hd" d="M5 8h22v16H14l-5 5v-5H5z" stroke="#E9E5D9" stroke-width="1.6" stroke-linejoin="miter"/>
-    <rect class="ey" x="10" y="13" width="4" height="4" fill="#7B4FE0"/>
-    <rect class="ey" x="18" y="13" width="4" height="4" fill="#7B4FE0"/>
-  </svg>
-  <div class="wm">POLYCLANK</div>
 </div>
 
 <div style="position:relative;z-index:1">
@@ -133,7 +123,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
         <rect class="ey" x="10" y="13" width="4" height="4" fill="#7B4FE0"/>
         <rect class="ey" x="18" y="13" width="4" height="4" fill="#7B4FE0"/>
       </svg>
-      <b>POLYCLANK</b>
+      <b>Polyclank</b>
     </a>
     <nav class="nav">
       <a href="#terminal" data-i="n_term">Terminal</a>
@@ -181,10 +171,9 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hl">
-      <div class="eyebrow"><i></i><span data-i="eyebrow">Multilingual trading floor / on Base</span></div>
-      <h1><span data-i="h1a">Every language.</span> <em data-i="h1b">One</em> <span data-i="h1c">trading floor.</span></h1>
-      <a class="eco" data-tilt href="https://www.clanker.world" target="_blank" rel="noopener"><img src="assets/clanker.jpg" alt="Clanker logo" width="30" height="30"><span><span data-i="eco1">BUILT FOR</span> CLANKER ON <i class="bsq" style="vertical-align:-1px;margin-inline:2px 4px"></i>BASE</span></a>
-      <div class="hsay" aria-live="off"><b id="sayA">gm, anyone in $DIAL?</b><span>→</span><b id="sayB">gm, ¿alguien en $DIAL?</b></div>
+      <div class="eyebrow pill"><i></i><span data-i="eyebrow">Multilingual trading floor / on Base</span></div>
+      <h1><span data-i="h1a">Every language.</span><br><span data-i="h1b">One</span> <em data-i="h1c">trading floor.</em></h1>
+      <a class="eco" data-tilt href="https://www.clanker.world" target="_blank" rel="noopener"><img src="assets/clanker.jpg" alt="Clanker logo" width="30" height="30"><span><span data-i="eco1">Built for</span> Clanker on <i class="bsq" style="vertical-align:-1px;margin-inline:2px 4px"></i>Base</span></a>
       <div class="hrow">
         <p data-i="hero_p">Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.</p>
         <div class="btns">
@@ -200,7 +189,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
     </div>
     <div class="globe" id="globeBox">
       <canvas id="globe" role="img" aria-label="A rotating globe of points with messages travelling between cities, each arriving translated"></canvas>
-      <i class="crn a"></i><i class="crn b"></i><i class="crn c"></i><i class="crn d"></i>
+      <div class="hsay" aria-live="off"><b id="sayA">gm, anyone in $POLY?</b><span>→</span><b id="sayB">gm, ¿alguien en $POLY?</b></div>
       <div class="gl t"><span><i></i><span data-i="routes">Live routes</span></span><span style="display:inline-flex;align-items:center;gap:7px"><i class="bsq"></i>BASE · 8453</span></div>
       <div class="gl b"><span id="gRoute">NYC → TYO</span><span id="gCount" class="num">000</span></div>
     </div>
@@ -274,7 +263,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 <section class="sec" id="terminal">
   <div class="wrap">
     <div class="shead rv">
-      <div><small>[ 01 ]</small><h2 data-i="t_term">The terminal</h2></div>
+      <div><small class="pill"><i></i><span data-i="n_term">Terminal</span></small><h2 data-i="t_term">The terminal</h2></div>
       <span class="eyebrow keys"><span data-i="keys">Press / to search · 1–5 to switch tabs</span></span>
     </div>
     <div class="term">
@@ -437,7 +426,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
 </style>
 <section class="sec" id="how">
   <div class="wrap">
-    <div class="shead rv"><div><small>[ 02 ]</small><h2 data-i="n_how">How it works</h2></div></div>
+    <div class="shead rv"><div><small class="pill"><i></i>Polyclank</small><h2 data-i="n_how">How it works</h2></div></div>
     <div class="steps">
       <div class="step rv" data-tilt><small>01</small><h3 data-i="h_1">Ask the agent</h3><p data-i="p_1">It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.</p></div>
       <div class="step rv" data-tilt><small>02</small><h3 data-i="h_2">Talk to the world</h3><p data-i="p_2">The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.</p></div>
@@ -446,7 +435,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
     <div class="supp rv" data-tilt>
       <img src="assets/clanker.jpg" alt="Clanker logo" width="96" height="96">
       <div>
-        <small>[ 03 ] <span data-i="sup_k">FOR THE CLANKER COMMUNITY</span></small>
+        <small class="pill"><i></i><span data-i="sup_k">FOR THE CLANKER COMMUNITY</span></small>
         <h3 data-i="sup_h">Fewer tickets for the team. Faster answers for everyone.</h3>
         <p data-i="sup_p">Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.</p>
       </div>
@@ -472,7 +461,7 @@ footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-bet
 .toast.on{opacity:1;transform:translateX(-50%)}
 </style>
 <footer><div class="wrap">
-  <span style="display:inline-flex;align-items:center;gap:8px"><img src="assets/clanker.jpg" alt="" width="18" height="18" style="width:18px;height:18px;min-width:18px;display:block;flex:none">POLYCLANK · BUILT FOR CLANKER ON BASE</span>
+  <span style="display:inline-flex;align-items:center;gap:8px"><img src="assets/clanker.jpg" alt="" width="18" height="18" style="width:18px;height:18px;min-width:18px;display:block;flex:none">Polyclank · Built for Clanker on Base</span>
   <span data-i="foot_data">Token data: Clanker API. Swaps route through Uniswap.</span>
   <span data-i="foot_aff">Independent community project — not operated or endorsed by Clanker.</span>
   <span data-i="foot_nfa">Meme tokens are extremely risky. Nothing here is financial advice.</span>
@@ -480,6 +469,121 @@ footer .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:space-bet
 </div></footer>
 </div>
 
+<style id="v2">
+/* ===== Polyclank v2 identity: bold sans, glass, pills ===== */
+:root{--bg:#07060b;--ink:#F4F1EA;--mut:#9C96B2;--soft:#C9C4D9;--line:rgba(168,137,255,.13);--line2:rgba(168,137,255,.24);--card:rgba(24,17,46,.55);--a:#7B4FE0;--a2:#A889FF;--g:linear-gradient(135deg,#8B5CF6,#6D3FE0)}
+body{background:var(--bg);font-family:Inter,"Inter Tight",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 600px at 85% -10%,rgba(123,79,224,.28),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(70,40,200,.16),transparent 60%),radial-gradient(800px 600px at 60% 110%,rgba(0,0,255,.10),transparent 60%)}
+#bg{opacity:.55}
+.hero h1,.shead h2,.step h3,.supp h3,.big,.stats b,.dtop h3,.kv b,.whead h3,.lhead b{font-family:"Inter Tight",Inter,sans-serif!important;font-weight:800!important;letter-spacing:-.04em!important;font-style:normal!important}
+.mono,.eyebrow,.stats small,.gl,.fs,.hdr,.seg button,.cinfo,.msg .who,.kv small,.trade label,.go,.cta,.bnav button,footer,.lang,.qt>div>span:first-child,.shead small,.step small,.supp small,.wsec,.lopt .cd,.tape,.chip,.mute,.tr,.quick button,.slip button,.addr,.svb,.dtop .x{font-family:Inter,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+.num,.tape .num,.r,.chg,#amt,.qt b{font-family:"JetBrains Mono",ui-monospace,monospace!important}
+/* header */
+header{background:rgba(7,6,11,.6)!important}
+header.sc{border-bottom-color:var(--line)!important}
+.logo b{font:700 22px "Inter Tight",Inter,sans-serif!important;letter-spacing:-.02em!important}
+.nav a{font-weight:500}
+.lang{border-radius:999px!important;background:rgba(255,255,255,.03)!important;font-weight:600!important}
+.cta{border-radius:999px!important;font-weight:600!important;font-size:14px!important}
+.cta:not(.on):not(.ghost):not(.blue){background:#F4F1EA;color:#0b0a10}
+.cta.blue{background:var(--g)!important;box-shadow:0 10px 30px rgba(123,79,224,.35)}
+.cta.ghost{border-color:var(--line2)!important;background:rgba(255,255,255,.03)!important}
+/* hero */
+.hero .wrap{padding-top:56px!important;align-items:center!important}
+.pill{display:inline-flex!important;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(168,137,255,.45);border-radius:999px;background:rgba(123,79,224,.12);color:#D9CCFF!important;font:600 13px Inter,sans-serif!important;letter-spacing:.02em!important;width:max-content}
+.pill i{width:8px!important;height:8px!important;border-radius:50%;background:var(--a2)!important;box-shadow:0 0 12px var(--a2);animation:none!important}
+.hero h1{font-size:clamp(44px,5.3vw,84px)!important;line-height:.98!important;max-width:none}
+.hero h1 em{font-style:normal!important}
+.hl{flex:1 1 560px!important}
+.globe{flex:1 1 420px!important}
+.hero h1 em{color:var(--a2)!important;background:linear-gradient(90deg,#B79CFF,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hrow p{color:var(--soft)!important;font-size:18px!important}
+.eco{border-radius:999px!important;padding:6px 16px 6px 6px!important;background:rgba(255,255,255,.03)!important;font:600 13px Inter,sans-serif!important;letter-spacing:0!important}
+.eco img{border-radius:50%!important}
+.stats{border-top:0!important;gap:12px}
+.stats div{padding:16px 18px!important;border:1px solid var(--line);border-radius:18px;background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.stats b{font-size:clamp(28px,3vw,40px)!important}
+.stats small{font-size:13px!important;color:var(--mut)!important}
+.globe{border:0!important;border-radius:32px;background:transparent!important;overflow:visible}
+.gl{font:500 12px Inter,sans-serif!important}
+.gl>span{padding:6px 12px;border-radius:999px;background:rgba(10,7,22,.7);border:1px solid var(--line2)}
+.globe .hsay{position:absolute;left:4%;bottom:12%;z-index:3;border-radius:16px!important;border:1px solid rgba(168,137,255,.35)!important;background:rgba(14,10,28,.78)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.45);font:500 14px Inter,sans-serif!important;max-width:88%}
+.globe .hsay span{color:var(--a2)}
+/* ticker */
+.tape{border-color:var(--line)!important;background:rgba(14,10,28,.5)!important;font-size:13px!important}
+/* sections */
+.shead small{margin-bottom:14px!important}
+.shead h2{font-size:clamp(36px,4.6vw,64px)!important}
+.pane{border-radius:22px!important;border-color:var(--line)!important;background:var(--card)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;overflow:hidden}
+.pane::before{border-radius:22px}
+.ptop{border-bottom-color:var(--line)!important}
+.seg{border-radius:999px!important;border-color:var(--line2)!important;background:rgba(255,255,255,.02);padding:3px}
+.seg button{border-radius:999px!important;font-weight:600!important;font-size:13px!important}
+.seg button[aria-selected=true]{background:#F4F1EA!important;color:#0b0a10!important}
+.modes button+button{border-inline-start:0!important}
+.svt[aria-selected=true]{background:#f5c542!important}
+.search{border-radius:14px!important;background:rgba(255,255,255,.03)!important;border-color:var(--line2)!important}
+.fs{font-size:12px!important}
+.rows{padding:6px 10px 12px!important}
+.row{border-radius:14px;border-bottom:0!important;margin-bottom:2px}
+.row::after{display:none}
+.row:hover,.row.sel{background:rgba(168,137,255,.07)!important}
+.hdr{font-size:12px!important;color:var(--mut)!important}
+.av{border-radius:12px!important}
+.chg{border-radius:8px;padding:4px 8px}
+.chg.up{background:rgba(69,217,142,.1)}.chg.dn{background:rgba(255,90,74,.1)}
+/* token card + trade */
+.dcard{background:linear-gradient(180deg,rgba(123,79,224,.12),transparent)!important;border-bottom-color:var(--line)!important}
+.dtop h3{font-size:40px!important}
+.dtop .x,.svb{border-radius:999px!important}
+.kv>div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.kv b{font-size:22px!important}
+.kv small{font-size:12px!important}
+.trade{border-radius:18px!important;border-color:var(--line2)!important;background:rgba(10,7,22,.6)!important}
+.trade input,.qt{border-radius:12px!important}
+.quick button,.slip button{border-radius:999px!important}
+.go{border-radius:14px!important;background:var(--g)!important;font-weight:700!important;font-size:15px!important;box-shadow:0 12px 30px rgba(123,79,224,.35)}
+.bs[aria-selected=true]{border-radius:999px}
+.read{border-radius:12px;background:rgba(123,79,224,.08)}
+.chartw .ch{border-radius:16px!important;border-color:var(--line)!important}
+/* chat */
+.cinfo{font-size:12px!important;border-bottom-color:var(--line)!important}
+.bub{border-radius:18px 18px 18px 6px!important;border-color:var(--line)!important;background:rgba(255,255,255,.045)!important;font-size:15px}
+.msg.me .bub{border-radius:18px 18px 6px 18px!important;background:var(--g)!important;border:0!important}
+.msg.bot .bub{border-left:1px solid var(--line)!important;box-shadow:inset 3px 0 0 var(--a)}
+.avt{border-radius:12px!important}
+.avt.pp,.avt.you{border-radius:50%!important}
+.msg .who{font-size:12px!important}
+.sugg button{border-radius:999px!important;border-color:var(--line2)!important;background:rgba(255,255,255,.03)!important}
+.compose{border-top-color:var(--line)!important}
+.compose input{border-radius:999px!important;background:rgba(255,255,255,.04)!important;border-color:var(--line2)!important}
+.send{border-radius:50%!important;background:var(--g)!important}
+.chip{border-radius:999px!important}
+.tkr{border-radius:6px}
+/* how it works */
+#how .steps{border-top:0!important;gap:16px}
+.step{border:1px solid var(--line)!important;border-radius:22px;padding:28px!important;margin:0!important;background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.step small{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g);color:#fff!important;font-weight:700!important}
+.step h3{font-size:30px!important}
+.supp{border-radius:24px!important;border-color:var(--line2)!important}
+.supp img{border-radius:18px}
+.supp h3{font-size:clamp(26px,3vw,40px)!important}
+.big{font-size:clamp(48px,8.5vw,128px)!important;line-height:.95!important;border-bottom-color:var(--line)!important}
+.big em{background:linear-gradient(90deg,#B79CFF,#7B4FE0);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+footer{font-size:13px!important}
+/* modals */
+.wbox,.lbox{border-radius:22px!important;border-color:var(--line2)!important;overflow:hidden}
+.wopt,.lopt{border-radius:14px!important}
+.whead button,.lhead button{border-radius:999px!important}
+@media(max-width:600px){.wbox,.lbox{border-radius:22px 22px 0 0!important}}
+.bnav{background:rgba(10,7,20,.88)!important;border-top-color:var(--line)!important}
+.bnav button{font-weight:600!important;font-size:13px!important}
+.bnav button[aria-current=true]::before{height:3px!important;border-radius:0 0 3px 3px;background:var(--a2)!important}
+.toast{border-radius:999px!important;font-family:Inter,sans-serif!important}
+.hero h1{--d0:.15s}
+@media(max-width:900px){.globe .hsay{bottom:4%}}
+@media(max-width:600px){.stats div{padding:12px!important}.hero h1{font-size:44px!important}}
+</style>
 <nav class="bnav" id="bnav">
   <button data-v="market" aria-current="true" data-i="nav_market">Market</button>
   <button data-v="agent" aria-current="false"><span data-i="nav_agent">Agent</span></button>
@@ -558,7 +662,7 @@ try{if(sessionStorage.getItem('pc-seen'))document.documentElement.classList.add(
 /* ---------- languages + UI text ---------- */
 const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['tr','Türkçe'],['vi','Tiếng Việt'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['ja','日本語'],['ko','한국어']];
 const MM={zh:'zh-CN'};
-const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–5 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through 0x and Uniswap.',tab_saved:'Saved',sv_empty:'Tap ☆ Save on any token to keep it here.',sv_save:'Save',sv_saved:'Saved',held:'In wallet',tp_ready:'Ready: {a}. Check the quote and confirm in your wallet.',tkr_nf:'Couldn\'t find {s} on Clanker.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'BUILT FOR',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',l_title:'Language',l_note:'The interface, agent replies and lounge messages switch to this language.',w_loading:'Loading…',w_note_d:'No wallet found in this browser. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank inside your wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',f_terms:'Terms',f_priv:'Privacy',m_link:'link hidden',m_mute:'mute',m_muted:'{n} muted · unmute all',m_unmuted:'Everyone unmuted',m_done:'{n} muted',m_secret:'That looks like a seed phrase or private key. Never share it — message not sent.',m_nolinks:'Links are hidden in the lounge to protect people from scams.',q_get:'You get',q_min:'Minimum',q_fee:'Fee',q_slip:'Slippage',q_uni:'Trade on Uniswap instead',q_noliq:'No route right now',q_err:'Quote unavailable',q_enter:'Enter an amount',q_noquote:'No quote yet',swap_buy:'Buy {s}',swap_sell:'Sell {s}',bal:'Balance',tx_wait:'Working…',tx_quote:'Getting a firm quote…',tx_approve:'Approve {s} in your wallet…',tx_approving:'Approval pending…',tx_confirm:'Confirm the swap in your wallet…',tx_sent:'Swap submitted…',tx_done:'Swap confirmed',tx_pending:'Still pending — check Basescan',tx_cancel:'Cancelled in wallet',tx_fail:'Swap failed — try a smaller size or higher slippage',chart_full:'Full chart'};
+const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–5 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through 0x and Uniswap.',tab_saved:'Saved',sv_empty:'Tap ☆ Save on any token to keep it here.',sv_save:'Save',sv_saved:'Saved',held:'In wallet',tp_ready:'Ready: {a}. Check the quote and confirm in your wallet.',tkr_nf:'Couldn\'t find {s} on Clanker.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'Built for',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',l_title:'Language',l_note:'The interface, agent replies and lounge messages switch to this language.',w_loading:'Loading…',w_note_d:'No wallet found in this browser. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank inside your wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',f_terms:'Terms',f_priv:'Privacy',m_link:'link hidden',m_mute:'mute',m_muted:'{n} muted · unmute all',m_unmuted:'Everyone unmuted',m_done:'{n} muted',m_secret:'That looks like a seed phrase or private key. Never share it — message not sent.',m_nolinks:'Links are hidden in the lounge to protect people from scams.',q_get:'You get',q_min:'Minimum',q_fee:'Fee',q_slip:'Slippage',q_uni:'Trade on Uniswap instead',q_noliq:'No route right now',q_err:'Quote unavailable',q_enter:'Enter an amount',q_noquote:'No quote yet',swap_buy:'Buy {s}',swap_sell:'Sell {s}',bal:'Balance',tx_wait:'Working…',tx_quote:'Getting a firm quote…',tx_approve:'Approve {s} in your wallet…',tx_approving:'Approval pending…',tx_confirm:'Confirm the swap in your wallet…',tx_sent:'Swap submitted…',tx_done:'Swap confirmed',tx_pending:'Still pending — check Basescan',tx_cancel:'Cancelled in wallet',tx_fail:'Swap failed — try a smaller size or higher slippage',chart_full:'Full chart'};
 const DICT={en:EN};
 /* hand-written UI translations (instant, no machine translation for the interface) */
 const KEYS='connect n_term n_how eyebrow h1a h1b h1c hero_p open join s_tok s_on s_lang routes t_term nav_market nav_agent nav_lounge tab_trending tab_bull tab_bear tab_new search col_token col_mcap col_vol col_chg agent_info agent_ph lounge_note nick lounge_ph live sample buy sell amount go_buy go_sell ask copied mcap vol liq price age chg empty s1 s2 s3 s4 hello powered l_title l_note q_get q_min q_fee q_slip swap_buy swap_sell bal w_loading m_mute h_1 h_2 h_3 big1 big2 sup_k sup_h keys'.split(' ');
@@ -1310,7 +1414,7 @@ function countTo(el,to){
   const step=n=>{const k=Math.min(1,(n-t0)/1200),v=Math.round(from+(to-from)*(1-(1-k)**3));el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
-const SAY=[['gm, anyone in $DIAL?','gm, ¿alguien en $DIAL?'],['this chart is cooking','このチャート、熱い'],['who launched this one?','누가 이거 런칭했어?'],['liquidity looks thin','A liquidez parece baixa'],['buying the dip','Je rachète la baisse'],['new launch just dropped','Только что новый запуск'],['how is the volume?','حجم التداول كيف؟']];
+const SAY=[['gm, anyone in $POLY?','gm, ¿alguien en $POLY?'],['this chart is cooking','このチャート、熱い'],['who launched this one?','누가 이거 런칭했어?'],['liquidity looks thin','A liquidez parece baixa'],['buying the dip','Je rachète la baisse'],['new launch just dropped','Только что новый запуск'],['how is the volume?','حجم التداول كيف؟']];
 let si=0;
 if(!reduce)setInterval(()=>{
   si=(si+1)%SAY.length;const a=$('#sayA'),b=$('#sayB');
