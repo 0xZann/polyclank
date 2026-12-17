@@ -343,6 +343,8 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
         </div>
         <div id="loungeBox" style="display:none">
           <div class="cinfo"><span class="dot" id="ldot"></span><span id="lstate">…</span><span id="lchips" style="display:flex;gap:4px;flex-wrap:wrap"></span></div>
+          <div class="lsw" role="tablist"><button type="button" data-lv="room" aria-selected="true"><span data-i="dm_room">Room</span></button><button type="button" data-lv="dm" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span data-i="dm_priv">Private</span><em id="dmbadge"></em></button></div>
+          <div id="roomV" style="display:contents">
           <div class="log" id="llog" data-lenis-prevent aria-live="polite"></div>
           <div class="note" data-i="lounge_note">Public room. Messages are translated for each reader. Never share seed phrases or keys.</div>
           <form class="compose" id="lform">
@@ -350,6 +352,19 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
             <input id="lin" maxlength="400" autocomplete="off" data-ph="lounge_ph" placeholder="Say gm to the world…">
             <button class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
           </form>
+          </div>
+          <div id="dmV" style="display:none">
+            <div class="log dml" id="dmList" data-lenis-prevent></div>
+          </div>
+          <div id="dmT" style="display:none">
+            <div class="dmh"><button type="button" id="dmBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><span class="avt pp" id="dmAv"></span><div><b id="dmName"></b><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span data-i="dm_enc">Encrypted · auto-translated</span></small></div></div>
+            <div class="log" id="dlog" data-lenis-prevent aria-live="polite"></div>
+            <div class="note" id="dmNote"></div>
+            <form class="compose" id="dform">
+              <input id="din" maxlength="600" autocomplete="off" data-ph="dm_ph" placeholder="Private message…">
+              <button class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+            </form>
+          </div>
         </div>
       </aside>
     </div>
@@ -608,6 +623,34 @@ footer{font-size:13px!important}
 .globe .hsay{font-size:13px!important;padding:9px 12px!important;gap:8px}.big{font-size:56px!important}}
 </style>
 <style id="v22">
+/* private chat */
+.lsw{display:flex;gap:4px;margin:10px 12px 0;padding:3px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.02)}
+.lsw button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;border:0;border-radius:999px;background:none;color:var(--soft);font:600 13px Inter,sans-serif;position:relative;transition:background .25s,color .25s}
+.lsw button svg{width:13px;height:13px}
+.lsw button[aria-selected=true]{background:var(--g);color:#fff}
+#dmbadge{display:none;font:700 10px Inter,sans-serif;font-style:normal;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#ff5a7a;color:#fff;align-items:center;justify-content:center}
+#dmbadge.on{display:inline-flex;animation:pop .35s cubic-bezier(.2,.8,.2,1.4)}
+@keyframes pop{from{transform:scale(0)}}
+.dml{gap:6px!important}
+.dmi{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--ink);transition:background .2s,border-color .2s,transform .2s;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.dmi:hover{background:rgba(168,137,255,.08);border-color:rgba(168,137,255,.35)}.dmi:active{transform:scale(.98)}
+.dmi .avt{width:38px;height:38px;flex:none}
+.dmt{flex:1;min-width:0}.dmt b{display:block;font-size:15px}.dmt small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}.dmr small{color:var(--mut);font-size:11px}
+.dmr em{font:700 10px Inter,sans-serif;font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--g);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.dmempty{margin:auto;text-align:center;color:var(--mut);max-width:260px;font-size:14px}
+.dmempty span{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(123,79,224,.15);color:#A889FF;margin-bottom:10px;animation:bob 3.6s ease-in-out infinite}
+.dmempty span svg{width:26px;height:26px}
+.dmh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dmh button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--ink);display:grid;place-items:center;flex:none}
+.dmh button svg{width:18px;height:18px}
+.dmh .avt{width:36px;height:36px;flex:none}
+.dmh b{display:block;font-size:15px}.dmh small{display:flex;align-items:center;gap:5px;color:#7fe0b0;font-size:11.5px}.dmh small svg{width:11px;height:11px}
+.dmb{color:var(--a2)!important;text-decoration:none!important;border:1px solid rgba(168,137,255,.4)!important;border-radius:999px!important;padding:1px 8px!important;opacity:1!important;font-size:11px!important}
+.dmb:hover{background:rgba(123,79,224,.2)!important}
+/* live background canvas */
+#bg{display:block!important;opacity:1!important}
+
 /* compact token list + detail */
 .row{padding:8px 8px!important;gap:10px!important;grid-template-columns:36px minmax(0,1fr) 84px 84px 76px!important}
 .row .av{width:36px!important;height:36px!important;border-radius:10px!important;font-size:12px!important}
@@ -778,7 +821,7 @@ try{if(sessionStorage.getItem('pc-seen'))document.documentElement.classList.add(
 /* ---------- languages + UI text ---------- */
 const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['tr','Türkçe'],['vi','Tiếng Việt'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['ja','日本語'],['ko','한국어']];
 const MM={zh:'zh-CN'};
-const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–5 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through 0x and Uniswap.',tab_saved:'Saved',sv_empty:'Tap ☆ Save on any token to keep it here.',sv_save:'Save',sv_saved:'Saved',held:'In wallet',tp_ready:'Ready: {a}. Check the quote and confirm in your wallet.',tkr_nf:'Couldn\'t find {s} on Clanker.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'Built for',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',l_title:'Language',l_note:'The interface, agent replies and lounge messages switch to this language.',w_loading:'Loading…',w_note_d:'No wallet found in this browser. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank inside your wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',f_terms:'Terms',f_priv:'Privacy',m_link:'link hidden',m_mute:'mute',m_muted:'{n} muted · unmute all',m_unmuted:'Everyone unmuted',m_done:'{n} muted',m_secret:'That looks like a seed phrase or private key. Never share it — message not sent.',m_nolinks:'Links are hidden in the lounge to protect people from scams.',q_get:'You get',q_min:'Minimum',q_fee:'Fee',q_slip:'Slippage',q_uni:'Trade on Uniswap instead',q_noliq:'No route right now',q_err:'Quote unavailable',q_enter:'Enter an amount',q_noquote:'No quote yet',swap_buy:'Buy {s}',swap_sell:'Sell {s}',bal:'Balance',tx_wait:'Working…',tx_quote:'Getting a firm quote…',tx_approve:'Approve {s} in your wallet…',tx_approving:'Approval pending…',tx_confirm:'Confirm the swap in your wallet…',tx_sent:'Swap submitted…',tx_done:'Swap confirmed',tx_pending:'Still pending — check Basescan',tx_cancel:'Cancelled in wallet',tx_fail:'Swap failed — try a smaller size or higher slippage',chart_full:'Full chart'};
+const EN={connect:'Connect wallet',n_term:'Terminal',n_how:'How it works',eyebrow:'Multilingual trading floor / on Base',h1a:'Every language.',h1b:'One',h1c:'trading floor.',hero_p:'Ask the agent about any Clanker token, talk with traders from anywhere — every message lands in your language — and buy straight on Base.',open:'Open terminal',join:'Join the lounge',s_tok:'Tokens tracked',s_on:'In the lounge',s_lang:'Languages',routes:'Live routes',t_term:'The terminal',keys:'Press / to search · 1–5 to switch tabs',nav_market:'Market',nav_agent:'Agent',nav_lounge:'Lounge',tab_trending:'Trending',tab_bull:'Bullish',tab_bear:'Bearish',tab_new:'New',search:'Search name, ticker or 0x…',col_token:'Token',col_mcap:'Mcap',col_vol:'Vol 24h',col_chg:'24h',agent_info:'Reads the live Clanker feed · replies in your language',agent_ph:'Ask about a token, a trend, anything…',lounge_note:'Public room. Messages are translated for each reader. Never share seed phrases or keys.',nick:'Name',lounge_ph:'Say gm to the world…',h_1:'Ask the agent',p_1:"It reads every Clanker launch on Base and answers in your language: what's moving, what's dumping, what a ticker looks like right now.",h_2:'Talk to the world',p_2:'The lounge is one public room. Write in your language; everyone else reads it in theirs. Tap any message to see the original.',h_3:'Trade on Base',p_3:'Pick a token, set the size, and the swap opens on Uniswap with everything filled in. You sign in your own wallet. Funds never touch the site.',big1:'Say it once.',big2:'Heard everywhere.',foot_data:'Token data: Clanker API. Swaps route through 0x and Uniswap.',tab_saved:'Saved',sv_empty:'Tap ☆ Save on any token to keep it here.',sv_save:'Save',sv_saved:'Saved',held:'In wallet',tp_ready:'Ready: {a}. Check the quote and confirm in your wallet.',tkr_nf:'Couldn\'t find {s} on Clanker.',foot_aff:'Independent community project — not operated or endorsed by Clanker.',eco1:'Built for',powered:'Powered by Clanker API',sup_k:'FOR THE CLANKER COMMUNITY',sup_h:'Fewer tickets for the team. Faster answers for everyone.',sup_p:"Clanker launches thousands of tokens and fields questions from all over the world. Polyclank takes the everyday ones — what's moving, how a token looks, how to buy on Base — and answers them around the clock, in the asker's own language, so the Clanker team can stay focused on building.",foot_nfa:'Meme tokens are extremely risky. Nothing here is financial advice.',live:'Live from Clanker · refreshes every 30s',sample:'Sample data — live feed not reachable',buy:'Buy',sell:'Sell',amount:'Amount',go_buy:'Buy {s} on Base',go_sell:'Sell {s} on Base',ask:'Ask agent',copied:'Address copied',nowallet:'No wallet found. Install Coinbase Wallet, Rabby or MetaMask.',l_live:'Live · {n} relays',l_off:'Relays offline — sample messages',orig:'original',from:'translated from {l}',mcap:'Market cap',vol:'Volume 24h',liq:'Liquidity',price:'Price',age:'Age',chg:'Change 24h',empty:'No tokens found.',slow:'Slow down a little.',s1:"What's trending?",s2:'Top gainers today',s3:'Which ones are dumping?',s4:'Fresh launches',hello:"gm — I'm the Polyclank agent. I watch every Clanker token on Base. Ask me what's moving, or drop a ticker like $DEGEN.",wrongnet:'Switch your wallet to Base to trade.',w_title:'Connect a wallet',w_found:'Detected in this browser',w_detect:'Detected',w_browser:'Browser wallet',w_open:'Open in a wallet app',w_note_m:'Opens Polyclank inside the wallet app. Tap Connect again there.',l_title:'Language',l_note:'The interface, agent replies and lounge messages switch to this language.',w_loading:'Loading…',w_note_d:'No wallet found in this browser. Install Coinbase Wallet, Rabby or MetaMask, or open Polyclank inside your wallet app.',w_ok:'Connected with {w}',w_copy:'Copy address',w_switch:'Switch to Base',w_out:'Disconnect',chart_off:'Live chart loads on the deployed site.',f_terms:'Terms',f_priv:'Privacy',m_link:'link hidden',m_mute:'mute',m_muted:'{n} muted · unmute all',m_unmuted:'Everyone unmuted',m_done:'{n} muted',m_secret:'That looks like a seed phrase or private key. Never share it — message not sent.',m_nolinks:'Links are hidden in the lounge to protect people from scams.',q_get:'You get',q_min:'Minimum',q_fee:'Fee',q_slip:'Slippage',q_uni:'Trade on Uniswap instead',q_noliq:'No route right now',q_err:'Quote unavailable',q_enter:'Enter an amount',q_noquote:'No quote yet',swap_buy:'Buy {s}',swap_sell:'Sell {s}',bal:'Balance',tx_wait:'Working…',tx_quote:'Getting a firm quote…',tx_approve:'Approve {s} in your wallet…',tx_approving:'Approval pending…',tx_confirm:'Confirm the swap in your wallet…',tx_sent:'Swap submitted…',tx_done:'Swap confirmed',tx_pending:'Still pending — check Basescan',tx_cancel:'Cancelled in wallet',tx_fail:'Swap failed — try a smaller size or higher slippage',chart_full:'Full chart',dm_room:'Room',dm_priv:'Private',dm_btn:'message',dm_empty:'No private chats yet. Tap “message” on anyone in the room to start one.',dm_ph:'Private message…',dm_enc:'Encrypted · auto-translated',dm_note:'Only you and {n} can read this on the network. Never share seed phrases or keys.',dm_off:'Private chat needs a live relay connection. Try again in a moment.',dm_new:'New private message from {n}',dm_self:'That’s you.'};
 const DICT={en:EN};
 /* hand-written UI translations (instant, no machine translation for the interface) */
 const KEYS='connect n_term n_how eyebrow h1a h1b h1c hero_p open join s_tok s_on s_lang routes t_term nav_market nav_agent nav_lounge tab_trending tab_bull tab_bear tab_new search col_token col_mcap col_vol col_chg agent_info agent_ph lounge_note nick lounge_ph live sample buy sell amount go_buy go_sell ask copied mcap vol liq price age chg empty s1 s2 s3 s4 hello powered l_title l_note q_get q_min q_fee q_slip swap_buy swap_sell bal w_loading m_mute h_1 h_2 h_3 big1 big2 sup_k sup_h keys'.split(' ');
@@ -816,6 +859,23 @@ ko:`Base의 모든 Clanker 출시를 읽고 당신의 언어로 답합니다: �
 for(const[l,v]of Object.entries(PACK2)){const a=v.split('|');if(a.length!==KEYS2.length)console.warn('i18n2',l,a.length);KEYS2.forEach((k,i)=>{if(a[i])DICT[l][k]=a[i]})}
 
 let lang=store.get('uiLang','en');if(!LANGS.some(l=>l[0]===lang))lang='en';
+
+const KEYS3='dm_room dm_priv dm_btn dm_empty dm_ph dm_enc dm_note dm_off dm_new'.split(' ');
+const PACK3={
+es:'Sala|Privado|mensaje|Aún no tienes chats privados. Toca “mensaje” en cualquier persona de la sala.|Mensaje privado…|Cifrado · traducido|Solo tú y {n} pueden leer esto en la red. Nunca compartas frases semilla ni claves.|El chat privado necesita conexión a un relay. Inténtalo en un momento.|Nuevo mensaje privado de {n}',
+pt:'Sala|Privado|mensagem|Ainda não há conversas privadas. Toque em “mensagem” em alguém da sala.|Mensagem privada…|Encriptado · traduzido|Só tu e {n} podem ler isto na rede. Nunca partilhes frases-semente nem chaves.|O chat privado precisa de ligação a um relay. Tenta daqui a pouco.|Nova mensagem privada de {n}',
+fr:'Salon|Privé|message|Aucune discussion privée. Touchez « message » sur quelqu’un du salon.|Message privé…|Chiffré · traduit|Seuls vous et {n} pouvez lire ceci sur le réseau. Ne partagez jamais vos phrases secrètes ni vos clés.|Le chat privé nécessite un relais connecté. Réessayez dans un instant.|Nouveau message privé de {n}',
+de:'Raum|Privat|Nachricht|Noch keine privaten Chats. Tippe bei jemandem im Raum auf „Nachricht“.|Private Nachricht…|Verschlüsselt · übersetzt|Nur du und {n} könnt das im Netzwerk lesen. Teile niemals Seed-Phrasen oder Schlüssel.|Privater Chat braucht eine Relay-Verbindung. Versuch es gleich nochmal.|Neue private Nachricht von {n}',
+tr:'Oda|Özel|mesaj|Henüz özel sohbet yok. Odadaki birine “mesaj”a dokun.|Özel mesaj…|Şifreli · çevrildi|Ağda bunu yalnızca sen ve {n} okuyabilir. Seed ifadeni veya anahtarlarını asla paylaşma.|Özel sohbet için relay bağlantısı gerekir. Birazdan tekrar dene.|{n} kişisinden yeni özel mesaj',
+vi:'Phòng|Riêng tư|nhắn tin|Chưa có cuộc trò chuyện riêng. Chạm “nhắn tin” ở bất kỳ ai trong phòng.|Tin nhắn riêng…|Mã hóa · tự dịch|Chỉ bạn và {n} đọc được tin này trên mạng. Đừng bao giờ chia sẻ cụm từ khôi phục hay khóa.|Trò chuyện riêng cần kết nối relay. Thử lại sau giây lát.|Tin nhắn riêng mới từ {n}',
+ru:'Комната|Личные|написать|Личных чатов пока нет. Нажмите «написать» у любого в комнате.|Личное сообщение…|Зашифровано · переведено|В сети это можете прочитать только вы и {n}. Никогда не делитесь сид-фразой или ключами.|Для личного чата нужно подключение к релею. Попробуйте чуть позже.|Новое личное сообщение от {n}',
+ar:'الغرفة|خاص|راسل|لا توجد محادثات خاصة بعد. اضغط «راسل» على أي شخص في الغرفة.|رسالة خاصة…|مشفّرة · مترجمة|أنت و{n} فقط يمكنكما قراءة هذا على الشبكة. لا تشارك عبارة الاسترداد أو المفاتيح أبدًا.|الدردشة الخاصة تحتاج اتصالًا بالمرحّل. حاول بعد قليل.|رسالة خاصة جديدة من {n}',
+hi:'रूम|निजी|संदेश|अभी कोई निजी चैट नहीं। रूम में किसी पर “संदेश” टैप करें।|निजी संदेश…|एन्क्रिप्टेड · अनुवादित|नेटवर्क पर इसे सिर्फ़ आप और {n} पढ़ सकते हैं। सीड फ़्रेज़ या की कभी साझा न करें।|निजी चैट के लिए रिले कनेक्शन चाहिए। थोड़ी देर में फिर कोशिश करें।|{n} से नया निजी संदेश',
+zh:'聊天室|私信|私信|还没有私聊。在聊天室里点任何人的“私信”即可开始。|私信内容…|已加密 · 自动翻译|在网络上只有你和 {n} 能读到。切勿分享助记词或私钥。|私信需要连接中继，请稍后再试。|来自 {n} 的新私信',
+ja:'ルーム|プライベート|DM|まだプライベートチャットはありません。ルームで誰かの「DM」をタップしてください。|プライベートメッセージ…|暗号化 · 自動翻訳|ネットワーク上で読めるのはあなたと {n} だけです。シードフレーズや鍵は絶対に共有しないでください。|プライベートチャットにはリレー接続が必要です。少し後で再試行してください。|{n} から新しいDM',
+ko:'룸|개인|메시지|아직 개인 채팅이 없습니다. 룸에서 아무에게나 “메시지”를 누르세요.|개인 메시지…|암호화 · 자동 번역|네트워크에서 이 대화는 당신과 {n}만 읽을 수 있습니다. 시드 문구나 키는 절대 공유하지 마세요.|개인 채팅에는 릴레이 연결이 필요합니다. 잠시 후 다시 시도하세요.|{n}님의 새 개인 메시지'
+};
+for(const[l,v]of Object.entries(PACK3)){const a=v.split('|');if(a.length!==KEYS3.length)console.warn('i18n3',l,a.length);KEYS3.forEach((k,i)=>{if(a[i]&&DICT[l])DICT[l][k]=a[i]})}
 const t=(k,v={})=>((DICT[lang]||{})[k]||EN[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 $('#sLang').textContent=LANGS.length;
 
@@ -1462,7 +1522,7 @@ async function showMsg(m){
   const mine=m.pk===me,col=COLORS[hue(m.pk||m.nick)%COLORS.length];
   const d=bubble($('#llog'),{who:m.nick+' · '+m.lang.toUpperCase()+' · '+new Date(m.at*1e3).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),me:mine,text:m.text,color:col});
   d.dataset.lang=m.lang;d.dataset.orig=m.text;d.dataset.pk=m.pk;
-  if(!mine&&!String(m.id).startsWith('s')){const mb=document.createElement('button');mb.className='mute';mb.textContent=t('m_mute');mb.title=t('m_mute');mb.onclick=()=>{muted.add(m.pk);store.set('muted',[...muted]);$$('#llog .msg').forEach(x=>{if(x.dataset.pk===m.pk)x.remove()});renderMuted();toast(t('m_done',{n:m.nick}))};d.querySelector('.who').appendChild(mb)}
+  if(!mine&&!String(m.id).startsWith('s')){const mb=document.createElement('button');mb.className='mute';mb.textContent=t('m_mute');mb.title=t('m_mute');const dm=document.createElement('button');dm.className='mute dmb';dm.textContent=t('dm_btn');dm.onclick=()=>openDM(m.pk,m.nick);d.querySelector('.who').appendChild(dm);mb.onclick=()=>{muted.add(m.pk);store.set('muted',[...muted]);$$('#llog .msg').forEach(x=>{if(x.dataset.pk===m.pk)x.remove()});renderMuted();toast(t('m_done',{n:m.nick}))};d.querySelector('.who').appendChild(mb)}
   if(comms!=='lounge'||document.body.dataset.view==='market')$('#lbadge').classList.add('on');
   if(m.lang!==lang&&!mine)await localize(d);
   lstatus();
@@ -1480,7 +1540,7 @@ async function localize(d){
   b.onclick=()=>{const bb=d.querySelector('.bub');bb.textContent=bb.textContent===orig?s:orig;linkify(bb)};
   d.querySelector('.mb').appendChild(b);
 }
-function relabelLounge(){$$('#llog .msg:not(.me)').forEach(d=>{if(d.dataset.orig)localize(d)});lstatus()}
+function relabelLounge(){$$('#llog .msg:not(.me),#dlog .msg:not(.me)').forEach(d=>{if(d.dataset.orig)localize(d)});lstatus();if(typeof renderDMList==='function'&&lv==='dm'&&!dmPeer)renderDMList()}
 function onEvent(ev){
   if(!ev||ev.kind!==KIND||typeof ev.content!=='string')return;
   const tg=k=>(ev.tags||[]).find(x=>x[0]===k)?.[1];
@@ -1489,17 +1549,118 @@ function onEvent(ev){
   const l=(tg('l')||'en').slice(0,5);let text=ev.content.slice(0,400).trim();if(!text||looksSecret(text))return;
   if(flood(ev.pubkey,text,ev.created_at))return;
   text=clean(text);
-  people.set(ev.pubkey,{t:Math.max(people.get(ev.pubkey)?.t||0,ev.created_at)});
+  people.set(ev.pubkey,{t:Math.max(people.get(ev.pubkey)?.t||0,ev.created_at),n:(tg('n')||'anon').slice(0,16)});
   showMsg({id:ev.id,pk:ev.pubkey,nick:(tg('n')||'anon').slice(0,16),lang:LANGS.some(x=>x[0]===l)?l:'en',text,at:ev.created_at});
 }
 function openRelay(url){
   let ws;try{ws=new WebSocket(url)}catch{return}
   socks.set(url,ws);
-  ws.onopen=()=>{ws.send(JSON.stringify(['REQ','pc'+Math.random().toString(36).slice(2,7),{kinds:[KIND],'#t':[TAG],since:Math.floor(Date.now()/1e3)-3*86400,limit:60}]));offline=false;lstatus()};
-  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m[0]==='EVENT')onEvent(m[2])};
+  ws.onopen=()=>{ws.send(JSON.stringify(['REQ','pc'+Math.random().toString(36).slice(2,7),{kinds:[KIND],'#t':[TAG],since:Math.floor(Date.now()/1e3)-3*86400,limit:60}]));dmSub(ws);offline=false;lstatus()};
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m[0]==='EVENT'){if(m[2]?.kind===4)onDM(m[2]);else onEvent(m[2])}};
   ws.onclose=()=>{lstatus();setTimeout(()=>{if(socks.get(url)===ws)openRelay(url)},6000)};
   ws.onerror=()=>{};
 }
+
+/* ---------- private chat (Nostr NIP-04 encrypted DMs, kind 4) ---------- */
+const DMK=4,DMTAG='polyclank-dm-v1';
+const threads=new Map((store.get('dms',[])||[]).map(x=>[x.pk,x]));
+const dmSeen=new Set([...threads.values()].flatMap(x=>x.msgs.map(m=>m.id)));
+let lv='room',dmPeer=null,dmLast=0;
+const saveDMs=()=>{const arr=[...threads.values()].sort((a,b)=>b.at-a.at).slice(0,30).map(x=>({...x,msgs:x.msgs.slice(-60)}));store.set('dms',arr)};
+const nickOf=pk=>threads.get(pk)?.nick||people.get(pk)?.n||('anon·'+String(pk).slice(0,4));
+function dmSub(ws){
+  if(!N||!me||me==='local-me')return;
+  const since=Math.floor(Date.now()/1e3)-14*86400;
+  ws.send(JSON.stringify(['REQ','dm'+Math.random().toString(36).slice(2,7),{kinds:[DMK],'#p':[me],since,limit:200},{kinds:[DMK],authors:[me],since,limit:200}]));
+}
+async function onDM(ev){
+  if(!N||!sk||!ev||ev.kind!==DMK||dmSeen.has(ev.id))return;
+  const to=(ev.tags||[]).find(x=>x[0]==='p')?.[1];
+  const mine=ev.pubkey===me;if(!mine&&to!==me)return;
+  const peer=mine?to:ev.pubkey;if(!peer||muted.has(peer))return;
+  dmSeen.add(ev.id);
+  let raw;try{raw=await N.nip04.decrypt(sk,peer,ev.content)}catch{return}
+  let body={t:raw,l:'en',n:null};try{const j=JSON.parse(raw);if(j&&typeof j.t==='string')body=j}catch{}
+  let text=String(body.t||'').slice(0,600).trim();if(!text)return;
+  if(!mine&&looksSecret(text))return;
+  text=clean(text);
+  const l=LANGS.some(x=>x[0]===body.l)?body.l:'en';
+  let th=threads.get(peer);
+  if(!th){th={pk:peer,nick:nickOf(peer),msgs:[],unread:0,at:0};threads.set(peer,th)}
+  if(!mine&&body.n)th.nick=String(body.n).slice(0,16);
+  const msg={id:ev.id,me:mine,text,lang:l,at:ev.created_at};
+  th.msgs.push(msg);th.msgs.sort((a,b)=>a.at-b.at);th.at=Math.max(th.at,ev.created_at);
+  const viewing=comms==='lounge'&&lv==='dm'&&dmPeer===peer&&document.body.dataset.view!=='market';
+  const fresh=ev.created_at>Date.now()/1e3-120;
+  if(!mine&&!viewing){th.unread++;if(fresh)toast(t('dm_new',{n:th.nick}))}
+  saveDMs();
+  if(viewing)dmBubble(th,msg);
+  if(lv==='dm'&&!dmPeer)renderDMList();
+  dmBadge();
+}
+function dmBadge(){
+  const n=[...threads.values()].reduce((a,x)=>a+(x.unread||0),0);
+  const b=$('#dmbadge');b.textContent=n>9?'9+':n||'';b.classList.toggle('on',n>0);
+  if(n>0&&(comms!=='lounge'||document.body.dataset.view==='market'))$('#lbadge').classList.add('on');
+}
+function dmBubble(th,m){
+  const col=COLORS[hue(th.pk)%COLORS.length];
+  const d=bubble($('#dlog'),{who:(m.me?t('you')||'you':th.nick)+' · '+new Date(m.at*1e3).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),me:m.me,text:m.text,color:col});
+  d.dataset.lang=m.lang;d.dataset.orig=m.text;
+  if(!m.me&&m.lang!==lang)localize(d);
+}
+function renderDMList(){
+  const L=[...threads.values()].filter(x=>x.msgs.length).sort((a,b)=>b.at-a.at);
+  const box=$('#dmList');
+  if(!L.length){box.innerHTML=`<div class="dmempty"><span>${PERSON}</span><p>${esc(t('dm_empty'))}</p></div>`;return}
+  box.innerHTML=L.map(x=>{const last=x.msgs[x.msgs.length-1],col=COLORS[hue(x.pk)%COLORS.length];
+    return`<button class="dmi" data-pk="${esc(x.pk)}"><span class="avt pp" style="--c:${col}">${PERSON}</span><span class="dmt"><b>${esc(x.nick)}</b><small>${last.me?'↗ ':''}${esc(last.text.slice(0,70))}</small></span><span class="dmr"><small>${esc(ago(new Date(x.at*1e3)))}</small>${x.unread?`<em>${x.unread>9?'9+':x.unread}</em>`:''}</span></button>`}).join('');
+}
+function setLV(v){
+  lv=v;
+  $$('.lsw button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lv===v)));
+  $('#roomV').style.display=v==='room'?'contents':'none';
+  $('#dmV').style.display=v==='dm'&&!dmPeer?'contents':'none';
+  $('#dmT').style.display=v==='dm'&&dmPeer?'contents':'none';
+  if(v==='dm'&&!dmPeer)renderDMList();
+  if(v==='room'){const l=$('#llog');l.scrollTop=l.scrollHeight}
+}
+function openDM(pk,nick){
+  if(!pk||String(pk).startsWith('s'))return;
+  if(pk===me){toast(t('dm_self'));return}
+  let th=threads.get(pk);
+  if(!th){th={pk,nick:(nick||nickOf(pk)).slice(0,16),msgs:[],unread:0,at:Math.floor(Date.now()/1e3)};threads.set(pk,th)}
+  th.unread=0;saveDMs();dmBadge();
+  dmPeer=pk;
+  if(comms!=='lounge')setComms('lounge');
+  if(document.body.dataset.view==='market'&&innerWidth<=900)$('.bnav button[data-v=lounge]')?.click();
+  $('#dmName').textContent=th.nick;
+  const col=COLORS[hue(pk)%COLORS.length];const av=$('#dmAv');av.style.setProperty('--c',col);av.innerHTML=PERSON;
+  $('#dmNote').textContent=(!N||offline)?t('dm_off'):t('dm_note',{n:th.nick});
+  $('#dlog').innerHTML='';th.msgs.forEach(m=>dmBubble(th,m));
+  setLV('dm');
+  const l=$('#dlog');l.scrollTop=l.scrollHeight;
+  if(innerWidth>900)$('#din').focus({preventScroll:true});
+}
+$('.lsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.lv==='dm')dmPeer=null;setLV(b.dataset.lv)});
+$('#dmList').addEventListener('click',e=>{const b=e.target.closest('.dmi');if(b)openDM(b.dataset.pk)});
+$('#dmBack').addEventListener('click',()=>{dmPeer=null;setLV('dm')});
+$('#dform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=$('#din').value.trim();if(!text||!dmPeer)return;
+  if(looksSecret(text)){toast(t('m_secret'));return}
+  if(!N||offline||![...socks.values()].some(s=>s.readyState===1)){toast(t('dm_off'));return}
+  if(Date.now()-dmLast<1200){toast(t('slow'));return}
+  dmLast=Date.now();$('#din').value='';
+  const nick=($('#nick').value.trim()||'anon').slice(0,16);
+  try{
+    const content=await N.nip04.encrypt(sk,dmPeer,JSON.stringify({v:1,t:text,l:lang,n:nick,a:DMTAG}));
+    const ev=N.finalizeEvent({kind:DMK,created_at:Math.floor(Date.now()/1e3),tags:[['p',dmPeer]],content},sk);
+    const msg=JSON.stringify(['EVENT',ev]);socks.forEach(s=>{if(s.readyState===1)s.send(msg)});
+    onDM(ev);
+  }catch(err){console.warn(err);toast(t('dm_off'))}
+});
+dmBadge();
 function sampleLounge(){
   offline=true;
   const now=Date.now()/1e3;
@@ -1565,26 +1726,37 @@ if(!reduce)setInterval(()=>{
   setTimeout(()=>{a.textContent=SAY[si][0];b.textContent=SAY[si][1];a.classList.remove('sw');setTimeout(()=>b.classList.remove('sw'),260)},350);
 },3200);
 
-/* ---------- background: drifting glyphs ---------- */
+/* ---------- background: living constellation (light: ~30fps, capped nodes, pauses when hidden) ---------- */
 {
-  const c=$('#bg'),x=c.getContext('2d');let W,H,dpr,G=[];
-  const CH='aあ你Жب अ한ñßçøΩ$€¥₿嗨やЯ字ü'.replace(/\s/g,'').split('');
-  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
-  size();addEventListener('resize',size);
-  const n=Math.round(Math.min(46,W*H/32000));
-  for(let i=0;i<n;i++)G.push({x:Math.random()*W,y:Math.random()*H,s:10+Math.random()*30,v:.08+Math.random()*.22,a:.04+Math.random()*.08,ch:CH[i%CH.length],d:Math.random()*6.28});
-  const draw=()=>{
+  const c=$('#bg'),x=c.getContext('2d');let W,H,dpr,P=[],S=[],last=0,px=0,py=0,tx=0,ty=0;
+  const lite=document.documentElement.classList.contains('lite')||reduce;
+  const size=()=>{dpr=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.max(22,Math.min(60,W*H/22000)));
+    P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:.8+Math.random()*1.8,z:.3+Math.random()*.7,ph:Math.random()*6.28,hot:Math.random()<.18}))};
+  size();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(size,200)});
+  addEventListener('pointermove',e=>{tx=(e.clientX/W-.5)*18;ty=(e.clientY/H-.5)*18},{passive:true});
+  const LINK=150;
+  function draw(now){
     x.clearRect(0,0,W,H);
-    for(const g of G){
-      const sy=scrollY*g.s/34*.35;
-      if(!reduce){g.y-=g.v;g.d+=.004;if(g.y<-40){g.y=H+40;g.x=Math.random()*W}}
-      x.font=`${g.s}px "Instrument Serif",serif`;
-      x.fillStyle=g.s>28?`rgba(168,137,255,${g.a*1.2})`:`rgba(233,229,217,${g.a})`;
-      x.fillText(g.ch,g.x+Math.sin(g.d)*14,((g.y-sy)%(H+80)+H+80)%(H+80)-40);
-    }
-    if(!reduce)requestAnimationFrame(draw);
-  };
-  draw();
+    px+=(tx-px)*.05;py+=(ty-py)*.05;
+    const sy=(scrollY*.04)%H;
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;p.sx=p.x+px*p.z;p.sy=((p.y-sy*p.z)%H+H)%H+py*p.z}
+    x.lineWidth=1;
+    for(let a=0;a<P.length;a++){const A=P[a];for(let b=a+1;b<P.length;b++){const B=P[b],dx=A.sx-B.sx,dy=A.sy-B.sy,d2=dx*dx+dy*dy;if(d2<LINK*LINK){const k=1-Math.sqrt(d2)/LINK;x.strokeStyle=`rgba(160,125,255,${k*.42})`;x.beginPath();x.moveTo(A.sx,A.sy);x.lineTo(B.sx,B.sy);x.stroke()}}}
+    const tt=now/1000;
+    for(const p of P){const tw=.55+.45*Math.sin(tt*1.6+p.ph);
+      if(p.hot){x.fillStyle=`rgba(168,137,255,${.2*tw})`;x.beginPath();x.arc(p.sx,p.sy,p.r*6,0,6.283);x.fill()}
+      x.fillStyle=p.hot?`rgba(200,180,255,${.55+.4*tw})`:`rgba(233,229,217,${.4+.4*tw*p.z})`;x.beginPath();x.arc(p.sx,p.sy,p.r,0,6.283);x.fill()}
+    // message comets travelling between nodes
+    if(S.length<3&&Math.random()<.02){const a=P[Math.random()*P.length|0],b=P[Math.random()*P.length|0];if(a!==b)S.push({a,b,t:0,sp:.006+Math.random()*.006})}
+    S=S.filter(s=>s.t<1);
+    for(const s of S){s.t+=s.sp;const e=1-(1-s.t)**3,ix=s.a.sx+(s.b.sx-s.a.sx)*e,iy=s.a.sy+(s.b.sy-s.a.sy)*e,tx2=s.a.sx+(s.b.sx-s.a.sx)*Math.max(0,e-.12),ty2=s.a.sy+(s.b.sy-s.a.sy)*Math.max(0,e-.12);
+      const g=x.createLinearGradient(tx2,ty2,ix,iy);g.addColorStop(0,'rgba(168,137,255,0)');g.addColorStop(1,`rgba(200,180,255,${.8*(1-s.t*.6)})`);
+      x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(tx2,ty2);x.lineTo(ix,iy);x.stroke();
+      x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(ix,iy,1.8,0,6.283);x.fill()}
+  }
+  function loop(now){if(!document.hidden&&now-last>32){last=now;draw(now)}requestAnimationFrame(loop)}
+  if(lite)draw(0);else requestAnimationFrame(loop);
 }
 
 /* ---------- hero globe: WebGL2 (no libraries), 2D fallback ---------- */

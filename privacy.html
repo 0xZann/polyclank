@@ -55,12 +55,13 @@ footer a{color:var(--mut)}
 <li><strong>Agent questions.</strong> What you type to the agent, the recent conversation, your selected language and a snapshot of public market data are sent through our server to Google's Gemini API to generate a reply (when the AI agent is enabled). We do not store these conversations; Google processes them under its own terms.</li>
 <li><strong>Translations.</strong> Lounge messages and interface text are sent to the MyMemory translation service so they can be shown in your language.</li>
 <li><strong>Lounge messages.</strong> Messages you post, your chosen display name and language, and an anonymous key generated in your browser are published to public Nostr relays. They are public and may be kept by relay operators indefinitely.</li>
+<li><strong>Private messages.</strong> Private chats are encrypted in your browser (Nostr NIP-04) before they reach the relays, so relay operators see only that two anonymous keys exchanged messages and when. To show a message in your language, its text is sent to the translation service. A copy of your recent private chats is kept in your browser so they survive a refresh.</li>
 <li><strong>Analytics.</strong> We use Vercel Web Analytics to count page views. It does not use cookies and does not identify you personally; it records aggregate data such as the page, referrer, country and device type.</li>
 <li><strong>Server logs.</strong> Our hosting provider (Vercel) may keep standard technical logs, such as IP address and request time, for security and reliability.</li>
 </ul>
 
 <h2>2. Stored in your browser</h2>
-<p>Polyclank saves a few things in your browser's local storage so the site remembers you: your language, slippage setting, display name, muted users, last connected wallet name, cached translations and your anonymous lounge key. You can clear them at any time by clearing your browser's site data.</p>
+<p>Polyclank saves a few things in your browser's local storage so the site remembers you: your language, slippage setting, display name, muted users, last connected wallet name, cached translations, recent private chats and your anonymous lounge key. You can clear them at any time by clearing your browser's site data.</p>
 
 <h2>3. How we use it</h2>
 <p>Only to run the features you use: show market data, prepare swaps, answer agent questions, translate and deliver lounge messages, protect the site from abuse, and understand overall traffic. We do not sell personal information and we do not use it for advertising.</p>
