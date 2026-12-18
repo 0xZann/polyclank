@@ -1564,8 +1564,9 @@ function linkify(el){
   }
 }
 async function goTicker(sym){
-  let x=Object.values(cache).flat().find(v=>v.sym===sym);
-  if(!x){const l=await fetchTokens('trending',sym);x=l.find(v=>v.sym===sym)||null}
+  const pm=String(sym).toUpperCase()==='POLY',mt=v=>pm?v.addr?.toLowerCase()===PIN_CA.toLowerCase():v.sym===sym;
+  let x=Object.values(cache).flat().find(mt);
+  if(!x){const l=await fetchTokens('trending',pm?PIN_CA:sym);x=l.find(mt)||null}
   if(!x){toast(t('tkr_nf',{s:'$'+sym}));return}
   if(!shown.some(v=>v.addr===x.addr)&&!findToken(x.addr))shown=[x,...shown];
   if(innerWidth<=900)setView('market');
@@ -1576,7 +1577,7 @@ function parseTrade(q){
   const m=q.match(/\b(buy|sell|ape|dump|swap|grab|get|comprar?|vend(?:e|er|re)|ach[eè]te(?:r)?|kauf(?:e|en)?|verkauf(?:e|en)?)\b/i);if(!m)return null;
   const tk=q.match(/\$([A-Za-z][A-Za-z0-9]{1,11})/)||q.match(/\b(0x[a-fA-F0-9]{40})\b/);if(!tk)return null;
   const n=q.replace(tk[0],'').match(/(\d+(?:[.,]\d+)?)\s*(%|eth)?/i);
-  return{side:/sell|dump|vend|verkauf/i.test(m[1])?'sell':'buy',ref:tk[1],amt:n?n[1].replace(',','.'):null,pct:!!(n&&n[2]==='%')};
+  return{side:/sell|dump|vend|verkauf/i.test(m[1])?'sell':'buy',ref:tk[1].toUpperCase()==='POLY'?PIN_CA:tk[1],amt:n?n[1].replace(',','.'):null,pct:!!(n&&n[2]==='%')};
 }
 async function prepTrade(p){
   const isA=/^0x/i.test(p.ref),key=isA?p.ref.toLowerCase():p.ref.toUpperCase();
