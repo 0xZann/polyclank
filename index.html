@@ -348,7 +348,7 @@ header .wrap{display:flex;align-items:center;gap:14px 26px;height:76px}
         </div>
         <div id="loungeBox" style="display:none">
           <div class="cinfo"><span class="dot" id="ldot"></span><span id="lstate">…</span><span id="lchips" style="display:flex;gap:4px;flex-wrap:wrap"></span></div>
-          <div class="lsw" role="tablist"><button type="button" data-lv="room" aria-selected="true"><span data-i="dm_room">Room</span></button><button type="button" data-lv="dm" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span data-i="dm_priv">Private</span><em id="dmbadge"></em></button><button type="button" data-lv="top" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M10 14h4v3h-4zM8 20h8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Top</span></button></div>
+          <div class="lsw" role="tablist"><button type="button" data-lv="room" aria-selected="true"><span data-i="dm_room">Room</span></button><button type="button" data-lv="dm" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span data-i="dm_priv">Private</span><em id="dmbadge"></em></button><button type="button" data-lv="top" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M10 14h4v3h-4zM8 20h8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Top</span></button></div>
           <div id="roomV" style="display:contents">
           <div class="rbar" id="rbar" data-lenis-prevent></div>
           <div class="log" id="llog" data-lenis-prevent aria-live="polite"></div>
@@ -1368,7 +1368,7 @@ async function waitTx(h){for(let i=0;i<80;i++){await sleep(1500);try{const r=awa
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let agentSt=null;
 function txs(html){if(agentSt){agentSt.hidden=!html;agentSt.innerHTML=html||''}const el=$('#txs');if(!el)return;el.hidden=!html;el.innerHTML=html||''}
-const FEAT={share:false,alerts:false,risk:false,top:false};
+const FEAT={share:true,alerts:true,risk:true,top:true};
 let lastOk=false;
 function shareUrl(sym,sd='buy'){const L=LANGS.find(l=>l[0]===lang)?.[1]||'English';const txt=sd==='buy'?`Just bought $${sym} on Base right from the @Polyclank agent chat${lang!=='en'?`, in ${L}`:''}.\n\nEvery language. One trading floor.`:`Just swapped my $${sym} on Base from the @Polyclank agent chat.`;return'https://x.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://polyclank.fun')}
 async function doSwap(){
