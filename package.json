@@ -4,5 +4,9 @@
   "type": "module",
   "scripts": {
     "vercel-build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "clanker-sdk": "latest",
+    "viem": "^2"
   }
 }
