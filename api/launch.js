@@ -67,6 +67,6 @@ export default async function handler(req, res) {
     if (!ADDR.test(to || '') || !/^0x[0-9a-fA-F]+$/.test(data || '')) return res.status(req.method === 'GET' ? 200 : 500).json({ error: 'sdk_shape', keys: Object.keys(raw || {}) });
     return res.status(200).json({ ok: true, tx: { to, data, value: hexv(value), chainId: 8453 }, expectedAddress: raw?.expectedAddress || null, share });
   } catch (e) {
-    return res.status(req.method === 'GET' ? 200 : 400).json({ error: String(e?.shortMessage || e?.message || e).slice(0, 300) });
+    return res.status(req.method === 'GET' ? 200 : 400).json({ error: String(e?.shortMessage || e?.message || e).slice(0, 300), details: String(e?.details || '').slice(0, 300), more: String(e?.message || '').slice(0, 900) });
   }
 }
