@@ -35,7 +35,7 @@ export default async function handler(req, res) {
       try { policy = safe(await clanker.taxPolicy()); } catch (e) { policy = { error: String(e?.message || e).slice(0, 200) }; }
       return res.status(200).json({ ok: true, on: !!integ, share, policy });
     }
-    if (!integ) return res.status(501).json({ error: 'launch_off' });
+    if (!integ) return res.status(req.method === 'GET' ? 200 : 501).json({ error: 'launch_off' });
     let b = q;
     if (req.method === 'POST') b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     else if (!q.dry) return res.status(405).json({ error: 'post_only' });
@@ -64,9 +64,9 @@ export default async function handler(req, res) {
     // Normalise whatever shape the SDK returns into { to, data, value }.
     let to = raw?.to || raw?.address, data = raw?.data, value = raw?.value;
     if (!data && raw?.abi && raw?.functionName) data = encodeFunctionData({ abi: raw.abi, functionName: raw.functionName, args: raw.args || [] });
-    if (!ADDR.test(to || '') || !/^0x[0-9a-fA-F]+$/.test(data || '')) return res.status(500).json({ error: 'sdk_shape', keys: Object.keys(raw || {}) });
+    if (!ADDR.test(to || '') || !/^0x[0-9a-fA-F]+$/.test(data || '')) return res.status(req.method === 'GET' ? 200 : 500).json({ error: 'sdk_shape', keys: Object.keys(raw || {}) });
     return res.status(200).json({ ok: true, tx: { to, data, value: hexv(value), chainId: 8453 }, expectedAddress: raw?.expectedAddress || null, share });
   } catch (e) {
-    return res.status(400).json({ error: String(e?.shortMessage || e?.message || e).slice(0, 300) });
+    return res.status(req.method === 'GET' ? 200 : 400).json({ error: String(e?.shortMessage || e?.message || e).slice(0, 300) });
   }
 }
